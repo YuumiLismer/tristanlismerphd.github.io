@@ -1,62 +1,231 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Research &mdash; Tristan Lismer</title>
-  <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #fff; color: #111; line-height: 1.65; font-size: 16px; }
-    a { color: #1d4ed8; text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    nav { border-bottom: 1px solid #e5e7eb; padding: 0 2rem; }
-    .nav-inner { max-width: 720px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; height: 50px; }
-    .nav-brand { font-weight: 600; color: #111; font-size: .9rem; text-decoration: none; }
-    .nav-brand:hover { text-decoration: none; }
-    .nav-links { display: flex; gap: 1.6rem; list-style: none; }
-    .nav-links a { color: #6b7280; font-size: .85rem; }
-    .nav-links a:hover, .nav-links a.active { color: #111; text-decoration: none; }
-    main { max-width: 720px; margin: 0 auto; padding: 4rem 2rem 5rem; }
-    h1 { font-size: 1.75rem; font-weight: 700; margin-bottom: 2.5rem; }
-    .project { margin-bottom: 3rem; }
-    .project h2 { font-size: 1.1rem; font-weight: 600; margin-bottom: .5rem; }
-    .project p { color: #374151; max-width: 600px; margin-bottom: .6rem; }
-    .tag { display: inline-block; font-size: .72rem; color: #6b7280; border: 1px solid #d1d5db; padding: .15rem .55rem; margin-right: .3rem; margin-top: .4rem; }
-    footer { max-width: 720px; margin: 0 auto; padding: 1.5rem 2rem; border-top: 1px solid #e5e7eb; font-size: .78rem; color: #9ca3af; }
-  </style>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Research &amp; Optical Systems — Tristan S. Lismer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="styles.css"/>
 </head>
 <body>
-  <script>if (sessionStorage.getItem('auth') !== '1') location.replace('/');</script>
-  <nav>
-    <div class="nav-inner">
-      <a href="/" class="nav-brand">Tristan Lismer</a>
+  <div class="spectrum-bar" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="nav-wrap">
+      <a href="/" class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>TRISTAN LISMER</span>
+        <span class="brand-sub">// IQC WATERLOO</span>
+      </a>
       <ul class="nav-links">
-        <li><a href="/">Home</a></li>
+        <li><a href="/">Overview</a></li>
         <li><a href="/research.html" class="active">Research</a></li>
-        <li><a href="/personal.html">Personal</a></li>
-        <li><a href="/cv_tristan_lismer.pdf" target="_blank">CV</a></li>
+        <li><a href="/cv.html">CV</a></li>
+        <li><a href="/personal.html">Endurance</a></li>
       </ul>
+      <a href="mailto:tlismer@uwaterloo.ca" class="nav-cta">tlismer@uwaterloo.ca</a>
     </div>
-  </nav>
+  </header>
+
   <main>
-    <h1>Research</h1>
-    <div class="project">
-      <h2>Higher-Order Quantum Interference</h2>
-      <p>Standard quantum mechanics predicts that Born&rsquo;s rule limits interference to pairwise (second-order) terms &mdash; higher-order terms vanish exactly. We test this prediction experimentally using controlled multi-slit configurations with single-photon detection and coincidence counting.</p>
-      <p>The goal is to bound any deviation from Born&rsquo;s rule and constrain possible extensions of quantum theory, providing a direct experimental test of the Sorkin parameter.</p>
-      <span class="tag">Quantum Optics</span><span class="tag">Single-Photon Detection</span><span class="tag">Foundations of QM</span>
-    </div>
-    <div class="project">
-      <h2>PPKTP SPDC Source</h2>
-      <p>We generate entangled photon pairs via spontaneous parametric down-conversion (SPDC) in a periodically-poled KTP crystal, pumped with a 405&thinsp;nm Topmode laser. The source feeds our multi-slit interference setup for coincidence-resolved measurements.</p>
-      <span class="tag">SPDC</span><span class="tag">PPKTP</span><span class="tag">Entangled Photons</span>
-    </div>
-    <div class="project">
-      <h2>Generalized Probabilistic Theories (GPTs)</h2>
-      <p>We use GPT rank methods to statistically analyse multi-slit data, providing a model-independent framework for testing quantum theory against broader classes of physical theories.</p>
-      <span class="tag">GPTs</span><span class="tag">Statistical Analysis</span><span class="tag">Theory Testing</span>
-    </div>
+    <section class="page-hero">
+      <div class="container">
+        <div class="eyebrow">Experimental Quantum Optics &amp; Foundations</div>
+        <h1>Research &amp; Experimental Apparatus</h1>
+        <p>
+          At the Institute for Quantum Computing (University of Waterloo), I build precision free-space photonic systems to place tight experimental bounds on deviations from quantum mechanics — combining single-photon sources, stabilized interferometry, intensified imaging, and model-independent statistical inference.
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="systems-grid">
+          <article class="system-card">
+            <div>
+              <div class="card-top">
+                <span class="card-id">EXP-01 // BORN'S RULE</span>
+                <span>&lambda; = 810 nm</span>
+              </div>
+              <h3>Higher-Order Quantum Interference (Sorkin Parameter &kappa;)</h3>
+              <p>
+                Born's rule predicts that quantum interference is strictly pairwise: in any three-path interferometer, all genuinely third-order interference vanishes identically. Measuring a tight bound on the Sorkin parameter &kappa; requires driving optical systematics — detector nonlinearity, phase drift, PBS leakage, and shutter vibrations — orders of magnitude below the shot-noise floor.
+              </p>
+              <div class="eq-box">
+                I<sub>3</sub> = P<sub>ABC</sub> &minus; P<sub>AB</sub> &minus; P<sub>AC</sub> &minus; P<sub>BC</sub> + P<sub>A</sub> + P<sub>B</sub> + P<sub>C</sub> &minus; P<sub>0</sub> &nbsp;&nbsp;|&nbsp;&nbsp; &kappa; = I<sub>3</sub> / I<sub>max</sub> = 0
+              </div>
+              <ul class="spec-list">
+                <li>Three-path PBS interferometer imaged onto a 1024&times;1024 PI-MAX 4 emICCD</li>
+                <li>Full 8-shutter acquisition cycle with spatial &chi;&sup2;<sub>red</sub>(I<sub>3</sub>) &amp; signed &kappa; &plusmn; &sigma;<sub>&kappa;</sub></li>
+                <li>Quantitative systematics budget in Python before &amp; during data runs</li>
+              </ul>
+            </div>
+            <div class="card-foot">
+              <div class="tags">
+                <span class="tag">Sorkin &kappa;</span>
+                <span class="tag">PI-MAX 4</span>
+                <span class="tag">Systematics</span>
+              </div>
+              <a href="https://github.com/YuumiLismer/higher_order_interference" target="_blank" class="card-link">Simulator &amp; Code &nearr;</a>
+            </div>
+          </article>
+
+          <article class="system-card">
+            <div>
+              <div class="card-top">
+                <span class="card-id">EXP-02 // ACTIVE STABILIZATION</span>
+                <span>&lambda;<sub>ref</sub> = 633 nm</span>
+              </div>
+              <h3>Dual-Wavelength Closed-Loop Phase Stabilization</h3>
+              <p>
+                Thermal expansion and air turbulence drift free-space path lengths over multi-hour single-photon integrations, creating false third-order residuals between shutter states. I engineered an active 633&thinsp;nm co-propagating reference lock actuating tilted glass phase slides on Newport XPS stages.
+              </p>
+              <ul class="spec-list">
+                <li>A-optimal 2-pinhole photodiode placement minimizing Jacobian noise amplification ||J<sup>&minus;1</sup>||<sub>F</sub></li>
+                <li>Smith dead-time compensation for Newport XPS controller latency</li>
+                <li>Glass-dispersion feed-forward eliminating ~1% 630/633 vs 810 nm thermal drift residual</li>
+                <li>Third monitor photodiode normalization against reference laser power fluctuations</li>
+              </ul>
+            </div>
+            <div class="card-foot">
+              <div class="tags">
+                <span class="tag">Newport XPS</span>
+                <span class="tag">Control Theory</span>
+                <span class="tag">Sellmeier Dispersion</span>
+              </div>
+              <a href="https://github.com/YuumiLismer/higher_order_interference" target="_blank" class="card-link">Control Model &nearr;</a>
+            </div>
+          </article>
+
+          <article class="system-card">
+            <div>
+              <div class="card-top">
+                <span class="card-id">EXP-03 // PHOTON SOURCE</span>
+                <span>405 nm &rarr; 810 nm</span>
+              </div>
+              <h3>PPKTP SPDC Entangled Photon-Pair Source</h3>
+              <p>
+                Generates heralded single photons and polarization-entangled photon pairs via spontaneous parametric down-conversion in a periodically-poled KTP crystal pumped by a 405&thinsp;nm Topmode diode laser.
+              </p>
+              <ul class="spec-list">
+                <li>Coincidence-resolved alignment via custom Python UQD Logic16 time-tagger counter</li>
+                <li>Polarization state preparation &amp; quantum state tomography across HWP/PBS stages</li>
+                <li>Feeds both multi-slit interference and tomographic locality experiments</li>
+              </ul>
+            </div>
+            <div class="card-foot">
+              <div class="tags">
+                <span class="tag">PPKTP</span>
+                <span class="tag">SPDC</span>
+                <span class="tag">UQD Logic16</span>
+                <span class="tag">Tomography</span>
+              </div>
+              <a href="https://github.com/YuumiLismer/Single-Photon-Imaging" target="_blank" class="card-link">Imaging Repo &nearr;</a>
+            </div>
+          </article>
+
+          <article class="system-card">
+            <div>
+              <div class="card-top">
+                <span class="card-id">EXP-04 // STATISTICAL THEORY TESTING</span>
+                <span>GPT RANK / ALS</span>
+              </div>
+              <h3>Generalized Probabilistic Theories (GPT) &amp; Tomographic Locality</h3>
+              <p>
+                Model-independent analysis of multi-slit and photonic datasets using GPT rank tests and experimental tests of tomographic locality — testing whether quantum theory's state-space dimension holds against broader physical theories.
+              </p>
+              <ul class="spec-list">
+                <li>Cross-validated bilinear Alternating Least Squares (ALS) rank selection</li>
+                <li>Open quantum system modeling with custom bosonic Lindblad dissipators (QuTiP / JAX)</li>
+                <li>High-throughput parameter sweeps scheduled on SLURM HPC clusters</li>
+              </ul>
+            </div>
+            <div class="card-foot">
+              <div class="tags">
+                <span class="tag">GPTs</span>
+                <span class="tag">Bilinear ALS</span>
+                <span class="tag">QuTiP / JAX</span>
+                <span class="tag">SLURM</span>
+              </div>
+              <a href="https://github.com/YuumiLismer/experimental_hoi_gpt_rank" target="_blank" class="card-link">GPT Rank Pipeline &nearr;</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">Publications &amp; Optics Instruction</div>
+            <h2 class="section-title">Publications &amp; Laboratory Teaching</h2>
+          </div>
+        </div>
+
+        <div class="pub-block" style="margin-top:0; margin-bottom:2.75rem;">
+          <h3>Publications &amp; Presentations</h3>
+          <ul class="pub-list">
+            <li>
+              <span class="pub-year">2025</span>
+              <div>
+                <span class="pub-title">Experimental Test of the Principle of Tomographic Locality</span><br/>
+                T. Lismer, K. Felefele, K. Resch, R. Spekkens &middot; Institute for Quantum Computing, University of Waterloo.
+              </div>
+            </li>
+            <li>
+              <span class="pub-year">2022</span>
+              <div>
+                <span class="pub-title">Real Time Attitude Determination of a Balloon-Borne Telescope Using Onboard Camera</span><br/>
+                T. Lismer &middot; Undergraduate Thesis Poster Presentation, Queen's University, Kingston, Canada.
+              </div>
+            </li>
+            <li>
+              <span class="pub-year">2021</span>
+              <div>
+                <span class="pub-title">Examination of low temperature argon plasma by optical emission spectroscopy and comparison with Paschen's curve</span><br/>
+                A. Micuda, T. Lismer, S. T. Horst, R. Wormington &middot; Queen's University PHYS 350 General Physics Laboratory Collection.
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Course</th>
+              <th>Subject</th>
+              <th>Term</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>PHYS 761</td><td>Laboratory on Photonic Quantum Technology (Graduate)</td><td class="mono">Winter 2023</td></tr>
+            <tr><td>PHYS 256</td><td>Geometrical and Physical Optics</td><td class="mono">Fall 2024</td></tr>
+            <tr><td>PHYS 360L</td><td>Modern Physics Laboratory</td><td class="mono">Winter 2025</td></tr>
+            <tr><td>PHYS 342</td><td>Electricity and Magnetism 2</td><td class="mono">Spring 2025</td></tr>
+            <tr><td>PHYS 358</td><td>Thermal Physics</td><td class="mono">Spring 2025</td></tr>
+            <tr><td>ECE 105</td><td>Classical Mechanics (Electrical &amp; Computer Engineering)</td><td class="mono">Fall 2025</td></tr>
+            <tr><td>PHYS 121L</td><td>Mechanics Laboratory</td><td class="mono">Fall 2022</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
   </main>
-  <footer>&copy; 2026 Tristan Lismer &middot; IQC Waterloo</footer>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-inner">
+        <span>&copy; 2026 Tristan S. Lismer &middot; Institute for Quantum Computing, University of Waterloo</span>
+        <div class="footer-links">
+          <a href="/">Overview</a>
+          <a href="/cv.html">CV</a>
+          <a href="/personal.html">Endurance</a>
+          <a href="https://github.com/YuumiLismer" target="_blank">GitHub</a>
+        </div>
+      </div>
+    </div>
+  </footer>
 </body>
 </html>

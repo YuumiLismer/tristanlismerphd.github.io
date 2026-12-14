@@ -1,47 +1,137 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>CV &mdash; Tristan Lismer</title>
-  <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #fff; color: #111; line-height: 1.65; font-size: 16px; }
-    a { color: #1d4ed8; text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    nav { border-bottom: 1px solid #e5e7eb; padding: 0 2rem; }
-    .nav-inner { max-width: 720px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; height: 50px; }
-    .nav-brand { font-weight: 600; color: #111; font-size: .9rem; text-decoration: none; }
-    .nav-brand:hover { text-decoration: none; }
-    .nav-links { display: flex; gap: 1.6rem; list-style: none; }
-    .nav-links a { color: #6b7280; font-size: .85rem; }
-    .nav-links a:hover, .nav-links a.active { color: #111; text-decoration: none; }
-    main { max-width: 720px; margin: 0 auto; padding: 4rem 2rem 5rem; }
-    h1 { font-size: 1.75rem; font-weight: 700; margin-bottom: 1rem; }
-    p { color: #374151; margin-bottom: 1.5rem; }
-    .dl-btn { display: inline-block; background: #1d4ed8; color: #fff; padding: .55rem 1.2rem; font-size: .88rem; font-weight: 500; text-decoration: none; }
-    .dl-btn:hover { background: #1e40af; text-decoration: none; }
-    footer { max-width: 720px; margin: 0 auto; padding: 1.5rem 2rem; border-top: 1px solid #e5e7eb; font-size: .78rem; color: #9ca3af; }
-  </style>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>CV — Tristan S. Lismer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="styles.css"/>
 </head>
 <body>
-  <script>if (sessionStorage.getItem('auth') !== '1') location.replace('/');</script>
-  <nav>
-    <div class="nav-inner">
-      <a href="/" class="nav-brand">Tristan Lismer</a>
+  <div class="spectrum-bar" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="nav-wrap">
+      <a href="/" class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>TRISTAN LISMER</span>
+        <span class="brand-sub">// IQC WATERLOO</span>
+      </a>
       <ul class="nav-links">
-        <li><a href="/">Home</a></li>
+        <li><a href="/">Overview</a></li>
         <li><a href="/research.html">Research</a></li>
-        <li><a href="/personal.html">Personal</a></li>
-        <li><a href="/cv_tristan_lismer.pdf" target="_blank" class="active">CV</a></li>
+        <li><a href="/cv.html" class="active">CV</a></li>
+        <li><a href="/personal.html">Endurance</a></li>
       </ul>
+      <a href="/cv_tristan_lismer.pdf" target="_blank" class="nav-cta">Download PDF &darr;</a>
     </div>
-  </nav>
+  </header>
+
   <main>
-    <h1>CV</h1>
-    <p>Download the full PDF version of my curriculum vitae.</p>
-    <a href="/cv_tristan_lismer.pdf" target="_blank" class="dl-btn">Download CV (PDF)</a>
+    <section class="page-hero">
+      <div class="container">
+        <div class="eyebrow">Curriculum Vitae</div>
+        <h1>Tristan S. Lismer</h1>
+        <p style="margin-bottom:1.5rem;">
+          PhD Candidate &middot; Department of Physics &amp; Astronomy &amp; Institute for Quantum Computing, University of Waterloo &middot; Waterloo, ON, Canada &middot; <a href="mailto:tlismer@uwaterloo.ca" style="text-decoration:underline;text-underline-offset:3px;">tlismer@uwaterloo.ca</a>
+        </p>
+        <div class="btn-row">
+          <a href="/cv_tristan_lismer.pdf" target="_blank" class="btn btn-primary">Download Full CV (PDF) &darr;</a>
+          <a href="https://github.com/YuumiLismer" target="_blank" class="btn btn-secondary">GitHub &nearr;</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="eyebrow">Education</div>
+        <div class="timeline" style="margin-bottom:3rem;">
+          <div class="tl-item">
+            <div class="tl-date">2022 – Present</div>
+            <div class="tl-body">
+              <h3>PhD Candidate, Physics (Quantum Information)</h3>
+              <div class="tl-org">Institute for Quantum Computing &amp; Dept. of Physics &amp; Astronomy, University of Waterloo</div>
+              <p>Experimental tests of the principles of quantum theory. Advisor: Prof. Kevin Resch.</p>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-date">2018 – 2022</div>
+            <div class="tl-body">
+              <h3>BSc Honours, Astrophysics</h3>
+              <div class="tl-org">Dept. of Physics, Engineering Physics &amp; Astronomy, Queen's University</div>
+              <p>Developed a new method to track a balloon-borne telescope's orientation in real time using an onboard camera. Advisor: Prof. Laura Fissel.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="eyebrow">Engineering &amp; Government Experience</div>
+        <div class="timeline" style="margin-bottom:3rem;">
+          <div class="tl-item">
+            <div class="tl-date">Spring 2022</div>
+            <div class="tl-body">
+              <h3>Junior Officer — Darlington Regulatory Program Division</h3>
+              <div class="tl-org">Canadian Nuclear Safety Commission · Ottawa, Canada</div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-date">Spring 2021</div>
+            <div class="tl-body">
+              <h3>Junior Officer — Pickering Regulatory Program Division</h3>
+              <div class="tl-org">Canadian Nuclear Safety Commission · Ottawa, Canada</div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-date">Spring 2020</div>
+            <div class="tl-body">
+              <h3>Junior Project Officer — Canadian Forest Service</h3>
+              <div class="tl-org">Natural Resources Canada · Ottawa, Canada</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="eyebrow">Awards &amp; Scholarships</div>
+        <table class="data-table" style="margin-bottom:3rem;">
+          <thead>
+            <tr><th>Award</th><th>Details</th><th>Year</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Marie Curie Award</td><td>Academic excellence (CDN$5,179)</td><td class="mono">2022–2024</td></tr>
+            <tr><td>Science Graduate Award</td><td>Merit &amp; external/internal funding recognition (CDN$4,614)</td><td class="mono">2022–2023</td></tr>
+            <tr><td>IQC Entrance Award</td><td>Academic excellence &amp; research potential (CDN$5,000)</td><td class="mono">2022</td></tr>
+            <tr><td>Queen's University Excellence Scholarship</td><td>Undergraduate entrance academic excellence (CDN$2,000)</td><td class="mono">2018</td></tr>
+          </tbody>
+        </table>
+
+        <div class="eyebrow">Leadership &amp; Outreach</div>
+        <table class="data-table">
+          <thead>
+            <tr><th>Role</th><th>Organization</th><th>Years</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>President</td><td>UW Triathlon Club, Waterloo</td><td class="mono">2023–Present</td></tr>
+            <tr><td>Scientific Outreach</td><td>Institute for Quantum Computing, Waterloo</td><td class="mono">2022–Present</td></tr>
+            <tr><td>Science Outreach</td><td>Canadian Association for Girls in Science, Kingston</td><td class="mono">2019–2020</td></tr>
+            <tr><td>Mentor</td><td>Physics Mentorship Program, Queen's University</td><td class="mono">2018–2020</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
   </main>
-  <footer>&copy; 2026 Tristan Lismer &middot; IQC Waterloo</footer>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-inner">
+        <span>&copy; 2026 Tristan S. Lismer &middot; Institute for Quantum Computing, University of Waterloo</span>
+        <div class="footer-links">
+          <a href="/">Overview</a>
+          <a href="/research.html">Research</a>
+          <a href="/personal.html">Endurance</a>
+          <a href="https://github.com/YuumiLismer" target="_blank">GitHub</a>
+        </div>
+      </div>
+    </div>
+  </footer>
 </body>
 </html>
