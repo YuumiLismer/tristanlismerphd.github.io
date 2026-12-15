@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Research &amp; Optical Systems — Tristan S. Lismer</title>
+  <title>Research — Tristan S. Lismer</title>
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet"/>
@@ -17,7 +17,7 @@
       <a href="/" class="brand">
         <span class="brand-dot" aria-hidden="true"></span>
         <span>TRISTAN LISMER</span>
-        <span class="brand-sub">// IQC WATERLOO</span>
+        <span class="brand-sub">IQC WATERLOO</span>
       </a>
       <ul class="nav-links">
         <li><a href="/">Overview</a></li>
@@ -32,10 +32,10 @@
   <main>
     <section class="page-hero">
       <div class="container">
-        <div class="eyebrow">Experimental Quantum Optics &amp; Foundations</div>
-        <h1>Research &amp; Experimental Apparatus</h1>
+        <div class="eyebrow">Quantum Optics &amp; Photonics</div>
+        <h1>Research &amp; Optical Setups</h1>
         <p>
-          At the Institute for Quantum Computing (University of Waterloo), I build precision free-space photonic systems to place tight experimental bounds on deviations from quantum mechanics — combining single-photon sources, stabilized interferometry, intensified imaging, and model-independent statistical inference.
+          Free-space single-photon experiments built at the Institute for Quantum Computing (University of Waterloo) to test foundational predictions of quantum mechanics — combining SPDC photon-pair sources, phase-stabilized interferometry, gated single-photon imaging, and Python acquisition and analysis pipelines.
         </p>
       </div>
     </section>
@@ -45,18 +45,18 @@
       <div class="container">
         <div class="section-head">
           <div>
-            <div class="eyebrow">Interactive Optical Benches</div>
+            <div class="eyebrow">Optical Layouts</div>
             <h2 class="section-title">Experimental Configurations</h2>
           </div>
-          <p class="section-note">Explore both flagship free-space setups — toggle waveplates, shutters, delay stages, and polarization optics in real time.</p>
+          <p class="section-note">Interactive diagrams of my two main PhD experiments. Hover any component for details.</p>
         </div>
 
         <div class="bench-tabs" role="tablist" aria-label="Experimental configuration selector">
           <button type="button" class="bench-tab active" role="tab" aria-selected="true" data-bench-tab="tl">
-            01 // Tomographic Locality (Two-Photon SPDC &amp; HOM PBS)
+            1. Tomographic Locality (Two-Photon SPDC)
           </button>
           <button type="button" class="bench-tab" role="tab" aria-selected="false" data-bench-tab="hoi">
-            02 // Higher-Order Interference (3-Path PBS + 633 nm Lock)
+            2. Higher-Order Interference (3-Path Interferometer)
           </button>
         </div>
 
@@ -66,9 +66,9 @@
             <div class="instrument-bar">
               <span class="instrument-title">
                 <span class="led"></span>
-                <span>EXP-TL // EXPERIMENTAL TEST OF TOMOGRAPHIC LOCALITY (LISMER ET AL.)</span>
+                <span>Two-Photon Polarization Setup — Tomographic Locality</span>
               </span>
-              <span>60&times;60 STABILIZER MATRIX · 790 nm SPDC</span>
+              <span>790 nm · 3,600 settings</span>
             </div>
 
             <div class="bench-canvas-wrap">
@@ -76,50 +76,50 @@
             </div>
 
             <div class="bench-inspector" id="tl-inspector">
-              Hover any optical component on the bench to inspect its lab specifications.
+              Hover any optical component to see its role in the setup.
             </div>
 
             <div class="telemetry-strip">
               <div class="tele-cell">
-                <span class="tele-label">Initial State (WP1)</span>
+                <span class="tele-label">Input State (WP1)</span>
                 <span class="tele-val ir" id="tl-tele-state">(|HH&rang;+|VV&rang;)/&radic;2</span>
               </div>
               <div class="tele-cell">
                 <span class="tele-label">Measurement (WP12)</span>
-                <span class="tele-val" id="tl-tele-meas">Bell Basis (22.5&deg;)</span>
+                <span class="tele-val" id="tl-tele-meas">Bell Basis</span>
               </div>
               <div class="tele-cell">
                 <span class="tele-label">HOM Visibility</span>
-                <span class="tele-val ok" id="tl-tele-hom">94.0% (C=0.06)</span>
+                <span class="tele-val ok" id="tl-tele-hom">94.0%</span>
               </div>
               <div class="tele-cell">
-                <span class="tele-label">GPT Effective Rank</span>
-                <span class="tele-val ok" id="tl-tele-rank">16 = 16 (TL HOLDS)</span>
+                <span class="tele-label">State-Space Rank</span>
+                <span class="tele-val ok" id="tl-tele-rank">16 vs 16 (Match)</span>
               </div>
             </div>
 
             <div class="instrument-controls">
               <div class="ctrl-row">
                 <div class="shutter-group">
-                  <span class="ctrl-label">WP1 Prep</span>
-                  <button type="button" class="shutter-btn" id="tl-wp1-prod">0&deg; |HH&rang;</button>
-                  <button type="button" class="shutter-btn on" id="tl-wp1-ent">22.5&deg; Entangled</button>
+                  <span class="ctrl-label">Source (WP1)</span>
+                  <button type="button" class="shutter-btn" id="tl-wp1-prod">|HH&rang;</button>
+                  <button type="button" class="shutter-btn on" id="tl-wp1-ent">Entangled</button>
                 </div>
                 <div class="shutter-group">
-                  <span class="ctrl-label">WP12 Meas</span>
-                  <button type="button" class="shutter-btn" id="tl-wp12-prod">0&deg; Product</button>
-                  <button type="button" class="shutter-btn on" id="tl-wp12-ent">22.5&deg; Bell</button>
+                  <span class="ctrl-label">Basis (WP12)</span>
+                  <button type="button" class="shutter-btn" id="tl-wp12-prod">Product</button>
+                  <button type="button" class="shutter-btn on" id="tl-wp12-ent">Bell</button>
                 </div>
                 <div class="shutter-group">
-                  <span class="ctrl-label">GPT Sector</span>
-                  <button type="button" class="mode-btn locked" id="tl-sec-complex">Complex QM (60&times;60)</button>
-                  <button type="button" class="mode-btn" id="tl-sec-real">Real Foil (24&times;24)</button>
+                  <span class="ctrl-label">Dataset</span>
+                  <button type="button" class="mode-btn locked" id="tl-sec-complex">Full (60&times;60)</button>
+                  <button type="button" class="mode-btn" id="tl-sec-real">Real Subset (24&times;24)</button>
                 </div>
               </div>
               <div class="slider-grid">
                 <label class="slider-box" style="grid-column: 1 / -1;">
                   <span class="slider-head">
-                    <span>Temporal Delay Stage (&tau;) — Sweep across HOM-like interference dip (V = 0.94)</span>
+                    <span>Delay Stage (&tau;) — Temporal overlap at central PBS</span>
                     <span id="tl-delay-val">+0 fs</span>
                   </span>
                   <input type="range" id="tl-delay" min="-200" max="200" step="2" value="0"/>
@@ -128,23 +128,23 @@
             </div>
 
             <div class="instrument-foot">
-              <span>Interactive recreation of Fig. 3–5 from <em>Experimental Test of the Principle of Tomographic Locality</em> (Lismer, Felefele, Spekkens, Resch)</span>
-              <span>3,600 stabilizer pairings</span>
+              <span><em>Experimental Test of the Principle of Tomographic Locality</em> — T. Lismer, K. Felefele, R. W. Spekkens, K. J. Resch</span>
+              <span>94% HOM dip visibility</span>
             </div>
           </div>
 
           <div class="bench-summary">
             <div class="bench-note">
-              <div class="bench-note-label">Operational Tensor Product</div>
-              <p>Local waveplates (WP2–6 and WP7–11) act independently on modes A and B, providing an implementation-factorizing handle on the GPT tensor product structure.</p>
+              <div class="bench-note-label">Source &amp; Interference</div>
+              <p>A pulsed 790&thinsp;nm Ti:sapphire laser is frequency-doubled in BiBO to pump two orthogonal &beta;-BBO crystals, producing polarization-entangled photon pairs recombined at a central PBS.</p>
             </div>
             <div class="bench-note">
-              <div class="bench-note-label">Complex Quantum Sector</div>
-              <p>Across all 60 stabilizer states &times; 60 effects, both the full matrix and product-state submatrix yield effective rank <strong>16</strong> &mdash; confirming tomographic locality.</p>
+              <div class="bench-note-label">Full Quantum Result</div>
+              <p>Cycling 60 stabilizer preparations against 60 measurements yields effective rank <strong>16</strong> for both all states and product states — consistent with tomographic locality.</p>
             </div>
             <div class="bench-note">
-              <div class="bench-note-label">Real-Amplitude Foil Benchmark</div>
-              <p>Restricting to the 24&times;24 real-amplitude sector exposes the missing holistic <em>Y&otimes;Y</em> degree of freedom: effective rank <strong>10</strong> (all) vs <strong>9</strong> (product).</p>
+              <div class="bench-note-label">Real-Amplitude Benchmark</div>
+              <p>Restricting to the 24&times;24 real-amplitude subset drops the product rank to <strong>9</strong> while the full rank is <strong>10</strong>, verifying sensitivity to a failure of tomographic locality.</p>
             </div>
           </div>
         </div>
@@ -155,9 +155,9 @@
             <div class="instrument-bar">
               <span class="instrument-title">
                 <span class="led"></span>
-                <span>EXP-HOI // THREE-PATH PBS INTERFEROMETER &amp; 633 nm ACTIVE PHASE LOCK</span>
+                <span>Three-Path PBS Interferometer — Higher-Order Interference</span>
               </span>
-              <span>790 nm SIGNAL · 633 nm HE-NE · PI-MAX 4</span>
+              <span>790 nm signal · 633 nm reference</span>
             </div>
 
             <div class="bench-canvas-wrap">
@@ -165,187 +165,181 @@
             </div>
 
             <div class="bench-inspector" id="hoi-inspector">
-              Hover any optic on the 3-path bench to inspect its Jones-calculus role.
+              Hover any optical component to see its role in the interferometer.
             </div>
 
             <div class="telemetry-strip">
               <div class="tele-cell">
-                <span class="tele-label">Camera Visibility</span>
-                <span class="tele-val ok" id="hoi-tele-cam">AB 1.00 · AC 1.00 · BC 1.00</span>
+                <span class="tele-label">Camera Fringes</span>
+                <span class="tele-val ok" id="hoi-tele-cam">All pairs (V = 1.00)</span>
               </div>
               <div class="tele-cell">
-                <span class="tele-label">Photodiode 633 nm Vis.</span>
-                <span class="tele-val ok" id="hoi-tele-pd">1.00 (633 nm LOCK READY)</span>
+                <span class="tele-label">633 nm Lock Port</span>
+                <span class="tele-val ok" id="hoi-tele-pd">Active (V = 1.00)</span>
               </div>
               <div class="tele-cell">
-                <span class="tele-label">Jones Diagnostics</span>
-                <span class="tele-val ok" id="hoi-tele-diag">OPTIMAL (HWP_B + POL + ANA)</span>
+                <span class="tele-label">Polarization</span>
+                <span class="tele-val ok" id="hoi-tele-diag">Balanced</span>
               </div>
               <div class="tele-cell">
-                <span class="tele-label">Target GPT Rank</span>
-                <span class="tele-val" id="hoi-tele-rank">K = n&sup2;&minus;1 (8 for 3-path)</span>
+                <span class="tele-label">Quantum Rank</span>
+                <span class="tele-val" id="hoi-tele-rank">K = n&sup2; &minus; 1</span>
               </div>
             </div>
 
             <div class="instrument-controls">
               <div class="ctrl-row">
                 <div class="shutter-group">
-                  <span class="ctrl-label">Arm Shutters</span>
-                  <button type="button" class="shutter-btn on" id="hoi-shut-a">Arm A</button>
-                  <button type="button" class="shutter-btn on" id="hoi-shut-b">Arm B</button>
-                  <button type="button" class="shutter-btn on" id="hoi-shut-c">Arm C</button>
+                  <span class="ctrl-label">Paths</span>
+                  <button type="button" class="shutter-btn on" id="hoi-shut-a">Path A</button>
+                  <button type="button" class="shutter-btn on" id="hoi-shut-b">Path B</button>
+                  <button type="button" class="shutter-btn on" id="hoi-shut-c">Path C</button>
                 </div>
                 <div class="shutter-group">
-                  <span class="ctrl-label">Polarization Routing</span>
-                  <button type="button" class="mode-btn locked" id="hoi-fix-toggle">OPTICS FIX: APPLIED</button>
+                  <span class="ctrl-label">Optics</span>
+                  <button type="button" class="mode-btn locked" id="hoi-fix-toggle">HWP_B &amp; Polarizers: In</button>
                 </div>
               </div>
               <div class="slider-grid">
                 <label class="slider-box">
-                  <span class="slider-head"><span>Glass Slide A (&theta;<sub>A</sub>, N-BK7 1 mm)</span><span id="hoi-slide-a-val">10.00&deg;</span></span>
+                  <span class="slider-head"><span>Phase Slide A</span><span id="hoi-slide-a-val">10.00&deg;</span></span>
                   <input type="range" id="hoi-slide-a" min="8.0" max="12.0" step="0.02" value="10.0"/>
                 </label>
                 <label class="slider-box">
-                  <span class="slider-head"><span>Glass Slide B (&theta;<sub>B</sub>, N-BK7 1 mm)</span><span id="hoi-slide-b-val">12.00&deg;</span></span>
+                  <span class="slider-head"><span>Phase Slide B</span><span id="hoi-slide-b-val">12.00&deg;</span></span>
                   <input type="range" id="hoi-slide-b" min="10.0" max="14.0" step="0.02" value="12.0"/>
                 </label>
               </div>
             </div>
 
             <div class="instrument-foot">
-              <span>Live Jones-calculus bench matching <code>hoi-theory/fringe_simulation/interferometer.py</code> &mdash; toggle the optics fix to see why HWP_B + polarizers are required</span>
-              <span>790 nm / 633 nm</span>
+              <span>Toggle paths, tilt the glass phase slides, or remove HWP_B &amp; polarizers to see how polarization routing affects visibility</span>
+              <span>PI-MAX 4 emICCD</span>
             </div>
           </div>
 
           <div class="bench-summary">
             <div class="bench-note">
-              <div class="bench-note-label">Dual-Wavelength Architecture</div>
-              <p>790&thinsp;nm heralded single photons and a 633&thinsp;nm He-Ne reference co-propagate through PBS1&ndash;4; an OD5 long-pass filter isolates the 790&thinsp;nm fringes on the PI-MAX&nbsp;4.</p>
+              <div class="bench-note-label">Optical Routing</div>
+              <p>Four PBS cubes split and recombine three spatial arms (A, B, C) for 790&thinsp;nm signal photons while co-propagating a 633&thinsp;nm He-Ne beam for phase tracking.</p>
             </div>
             <div class="bench-note">
-              <div class="bench-note-label">Active Slit-Photodiode Lock</div>
-              <p>PBS3&rsquo;s top port sends 633&thinsp;nm A&ndash;B fringes through a 50&thinsp;&mu;m slit onto a photodiode, driving Newport XPS tilted glass slides to cancel thermal phase drift.</p>
+              <div class="bench-note-label">Phase Stabilization</div>
+              <p>PBS3&rsquo;s secondary port directs 633&thinsp;nm A&ndash;B fringes through a 50&thinsp;&mu;m slit to a photodiode, feeding back to motorized tilted glass slides to hold relative phase.</p>
             </div>
             <div class="bench-note">
-              <div class="bench-note-label">GPT Rank Test of HOI</div>
-              <p>Stacking all slit &amp; phase configurations into a probability matrix tests whether the operational state-space dimension matches quantum mechanics (<em>K</em> = <em>n</em>&sup2;&minus;1).</p>
+              <div class="bench-note-label">Measurement</div>
+              <p>A long-pass filter blocks 633&thinsp;nm before the PI-MAX&nbsp;4 camera, recording 790&thinsp;nm fringe patterns across all shutter and phase combinations.</p>
             </div>
           </div>
         </div>
       </div>
     </section>
 
+    <!-- ==================== HARDWARE & SOFTWARE SYSTEMS ==================== -->
     <section class="section">
       <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">Subsystems</div>
+            <h2 class="section-title">Lab Hardware &amp; Software</h2>
+          </div>
+        </div>
+
         <div class="systems-grid">
           <article class="system-card">
             <div>
               <div class="card-top">
-                <span class="card-id">EXP-01 // BORN'S RULE</span>
-                <span>&lambda; = 810 nm</span>
+                <span class="card-id">PHOTON SOURCES</span>
+                <span>395 / 405 &rarr; 790 / 810 nm</span>
               </div>
-              <h3>Higher-Order Quantum Interference (Sorkin Parameter &kappa;)</h3>
+              <h3>SPDC Entangled &amp; Heralded Photon Sources</h3>
               <p>
-                Born's rule predicts that quantum interference is strictly pairwise: in any three-path interferometer, all genuinely third-order interference vanishes identically. Measuring a tight bound on the Sorkin parameter &kappa; requires driving optical systematics — detector nonlinearity, phase drift, PBS leakage, and shutter vibrations — orders of magnitude below the shot-noise floor.
+                Alignment and characterization of Type-I &beta;-BBO (pulsed Ti:sapphire SHG) and PPKTP (405&thinsp;nm diode-pumped) spontaneous parametric down-conversion sources for two-photon and heralded single-photon experiments.
               </p>
-              <div class="eq-box">
-                I<sub>3</sub> = P<sub>ABC</sub> &minus; P<sub>AB</sub> &minus; P<sub>AC</sub> &minus; P<sub>BC</sub> + P<sub>A</sub> + P<sub>B</sub> + P<sub>C</sub> &minus; P<sub>0</sub> &nbsp;&nbsp;|&nbsp;&nbsp; &kappa; = I<sub>3</sub> / I<sub>max</sub> = 0
-              </div>
               <ul class="spec-list">
-                <li>Three-path PBS interferometer imaged onto a 1024&times;1024 PI-MAX 4 emICCD</li>
-                <li>Full 8-shutter acquisition cycle with spatial &chi;&sup2;<sub>red</sub>(I<sub>3</sub>) &amp; signed &kappa; &plusmn; &sigma;<sub>&kappa;</sub></li>
-                <li>Quantitative systematics budget in Python before &amp; during data runs</li>
+                <li>Single-mode fiber coupling, temporal walk-off compensation, and HOM dip optimization</li>
+                <li>Automated pump waveplate feedback holding herald trigger rates steady over long runs</li>
               </ul>
             </div>
             <div class="card-foot">
               <div class="tags">
-                <span class="tag">Sorkin &kappa;</span>
-                <span class="tag">PI-MAX 4</span>
-                <span class="tag">Systematics</span>
-              </div>
-              <a href="https://github.com/YuumiLismer/higher_order_interference" target="_blank" class="card-link">Simulator &amp; Code &nearr;</a>
-            </div>
-          </article>
-
-          <article class="system-card">
-            <div>
-              <div class="card-top">
-                <span class="card-id">EXP-02 // ACTIVE STABILIZATION</span>
-                <span>&lambda;<sub>ref</sub> = 633 nm</span>
-              </div>
-              <h3>Dual-Wavelength Closed-Loop Phase Stabilization</h3>
-              <p>
-                Thermal expansion and air turbulence drift free-space path lengths over multi-hour single-photon integrations, creating false third-order residuals between shutter states. I engineered an active 633&thinsp;nm co-propagating reference lock actuating tilted glass phase slides on Newport XPS stages.
-              </p>
-              <ul class="spec-list">
-                <li>A-optimal 2-pinhole photodiode placement minimizing Jacobian noise amplification ||J<sup>&minus;1</sup>||<sub>F</sub></li>
-                <li>Smith dead-time compensation for Newport XPS controller latency</li>
-                <li>Glass-dispersion feed-forward eliminating ~1% 630/633 vs 810 nm thermal drift residual</li>
-                <li>Third monitor photodiode normalization against reference laser power fluctuations</li>
-              </ul>
-            </div>
-            <div class="card-foot">
-              <div class="tags">
-                <span class="tag">Newport XPS</span>
-                <span class="tag">Control Theory</span>
-                <span class="tag">Sellmeier Dispersion</span>
-              </div>
-              <a href="https://github.com/YuumiLismer/higher_order_interference" target="_blank" class="card-link">Control Model &nearr;</a>
-            </div>
-          </article>
-
-          <article class="system-card">
-            <div>
-              <div class="card-top">
-                <span class="card-id">EXP-03 // PHOTON SOURCE</span>
-                <span>405 nm &rarr; 810 nm</span>
-              </div>
-              <h3>PPKTP SPDC Entangled Photon-Pair Source</h3>
-              <p>
-                Generates heralded single photons and polarization-entangled photon pairs via spontaneous parametric down-conversion in a periodically-poled KTP crystal pumped by a 405&thinsp;nm Topmode diode laser.
-              </p>
-              <ul class="spec-list">
-                <li>Coincidence-resolved alignment via custom Python UQD Logic16 time-tagger counter</li>
-                <li>Polarization state preparation &amp; quantum state tomography across HWP/PBS stages</li>
-                <li>Feeds both multi-slit interference and tomographic locality experiments</li>
-              </ul>
-            </div>
-            <div class="card-foot">
-              <div class="tags">
-                <span class="tag">PPKTP</span>
                 <span class="tag">SPDC</span>
-                <span class="tag">UQD Logic16</span>
+                <span class="tag">BBO / PPKTP</span>
+                <span class="tag">Fiber Coupling</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="system-card">
+            <div>
+              <div class="card-top">
+                <span class="card-id">SINGLE-PHOTON IMAGING</span>
+                <span>PI-MAX 4 emICCD</span>
+              </div>
+              <h3>Gated Single-Photon Camera Acquisition</h3>
+              <p>
+                Python control and automated delay-finding routines for imaging heralded single photons with a 3&thinsp;ns intensifier gate on a 1024&times;1024 Princeton Instruments PI-MAX&nbsp;4 camera.
+              </p>
+              <ul class="spec-list">
+                <li>Automated coarse-to-fine gate delay search locating heralded photons from 1&thinsp;&mu;s down to 3&thinsp;ns</li>
+                <li>Live zoomed fringe viewer and FFT-based spatial phase extraction</li>
+              </ul>
+            </div>
+            <div class="card-foot">
+              <div class="tags">
+                <span class="tag">PI-MAX 4</span>
+                <span class="tag">3 ns Gating</span>
+                <span class="tag">Python</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="system-card">
+            <div>
+              <div class="card-top">
+                <span class="card-id">TIME-TAGGING DAQ</span>
+                <span>UQD LOGIC16</span>
+              </div>
+              <h3>Python Coincidence Counter &amp; Stability Logger</h3>
+              <p>
+                Real-time PyQt/pyqtgraph application communicating directly with the UQD Logic16 time-tagger DLL, replacing LabVIEW for alignment and overnight source characterization.
+              </p>
+              <ul class="spec-list">
+                <li>16-channel singles, configurable coincidence patterns, CAR, and live arrival-time histograms</li>
+                <li>Overnight stability tracking with Allan deviation and APD dead-time/afterpulsing diagnostics</li>
+              </ul>
+            </div>
+            <div class="card-foot">
+              <div class="tags">
+                <span class="tag">PyQt</span>
+                <span class="tag">Time Tagging</span>
+                <span class="tag">APDs</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="system-card">
+            <div>
+              <div class="card-top">
+                <span class="card-id">DATA ANALYSIS</span>
+                <span>PYTHON / SCIPY</span>
+              </div>
+              <h3>Theory-Agnostic Tomography &amp; Rank Fitting</h3>
+              <p>
+                Statistical fitting pipelines using Generalized Probabilistic Theories (GPTs) and 10-fold cross-validated matrix factorization to infer state-space dimension directly from photon-count data.
+              </p>
+              <ul class="spec-list">
+                <li>Structured channel parameterization and secondary-procedure convex optimization</li>
+                <li>Weighted alternating least squares (ALS) under realistic Poisson shot-noise models</li>
+              </ul>
+            </div>
+            <div class="card-foot">
+              <div class="tags">
+                <span class="tag">SciPy</span>
+                <span class="tag">Cross-Validation</span>
                 <span class="tag">Tomography</span>
               </div>
-              <a href="https://github.com/YuumiLismer/Single-Photon-Imaging" target="_blank" class="card-link">Imaging Repo &nearr;</a>
-            </div>
-          </article>
-
-          <article class="system-card">
-            <div>
-              <div class="card-top">
-                <span class="card-id">EXP-04 // STATISTICAL THEORY TESTING</span>
-                <span>GPT RANK / ALS</span>
-              </div>
-              <h3>Generalized Probabilistic Theories (GPT) &amp; Tomographic Locality</h3>
-              <p>
-                Model-independent analysis of multi-slit and photonic datasets using GPT rank tests and experimental tests of tomographic locality — testing whether quantum theory's state-space dimension holds against broader physical theories.
-              </p>
-              <ul class="spec-list">
-                <li>Cross-validated bilinear Alternating Least Squares (ALS) rank selection</li>
-                <li>Open quantum system modeling with custom bosonic Lindblad dissipators (QuTiP / JAX)</li>
-                <li>High-throughput parameter sweeps scheduled on SLURM HPC clusters</li>
-              </ul>
-            </div>
-            <div class="card-foot">
-              <div class="tags">
-                <span class="tag">GPTs</span>
-                <span class="tag">Bilinear ALS</span>
-                <span class="tag">QuTiP / JAX</span>
-                <span class="tag">SLURM</span>
-              </div>
-              <a href="https://github.com/YuumiLismer/experimental_hoi_gpt_rank" target="_blank" class="card-link">GPT Rank Pipeline &nearr;</a>
             </div>
           </article>
         </div>
@@ -356,8 +350,8 @@
       <div class="container">
         <div class="section-head">
           <div>
-            <div class="eyebrow">Publications &amp; Optics Instruction</div>
-            <h2 class="section-title">Publications &amp; Laboratory Teaching</h2>
+            <div class="eyebrow">Academic Record</div>
+            <h2 class="section-title">Publications &amp; Teaching</h2>
           </div>
         </div>
 
@@ -368,7 +362,7 @@
               <span class="pub-year">2025</span>
               <div>
                 <span class="pub-title">Experimental Test of the Principle of Tomographic Locality</span><br/>
-                T. Lismer, K. Felefele, K. Resch, R. Spekkens &middot; Institute for Quantum Computing, University of Waterloo.
+                T. Lismer, K. Felefele, R. W. Spekkens, K. J. Resch &middot; Institute for Quantum Computing, University of Waterloo &amp; Perimeter Institute.
               </div>
             </li>
             <li>
@@ -423,6 +417,7 @@
       </div>
     </div>
   </footer>
+
   <script src="setups.js" defer></script>
 </body>
 </html>

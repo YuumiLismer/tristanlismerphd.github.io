@@ -117,9 +117,9 @@
   function syncLockUI() {
     btnLock.classList.toggle('locked', locked);
     btnLock.classList.toggle('unlocked', !locked);
-    btnLock.textContent = locked ? '633 nm LOCK: ON' : '633 nm LOCK: OFF';
+    btnLock.textContent = locked ? 'Phase Lock: On' : 'Phase Lock: Off';
     ledEl.classList.toggle('unlocked', !locked);
-    statusEl.textContent = locked ? 'XPS CLOSED-LOOP' : 'FREE-RUNNING DRIFT';
+    statusEl.textContent = locked ? 'Phase Lock: On' : 'Phase Lock: Off';
   }
 
   btnA.addEventListener('click', () => { if (kappaRunning) return; shutters.A = !shutters.A; syncShutterUI(); });
@@ -154,7 +154,7 @@
     kappaMax = 1e-6;
     savedShutters = { ...shutters };
     btnKappa.classList.add('running');
-    btnKappa.textContent = 'SWEEPING 8 SHUTTERS…';
+    btnKappa.textContent = 'Measuring…';
   });
 
   function computeProfile(phiA, phiB, sA, sB, sC) {
@@ -235,7 +235,7 @@
           syncShutterUI();
           kappaRunning = false;
           btnKappa.classList.remove('running');
-          btnKappa.textContent = 'MEASURE κ (8-SHUTTER)';
+          btnKappa.textContent = 'Measure κ';
         }
       }
     }
@@ -309,7 +309,7 @@
     // Scope label
     ctx.fillStyle = 'rgba(160, 164, 174, 0.72)';
     ctx.font = '10px "JetBrains Mono", monospace';
-    ctx.fillText('ROW y = 512 CROSS-SECTION  |  x ∈ [-6.55, +6.55] mm', 10, CAM_H + 14);
+    ctx.fillText('Intensity cross-section', 10, CAM_H + 14);
 
     // Update numeric telemetry every 6 frames for crisp readability
     if (frameCount % 6 === 0) {

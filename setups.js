@@ -87,16 +87,16 @@
       // Coincidence rate normalized to distinguishable baseline = 1.0
       // For |Phi+> input & |Phi-> projection (WP1=22.5, WP12=22.5), HOM dip drops to 1 - 0.94 = 0.06
       const dip = (st.wp1Entangled && st.wp12Entangled) ? (1 - v) : (0.5 + 0.5 * (1 - v));
-      teleState.textContent = st.wp1Entangled ? '(|HH⟩+|VV⟩)/√2' : '|H⟩|H⟩ (Prod)';
+      teleState.textContent = st.wp1Entangled ? '(|HH⟩+|VV⟩)/√2' : '|H⟩|H⟩';
       teleState.className = 'tele-val ' + (st.wp1Entangled ? 'ir' : '');
-      teleMeas.textContent = st.wp12Entangled ? 'Bell Basis (22.5°)' : 'Product Basis (0°)';
-      teleHom.textContent = `${(v * 100).toFixed(1)}%  (C=${dip.toFixed(2)})`;
+      teleMeas.textContent = st.wp12Entangled ? 'Bell Basis' : 'Product Basis';
+      teleHom.textContent = `${(v * 100).toFixed(1)}%`;
       teleHom.className = 'tele-val ' + (v > 0.8 ? 'ok' : 'warn');
       if (st.realSector) {
-        teleRank.textContent = '10 vs 9 (TNL GAP)';
+        teleRank.textContent = '10 vs 9 (Mismatch)';
         teleRank.className = 'tele-val warn';
       } else {
-        teleRank.textContent = '16 = 16 (TL HOLDS)';
+        teleRank.textContent = '16 vs 16 (Match)';
         teleRank.className = 'tele-val ok';
       }
     }
@@ -138,8 +138,8 @@
       tlCanvas.style.cursor = found ? 'pointer' : 'default';
       if (inspector) {
         inspector.textContent = found
-          ? `[${found.label}] ${found.info}`
-          : 'Hover any optical component on the bench to inspect its lab specifications.';
+          ? `${found.label}: ${found.info}`
+          : 'Hover any optical component to see its role in the setup.';
       }
     });
 
@@ -189,7 +189,7 @@
 
       ctx.fillStyle = '#a0a4ae';
       ctx.font = '9px "JetBrains Mono", monospace';
-      ctx.fillText('HOM DIP (τ)', px + 8, hy + 15);
+      ctx.fillText('HOM Dip (τ)', px + 8, hy + 15);
 
       const gx = px + 10, gy = hy + 28, gw = pw - 20, gh = 92;
       ctx.strokeStyle = 'rgba(255,255,255,0.08)';
@@ -242,7 +242,7 @@
 
       ctx.fillStyle = '#a0a4ae';
       ctx.font = '9px "JetBrains Mono", monospace';
-      ctx.fillText(st.realSector ? 'REAL FOIL SVD' : 'FULL QM SVD', px + 8, sy + 15);
+      ctx.fillText(st.realSector ? 'Real Subset SVD' : 'Full Dataset SVD', px + 8, sy + 15);
 
       const rankAll = st.realSector ? 10 : 16;
       const rankProd = st.realSector ? 9 : 16;
@@ -273,8 +273,8 @@
         }
       };
 
-      drawRankStrip('All D(S,E)', rankAll, sy + 34, '#38bdf8');
-      drawRankStrip('Prod D_prod', rankProd, sy + 118, st.realSector ? '#f5b942' : '#2dd4bf');
+      drawRankStrip('All states', rankAll, sy + 34, '#38bdf8');
+      drawRankStrip('Product', rankProd, sy + 118, st.realSector ? '#f5b942' : '#2dd4bf');
     }
 
     function renderTL() {
@@ -302,8 +302,8 @@
 
       ctx.fillStyle = 'rgba(241,240,235,0.55)';
       ctx.font = '600 10px "JetBrains Mono", monospace';
-      ctx.fillText('PREPARATION STAGE (60 STABILIZER STATES)', 20, 26);
-      ctx.fillText('MEASUREMENT STAGE (60 EFFECTS)', 488, 26);
+      ctx.fillText('PREPARATION', 20, 26);
+      ctx.fillText('MEASUREMENT', 488, 26);
 
       // Delay stage offset visually reflects tauFs
       const dShift = (st.tauFs / 200) * 14;
@@ -582,21 +582,21 @@
     function updateTelemetry() {
       const nOpen = (st.open.A ? 1 : 0) + (st.open.B ? 1 : 0) + (st.open.C ? 1 : 0);
       if (st.fixOn) {
-        teleCamVis.textContent = nOpen >= 2 ? 'AB 1.00 · AC 1.00 · BC 1.00' : 'SINGLE PATH';
+        teleCamVis.textContent = nOpen >= 2 ? 'All pairs (V = 1.00)' : 'Single path';
         teleCamVis.className = 'tele-val ok';
-        telePdVis.textContent = (st.open.A && st.open.B) ? '1.00 (633 nm LOCK READY)' : 'BLOCKED';
+        telePdVis.textContent = (st.open.A && st.open.B) ? 'Active (V = 1.00)' : 'Path blocked';
         telePdVis.className = 'tele-val ' + ((st.open.A && st.open.B) ? 'ok' : 'warn');
-        teleDiag.textContent = 'OPTIMAL (HWP_B + POL + ANA)';
+        teleDiag.textContent = 'Balanced';
         teleDiag.className = 'tele-val ok';
       } else {
-        teleCamVis.textContent = 'AB 1.00 · AC 0.00 · BC 0.00';
+        teleCamVis.textContent = 'AB only (AC, BC = 0)';
         teleCamVis.className = 'tele-val warn';
-        telePdVis.textContent = '0.00 (NO ARM B AT PD!)';
+        telePdVis.textContent = 'No interference';
         telePdVis.className = 'tele-val warn';
-        teleDiag.textContent = 'MISSING HWP_B & ANALYZER';
+        teleDiag.textContent = 'Orthogonal at camera/PD';
         teleDiag.className = 'tele-val warn';
       }
-      teleRank.textContent = 'K = n²−1 (8 for 3-path)';
+      teleRank.textContent = 'K = n² − 1';
     }
 
     function syncButtons() {
@@ -605,7 +605,7 @@
       btnC.classList.toggle('on', st.open.C);
       btnFix.classList.toggle('locked', st.fixOn);
       btnFix.classList.toggle('unlocked', !st.fixOn);
-      btnFix.textContent = st.fixOn ? 'OPTICS FIX: APPLIED' : 'OPTICS FIX: AS DRAWN';
+      btnFix.textContent = st.fixOn ? 'HWP_B & Polarizers: In' : 'HWP_B & Polarizers: Out';
       updateTelemetry();
     }
 
@@ -637,8 +637,8 @@
       hoiCanvas.style.cursor = found ? 'pointer' : 'default';
       if (inspector) {
         inspector.textContent = found
-          ? `[${found.label}] ${found.info}`
-          : 'Hover any optic on the 3-path bench to inspect its Jones-calculus role.';
+          ? `${found.label}: ${found.info}`
+          : 'Hover any optical component to see its role in the interferometer.';
       }
     });
 
@@ -674,7 +674,7 @@
 
       ctx.fillStyle = '#a0a4ae';
       ctx.font = '9px "JetBrains Mono", monospace';
-      ctx.fillText('PI-MAX 4 FRINGES (790nm)', px + 10, py + 18);
+      ctx.fillText('Camera (790 nm)', px + 10, py + 18);
 
       const phiA = slidePhaseRad(st.thetaA, 790);
       const phiB = slidePhaseRad(st.thetaB, 790);
@@ -712,7 +712,7 @@
       // 633 nm Photodiode Lock Signal (bottom half)
       ctx.fillStyle = '#a0a4ae';
       ctx.font = '9px "JetBrains Mono", monospace';
-      ctx.fillText('633nm PD LOCK SIGNAL', px + 10, py + 190);
+      ctx.fillText('Lock Photodiode (633 nm)', px + 10, py + 190);
 
       const ly = py + 202, lh = 110;
       ctx.fillStyle = '#0b0d11';
@@ -753,10 +753,7 @@
 
       ctx.fillStyle = st.fixOn ? '#2dd4bf' : '#e83b56';
       ctx.font = '600 8.5px "JetBrains Mono", monospace';
-      ctx.fillText(st.fixOn ? 'SLIT LOCK: ACTIVE' : 'NO A-B FRINGES AT PD', px + 10, py + 332);
-      ctx.fillStyle = '#696e7a';
-      ctx.font = '8px "JetBrains Mono", monospace';
-      ctx.fillText('Matches interferometer.py', px + 10, py + 354);
+      ctx.fillText(st.fixOn ? 'A–B lock fringes clear' : 'No A–B fringes at PD', px + 10, py + 332);
     }
 
     function renderHOI() {
@@ -774,7 +771,7 @@
 
       ctx.fillStyle = 'rgba(241,240,235,0.55)';
       ctx.font = '600 10px "JetBrains Mono", monospace';
-      ctx.fillText('DEC 2026 THREE-PATH PBS INTERFEROMETER (790 nm SIGNAL + 633 nm LOCK)', 20, 26);
+      ctx.fillText('THREE-PATH PBS INTERFEROMETER', 20, 26);
 
       const hl = (id) => st.hoverId === id;
       const p1x = 204, p1y = 274;
