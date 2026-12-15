@@ -28,7 +28,7 @@
       <div class="container">
         <h1>Research &amp; Optical Setups</h1>
         <p>
-          My PhD work at the Institute for Quantum Computing focuses on precision photonic tests of quantum foundations: building free-space SPDC sources and stabilized interferometers, and analyzing the resulting photon-count data in a theory-agnostic framework (Generalized Probabilistic Theories) without assuming quantum mechanics up front.
+          My PhD work at the Institute for Quantum Computing tests foundational principles of quantum mechanics using single photons. The core challenge is avoiding circularity: standard quantum state tomography already assumes quantum mechanics is right. Instead, we build high-stability free-space photonic setups, measure large tables of raw detection probabilities across many preparations and measurements, and fit them inside the theory-agnostic framework of <strong>Generalized Probabilistic Theories (GPTs)</strong>. Using cross-validation, the data itself selects the minimum state-space dimension needed to explain the experiment—allowing us to test whether quantum mechanics holds or if post-quantum degrees of freedom appear.
         </p>
       </div>
     </section>
@@ -108,9 +108,48 @@
             </div>
           </div>
         </div>
-        <p class="figure-caption">
-          Adapted from T. S. Lismer, K. B. Felefele, R. W. Spekkens, and K. J. Resch, <em>Experimental Test of the Principle of Tomographic Locality</em>. Sweep the delay stage across the 94%-visibility HOM coincidence dip, or switch between the full 60&times;60 matrix and the 24&times;24 real-amplitude subset.
+        <p class="figure-caption" style="margin-bottom: 2rem;">
+          Figure 1A: Experimental layout adapted from Lismer, Felefele, Spekkens &amp; Resch. Click <code>WP1</code>, <code>WP12</code>, or <code>Delay &tau;</code> directly on the bench to toggle the state, measurement basis, or temporal overlap.
         </p>
+
+        <!-- FIGURE 1B: EXPERIMENTAL RESULTS (FIGS. 4 & 5) -->
+        <div class="figure-box">
+          <div class="figure-header">
+            <span>Figure 1B — Experimental Results: Model Selection &amp; Effective Rank</span>
+            <span class="muted" id="tl-res-hover">Figs. 4 &amp; 5 · Lismer et al.</span>
+          </div>
+          <div class="canvas-wrap">
+            <canvas id="tl-results-canvas" width="920" height="340"></canvas>
+          </div>
+          <div class="figure-controls">
+            <div class="ctrl-row">
+              <div class="ctrl-group">
+                <span class="ctrl-label">Result view</span>
+                <button type="button" class="ctrl-btn on" id="tl-res-svd">Effective Rank (SVD, Fig. 5)</button>
+                <button type="button" class="ctrl-btn" id="tl-res-cv">Model Selection (10-Fold CV, Fig. 4)</button>
+              </div>
+              <div class="ctrl-group">
+                <button type="button" class="ctrl-btn locked" id="tl-res-log">Scale: log10</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="figure-caption" style="margin-bottom: 1.5rem;">
+          Hover any bar to inspect values. In 10-fold cross-validation (Fig. 4), embedding dimension <strong>d&sup2; = 16</strong> minimizes test &chi;&sup2;/pt while d&sup2; = 25 overfits. Above the empirically measured <code>10&minus;1</code> noise floor (Fig. 5), the full quantum dataset shows all 16 singular values for both all states and product states, whereas the real-amplitude benchmark drops to rank 9 for product states vs. rank 10 overall.
+        </p>
+
+        <div class="prose">
+          <h3>What we can conclude</h3>
+          <p>
+            <strong>1. Tomographic locality holds at our experimental precision:</strong> Comparing the full 60&times;60 matrix against strictly factorizing product states yields identical effective rank (<strong>16 vs. 16</strong>), meaning entangled measurements reveal no extra state-space dimensions beyond local tomography.
+          </p>
+          <p>
+            <strong>2. Our method catches a violation when one is present:</strong> Restricting the exact same dataset and analysis pipeline to the 24&times;24 real-amplitude sector (simulating Real Quantum Theory) produces a clean <strong>10 vs. 9 rank gap</strong>—directly isolating the holistic <em>Y&otimes;Y</em> degree of freedom that local real measurements cannot see.
+          </p>
+          <p>
+            <strong>3. A practical handle on tensor products:</strong> Real state preparations and Bell measurements are never perfectly factorizing, but local waveplates in separate spatial arms are. Constraining only the local transformations to factorize (reducing 1,860 fit parameters to 478) gives a general way to reconstruct a bipartite tensor-product structure directly from experimental data.
+          </p>
+        </div>
       </div>
     </section>
 
@@ -185,9 +224,33 @@
             </div>
           </div>
         </div>
-        <p class="figure-caption">
-          Interactive port of my Python Jones-calculus interferometer model. Toggle <code>HWP_B &amp; polarizers</code> out of the beam to see why arm B otherwise misses the lock photodiode and arm C arrives orthogonal to A+B at the camera.
+        <p class="figure-caption" style="margin-bottom: 2rem;">
+          Figure 2A: Interactive port of my Jones-calculus interferometer model. Click arms A/B/C, the glass slides, or <code>HWP_B</code> directly on the diagram to see how polarization routing controls visibility at both the camera and the 633&thinsp;nm lock photodiode.
         </p>
+
+        <!-- FIGURE 2B: GPT RANK SWEEP VALIDATION -->
+        <div class="figure-box">
+          <div class="figure-header">
+            <span>Figure 2B — Theory Validation: Joint GPT Rank Sweep (10-Fold CV)</span>
+            <span class="muted" id="hoi-res-hover">Simulated 4-slit validation · 10-fold CV · shared pixel effects V</span>
+          </div>
+          <div class="canvas-wrap">
+            <canvas id="hoi-results-canvas" width="920" height="280"></canvas>
+          </div>
+        </div>
+        <p class="figure-caption" style="margin-bottom: 1.5rem;">
+          Hover any rank <em>K = 1&hellip;20</em> to inspect train and test &chi;&sup2;/pt from the joint bilinear ALS fitter on simulated Poisson-noisy interference matrices (1-, 2-, 3-, and 4-slit configurations stacked with shared pixel effects).
+        </p>
+
+        <div class="prose">
+          <h3>Status &amp; what the experiment tests</h3>
+          <p>
+            Unlike a standard Sorkin &kappa; measurement—which only checks a single linear combination of intensities—measuring the joint GPT rank directly determines the full dimension of the interference state space. In our validated theory pipeline above, classical non-interfering models (<em>K = 4</em>) severely underfit, test error hits its exact minimum at the quantum prediction <strong>K = n&sup2; &minus; 1 = 15</strong>, and higher ranks (<em>K &gt; 15</em>) overfit the shot noise.
+          </p>
+          <p>
+            With the optical model, 3&thinsp;ns single-photon camera delay search, Logic16 time-tagging GUI, and slide phase-lock software in place, the next milestone is running simultaneous 633&thinsp;nm stabilization and 790&thinsp;nm single-photon acquisition to apply this same rank test directly to multi-path lab data.
+          </p>
+        </div>
       </div>
     </section>
 
@@ -304,6 +367,7 @@
     </div>
   </footer>
 
-  <script src="setups.js?v=20261215d" defer></script>
+  <script src="setups.js?v=20261215e" defer></script>
+  <script src="results_plots.js?v=20261215e" defer></script>
 </body>
 </html>
