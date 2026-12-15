@@ -117,9 +117,9 @@
   function syncLockUI() {
     btnLock.classList.toggle('locked', locked);
     btnLock.classList.toggle('unlocked', !locked);
-    btnLock.textContent = locked ? 'Phase Lock: On' : 'Phase Lock: Off';
-    ledEl.classList.toggle('unlocked', !locked);
-    statusEl.textContent = locked ? 'Phase Lock: On' : 'Phase Lock: Off';
+    btnLock.textContent = locked ? 'Phase lock: on' : 'Phase lock: off';
+    if (ledEl) ledEl.classList.toggle('unlocked', !locked);
+    if (statusEl) statusEl.textContent = locked ? 'Phase lock: on' : 'Phase lock: off';
   }
 
   btnA.addEventListener('click', () => { if (kappaRunning) return; shutters.A = !shutters.A; syncShutterUI(); });
@@ -229,7 +229,7 @@
           const sigma = locked ? 0.0008 : 0.0012;
           lastKappaStr = `${kappaVal >= 0 ? '+' : ''}${kappaVal.toFixed(4)} ± ${sigma.toFixed(4)}`;
           teleKappa.textContent = lastKappaStr;
-          teleKappa.className = 'tele-val ' + (Math.abs(kappaVal) < 0.005 ? 'ok' : 'warn');
+          teleKappa.className = 'readout-val ' + (Math.abs(kappaVal) < 0.005 ? 'ok' : 'warn');
 
           Object.assign(shutters, savedShutters);
           syncShutterUI();
@@ -319,7 +319,7 @@
 
       const rmsErr = Math.hypot(residualA, residualB) * 1000;
       teleErr.textContent = `${rmsErr.toFixed(1)} mrad`;
-      teleErr.className = 'tele-val ' + (rmsErr < 25 ? 'ok' : 'warn');
+      teleErr.className = 'readout-val ' + (rmsErr < 25 ? 'ok' : 'warn');
     }
 
     requestAnimationFrame(step);

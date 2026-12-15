@@ -3,447 +3,281 @@
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Tristan S. Lismer — Experimental Quantum Optics &amp; Photonics</title>
-  <meta name="description" content="Tristan S. Lismer — PhD Candidate at the Institute for Quantum Computing (University of Waterloo). Free-space interferometry, SPDC photon sources, single-photon imaging, phase stabilization, and Python hardware control."/>
+  <title>Tristan S. Lismer — Quantum Optics &amp; Photonics</title>
+  <meta name="description" content="Tristan S. Lismer — Physics PhD Candidate at the Institute for Quantum Computing, University of Waterloo. Experimental quantum optics, free-space interferometry, SPDC sources, and Python lab software."/>
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet"/>
-  <link rel="stylesheet" href="styles.css?v=20261215b"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="styles.css?v=20261215c"/>
 </head>
 <body>
-  <div class="spectrum-bar" aria-hidden="true"></div>
-
   <header class="site-header">
     <div class="nav-wrap">
-      <a href="/" class="brand">
-        <span class="brand-dot" aria-hidden="true"></span>
-        <span>TRISTAN LISMER</span>
-        <span class="brand-sub">IQC WATERLOO</span>
-      </a>
+      <a href="/" class="brand">Tristan Lismer <span>IQC Waterloo</span></a>
       <ul class="nav-links">
         <li><a href="/" class="active">Overview</a></li>
         <li><a href="/research.html">Research</a></li>
         <li><a href="/cv.html">CV</a></li>
         <li><a href="/personal.html">Endurance</a></li>
       </ul>
-      <a href="mailto:tlismer@uwaterloo.ca" class="nav-cta">tlismer@uwaterloo.ca</a>
     </div>
   </header>
 
   <main>
-    <!-- ==================== HERO ==================== -->
-    <section class="hero">
+    <!-- ==================== INTRO ==================== -->
+    <section class="intro-section">
       <div class="container">
-        <div class="hero-grid">
-          <div>
-            <div class="hero-kicker">
-              <span class="status-pill">PHD CANDIDATE · IQC WATERLOO</span>
-              <span>QUANTUM OPTICS &amp; PHOTONICS</span>
-            </div>
-            <h1>
-              Building free-space photonic experiments to <span class="accent">test quantum mechanics.</span>
-            </h1>
-            <p class="hero-lead">
-              I design, align, stabilize, and automate single-photon optics experiments at the Institute for Quantum Computing — working across <strong>SPDC photon-pair sources</strong>, <strong>multi-path interferometers</strong>, <strong>active phase stabilization</strong>, <strong>emICCD single-photon imaging</strong>, and <strong>Python hardware control &amp; data analysis</strong>.
+        <div class="intro-grid">
+          <div class="intro-copy">
+            <h1>Experimental quantum optics and photonic instrumentation.</h1>
+            <p>
+              I am a Physics PhD candidate at the Institute for Quantum Computing (University of Waterloo) working with Prof. Kevin Resch. I build free-space single-photon experiments that test foundational predictions of quantum mechanics.
             </p>
-            <div class="btn-row">
-              <a href="/research.html" class="btn btn-primary">Interactive Setups &rarr;</a>
-              <a href="/cv_tristan_lismer.pdf" target="_blank" class="btn btn-secondary">CV (PDF) &darr;</a>
-              <a href="https://github.com/YuumiLismer" target="_blank" class="btn btn-secondary">GitHub &nearr;</a>
+            <p>
+              Most of my work sits between the optical table and Python: aligning SPDC entangled photon sources, phase-stabilizing multi-path interferometers, gating a single-photon emICCD camera down to 3&thinsp;ns, and writing hardware drivers, alignment GUIs, and statistical fitting pipelines.
+            </p>
+            <div class="inline-links">
+              <a href="/research.html" class="text-link">Research &amp; optical setups &rarr;</a>
+              <a href="/cv_tristan_lismer.pdf" target="_blank" class="text-link">CV (PDF)</a>
+              <a href="https://github.com/YuumiLismer" target="_blank" class="text-link">GitHub</a>
+              <a href="mailto:tlismer@uwaterloo.ca" class="text-link">tlismer@uwaterloo.ca</a>
             </div>
-            <div class="hero-meta-row">
-              <span><strong>Affiliation</strong>Institute for Quantum Computing, UWaterloo</span>
-              <span><strong>Advisor</strong>Prof. Kevin Resch</span>
-              <span><strong>Location</strong>Waterloo, ON · Canada</span>
+            <div class="meta-line">
+              <span>Waterloo, Ontario</span>
+              <span>PhD Physics (Quantum Information), 2022–present</span>
             </div>
           </div>
 
-          <!-- LIVE 3-PATH INTERFEROMETER SIMULATOR -->
-          <div class="instrument" aria-label="Interactive 3-path quantum interferometer">
-            <div class="instrument-bar">
-              <span class="instrument-title">
-                <span class="led" id="lock-led"></span>
-                <span>3-Path Interferometer</span>
-              </span>
-              <span id="lock-status-text">Phase Lock: On</span>
-            </div>
+          <!-- INTERACTIVE 3-PATH FRINGE FIGURE -->
+          <div>
+            <div class="figure-box" aria-label="Three-path interferometer simulation">
+              <div class="figure-header">
+                <span>Three-path interferometer (PI-MAX 4 view)</span>
+                <span class="muted" id="lock-status-text">Phase lock: on</span>
+              </div>
 
-            <div class="canvas-wrap">
-              <canvas id="interferometer-canvas" width="640" height="340"></canvas>
-              <div class="canvas-hud">
-                <span>PI-MAX 4 emICCD</span>
-                <span>790 nm signal · 633 nm reference</span>
+              <div class="canvas-wrap">
+                <canvas id="interferometer-canvas" width="640" height="330"></canvas>
               </div>
-            </div>
 
-            <div class="telemetry-strip">
-              <div class="tele-cell">
-                <span class="tele-label">Open Paths</span>
-                <span class="tele-val ir" id="tele-state">ABC</span>
-              </div>
-              <div class="tele-cell">
-                <span class="tele-label">Visibility</span>
-                <span class="tele-val" id="tele-vis">99.4%</span>
-              </div>
-              <div class="tele-cell">
-                <span class="tele-label">Phase Drift</span>
-                <span class="tele-val ok" id="tele-err">2.4 mrad</span>
-              </div>
-              <div class="tele-cell">
-                <span class="tele-label">Sorkin &kappa;</span>
-                <span class="tele-val ok" id="tele-kappa">+0.0002 &plusmn; 0.0008</span>
-              </div>
-            </div>
-
-            <div class="instrument-controls">
-              <div class="ctrl-row">
-                <div class="shutter-group">
-                  <span class="ctrl-label">Paths</span>
-                  <button type="button" class="shutter-btn on" id="shutter-a">A</button>
-                  <button type="button" class="shutter-btn on" id="shutter-b">B</button>
-                  <button type="button" class="shutter-btn on" id="shutter-c">C</button>
+              <div class="readout-row">
+                <div class="readout-cell">
+                  <span class="readout-label">Open paths</span>
+                  <span class="readout-val ir" id="tele-state">ABC</span>
                 </div>
-                <div class="shutter-group">
-                  <button type="button" class="mode-btn locked" id="lock-toggle">Phase Lock: On</button>
-                  <button type="button" class="mode-btn kappa-btn" id="kappa-measure">Measure &kappa;</button>
+                <div class="readout-cell">
+                  <span class="readout-label">Visibility</span>
+                  <span class="readout-val" id="tele-vis">99.4%</span>
                 </div>
-              </div>
-              <div class="slider-grid">
-                <label class="slider-box">
-                  <span class="slider-head"><span>Phase A</span><span id="phase-a-val">+0.00 rad</span></span>
-                  <input type="range" id="phase-a" min="-3.14" max="3.14" step="0.02" value="0"/>
-                </label>
-                <label class="slider-box">
-                  <span class="slider-head"><span>Phase B</span><span id="phase-b-val">+0.00 rad</span></span>
-                  <input type="range" id="phase-b" min="-3.14" max="3.14" step="0.02" value="0"/>
-                </label>
-              </div>
-            </div>
-
-            <div class="instrument-foot">
-              <span>Toggle paths or turn off the phase lock to see thermal fringe drift</span>
-              <a href="/research.html">Full optical layout &rarr;</a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== CORE AREAS ==================== -->
-    <div class="spec-strip">
-      <div class="container">
-        <div class="spec-grid">
-          <div class="spec-item">
-            <div class="spec-num">Photonics</div>
-            <div class="spec-title">SPDC Sources &amp; Interferometry</div>
-            <div class="spec-desc">BBO and PPKTP photon-pair sources, multi-path PBS interferometers, and polarization tomography.</div>
-          </div>
-          <div class="spec-item">
-            <div class="spec-num">Detection</div>
-            <div class="spec-title">Single-Photon Imaging &amp; Counting</div>
-            <div class="spec-desc">Gated PI-MAX 4 emICCD imaging, APD coincidence detection, and UQD Logic16 time-tagging.</div>
-          </div>
-          <div class="spec-item">
-            <div class="spec-num">Stabilization</div>
-            <div class="spec-title">Active Phase &amp; Rate Locking</div>
-            <div class="spec-desc">633 nm reference feedback and motorized waveplate/slide control over multi-hour runs.</div>
-          </div>
-          <div class="spec-item">
-            <div class="spec-num">Software</div>
-            <div class="spec-title">Hardware Control &amp; Modeling</div>
-            <div class="spec-desc">Python instrument drivers, live alignment GUIs, Jones-calculus models, and statistical fitting.</div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- ==================== PROJECTS ==================== -->
-    <section class="section" id="systems">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <div class="eyebrow">Projects</div>
-            <h2 class="section-title">Experimental &amp; Software Work</h2>
-          </div>
-        </div>
-
-        <div class="systems-grid">
-          <article class="system-card">
-            <div>
-              <div class="card-top">
-                <span class="card-id">QUANTUM FOUNDATIONS</span>
-                <span>790 nm SPDC</span>
-              </div>
-              <h3>Experimental Test of Tomographic Locality</h3>
-              <p>
-                Built and ran a two-photon polarization experiment testing whether composite quantum states can be fully characterized by local measurements alone, without assuming quantum mechanics in the data analysis.
-              </p>
-              <ul class="spec-list">
-                <li>Pulsed Ti:sapphire SHG + orthogonally oriented &beta;-BBO SPDC source</li>
-                <li>94% visibility Hong-Ou-Mandel interference at a central polarizing beam splitter</li>
-                <li>3,600 stabilizer state/measurement combinations analyzed via cross-validated GPT tomography</li>
-              </ul>
-            </div>
-            <div class="card-foot">
-              <div class="tags">
-                <span class="tag">SPDC</span>
-                <span class="tag">Two-Photon Interference</span>
-                <span class="tag">Tomography</span>
-              </div>
-              <a href="/research.html#configurations" class="card-link">Interactive Setup &rarr;</a>
-            </div>
-          </article>
-
-          <article class="system-card">
-            <div>
-              <div class="card-top">
-                <span class="card-id">INTERFEROMETRY</span>
-                <span>790 nm / 633 nm</span>
-              </div>
-              <h3>Higher-Order Interference in a 3-Path Interferometer</h3>
-              <p>
-                Free-space three-path PBS interferometer with heralded single photons, co-propagating 633&thinsp;nm He-Ne phase stabilization, and gated single-photon imaging on a PI-MAX&nbsp;4 emICCD camera.
-              </p>
-              <ul class="spec-list">
-                <li>Jones-calculus optical model tracking power balance and fringe visibility across all ports</li>
-                <li>Automated 3&thinsp;ns herald gate delay search and pump-power herald rate stabilization</li>
-                <li>Cross-validated matrix factorization testing quantum state-space dimension (K = n&sup2;&minus;1)</li>
-              </ul>
-            </div>
-            <div class="card-foot">
-              <div class="tags">
-                <span class="tag">Interferometry</span>
-                <span class="tag">Phase Stabilization</span>
-                <span class="tag">PI-MAX 4</span>
-              </div>
-              <a href="/research.html#configurations" class="card-link">Interactive Setup &rarr;</a>
-            </div>
-          </article>
-
-          <article class="system-card">
-            <div>
-              <div class="card-top">
-                <span class="card-id">INSTRUMENTATION</span>
-                <span>PYTHON / PYQT</span>
-              </div>
-              <h3>Real-Time Singles &amp; Coincidence Counter</h3>
-              <p>
-                Python acquisition GUI and overnight stability logger for the UQD Logic16 time-tagger, written to replace legacy LabVIEW VIs during daily source and interferometer alignment.
-              </p>
-              <ul class="spec-list">
-                <li>Live singles, arbitrary 16-channel coincidence patterns, and accidental subtraction</li>
-                <li>Real-time arrival-time histogramming, CAR, heralding efficiency, and auto-delay alignment</li>
-                <li>Unattended overnight logging with Allan deviation and detector dead-time reports</li>
-              </ul>
-            </div>
-            <div class="card-foot">
-              <div class="tags">
-                <span class="tag">Python</span>
-                <span class="tag">PyQt</span>
-                <span class="tag">Time Tagging</span>
-                <span class="tag">DAQ</span>
-              </div>
-              <a href="/research.html" class="card-link">Details &rarr;</a>
-            </div>
-          </article>
-
-          <article class="system-card">
-            <div>
-              <div class="card-top">
-                <span class="card-id">OPTICAL TRACKING</span>
-                <span>QUEEN'S UNIVERSITY</span>
-              </div>
-              <h3>Balloon-Borne Telescope Attitude Determination</h3>
-              <p>
-                Undergraduate thesis developing a real-time optical tracking method to determine the pointing orientation of a stratospheric balloon-borne telescope from onboard camera frames (Advisor: Prof. Laura Fissel).
-              </p>
-              <ul class="spec-list">
-                <li>Frame-by-frame centroid extraction and real-time attitude estimation</li>
-                <li>Designed for low-latency onboard operation under stratospheric flight constraints</li>
-              </ul>
-            </div>
-            <div class="card-foot">
-              <div class="tags">
-                <span class="tag">Optical Imaging</span>
-                <span class="tag">Tracking</span>
-                <span class="tag">Astrophysics</span>
-              </div>
-              <a href="/cv.html" class="card-link">CV &rarr;</a>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== SKILLS ==================== -->
-    <section class="section" id="capabilities">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <div class="eyebrow">Technical Skills</div>
-            <h2 class="section-title">Hands-On Lab &amp; Software Stack</h2>
-          </div>
-        </div>
-
-        <div class="matrix-grid">
-          <div class="matrix-col">
-            <div class="matrix-head">Optics</div>
-            <h3>Bench &amp; Alignment</h3>
-            <ul>
-              <li>Free-space interferometry</li>
-              <li>SPDC photon-pair sources (BBO, PPKTP)</li>
-              <li>395 / 405 / 633 / 790 / 810 nm lasers</li>
-              <li>Single-mode fiber coupling</li>
-              <li>Polarization optics &amp; state tomography</li>
-              <li>HOM two-photon interference</li>
-            </ul>
-          </div>
-          <div class="matrix-col">
-            <div class="matrix-head">Hardware</div>
-            <h3>Detection &amp; Control</h3>
-            <ul>
-              <li>PI-MAX 4 emICCD gated imaging</li>
-              <li>Si APD single-photon detectors</li>
-              <li>UQD Logic16 time-taggers</li>
-              <li>Motorized rotation &amp; delay stages</li>
-              <li>Active phase &amp; rate stabilization</li>
-              <li>LabVIEW-to-Python migration</li>
-            </ul>
-          </div>
-          <div class="matrix-col">
-            <div class="matrix-head">Software</div>
-            <h3>Simulation &amp; Analysis</h3>
-            <ul>
-              <li>Python (NumPy, SciPy, JAX, QuTiP)</li>
-              <li>PyQt / pyqtgraph live lab GUIs</li>
-              <li>Jones-calculus optical modeling</li>
-              <li>Cross-validated matrix factorization</li>
-              <li>Open quantum systems (Lindblad)</li>
-              <li>Git, Linux &amp; SLURM clusters</li>
-            </ul>
-          </div>
-          <div class="matrix-col">
-            <div class="matrix-head">Experience</div>
-            <h3>Background</h3>
-            <ul>
-              <li>PhD Researcher, IQC Waterloo</li>
-              <li>TA: Photonic Quantum Tech Lab (PHYS 761)</li>
-              <li>TA: Geometrical &amp; Physical Optics</li>
-              <li>Canadian Nuclear Safety Commission (2 terms)</li>
-              <li>BSc Honours Astrophysics, Queen's</li>
-              <li>President, UW Triathlon Club</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== PROFILE, TIMELINE & PUBLICATIONS ==================== -->
-    <section class="section" id="background">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <div class="eyebrow">Background</div>
-            <h2 class="section-title">Experience &amp; Publications</h2>
-          </div>
-          <a href="/cv.html" class="card-link">Full CV &rarr;</a>
-        </div>
-
-        <div class="profile-grid">
-          <div>
-            <div class="portrait-frame">
-              <img src="DSCF7754.jpg" alt="Tristan S. Lismer"/>
-              <div class="portrait-caption">
-                <strong>Tristan S. Lismer</strong>
-                <span>PhD Candidate · Physics (Quantum Information)</span>
-                <span>Institute for Quantum Computing · UWaterloo</span>
-              </div>
-            </div>
-
-            <div class="endurance-callout">
-              <div class="eyebrow">Outside the Lab</div>
-              <p>Ironman triathlete and ultra-trail runner. President of the UW Triathlon Club.</p>
-              <div class="endurance-stats">
-                <div><span>IRONMAN 226 KM</span>11:17:33</div>
-                <div><span>BROMONT 80K (3,330M+)</span>12:03:16</div>
-              </div>
-              <a href="/personal.html" class="card-link">Training &amp; Race Analysis &rarr;</a>
-            </div>
-          </div>
-
-          <div>
-            <div class="timeline">
-              <div class="tl-item">
-                <div class="tl-date">2022 – Present</div>
-                <div class="tl-body">
-                  <h3>PhD Candidate, Physics (Quantum Information)</h3>
-                  <div class="tl-org">Institute for Quantum Computing · University of Waterloo</div>
-                  <p>Experimental photonic tests of quantum foundations with Prof. Kevin Resch. Built SPDC sources, multi-path interferometers, active phase stabilization, and Python acquisition software. Teaching assistant for the graduate Photonic Quantum Technology Lab (PHYS 761) and Optics (PHYS 256).</p>
+                <div class="readout-cell">
+                  <span class="readout-label">Phase drift</span>
+                  <span class="readout-val ok" id="tele-err">2.4 mrad</span>
+                </div>
+                <div class="readout-cell">
+                  <span class="readout-label">Sorkin &kappa;</span>
+                  <span class="readout-val ok" id="tele-kappa">+0.0002 &plusmn; 0.0008</span>
                 </div>
               </div>
 
-              <div class="tl-item">
-                <div class="tl-date">2021 – 2022</div>
-                <div class="tl-body">
-                  <h3>Junior Officer — Regulatory Program Divisions</h3>
-                  <div class="tl-org">Canadian Nuclear Safety Commission (Darlington &amp; Pickering) · Ottawa</div>
-                  <p>Two terms supporting regulatory oversight and engineering review for the Darlington and Pickering nuclear generating stations.</p>
-                </div>
-              </div>
-
-              <div class="tl-item">
-                <div class="tl-date">2018 – 2022</div>
-                <div class="tl-body">
-                  <h3>BSc Honours, Astrophysics</h3>
-                  <div class="tl-org">Queen's University · Kingston, ON</div>
-                  <p>Honours thesis with Prof. Laura Fissel on real-time onboard camera attitude determination for a stratospheric balloon-borne telescope.</p>
-                </div>
-              </div>
-            </div>
-
-            <div class="pub-block">
-              <h3>Publications &amp; Presentations</h3>
-              <ul class="pub-list">
-                <li>
-                  <span class="pub-year">2025</span>
-                  <div>
-                    <span class="pub-title">Experimental Test of the Principle of Tomographic Locality</span><br/>
-                    T. Lismer, K. Felefele, R. W. Spekkens, K. J. Resch &middot; Institute for Quantum Computing &amp; Perimeter Institute.
+              <div class="figure-controls">
+                <div class="ctrl-row">
+                  <div class="ctrl-group">
+                    <span class="ctrl-label">Paths</span>
+                    <button type="button" class="ctrl-btn on" id="shutter-a">A</button>
+                    <button type="button" class="ctrl-btn on" id="shutter-b">B</button>
+                    <button type="button" class="ctrl-btn on" id="shutter-c">C</button>
                   </div>
-                </li>
-                <li>
-                  <span class="pub-year">2022</span>
-                  <div>
-                    <span class="pub-title">Real Time Attitude Determination of a Balloon-Borne Telescope Using Onboard Camera</span><br/>
-                    T. Lismer &middot; Undergraduate Thesis Poster Presentation, Queen's University.
+                  <div class="ctrl-group">
+                    <button type="button" class="ctrl-btn locked" id="lock-toggle">Phase lock: on</button>
+                    <button type="button" class="ctrl-btn" id="kappa-measure">Measure &kappa;</button>
                   </div>
-                </li>
-                <li>
-                  <span class="pub-year">2021</span>
-                  <div>
-                    <span class="pub-title">Examination of low temperature argon plasma by optical emission spectroscopy and comparison with Paschen's curve</span><br/>
-                    A. Micuda, T. Lismer, S. T. Horst, R. Wormington &middot; Queen's PHYS 350 Laboratory Collection.
-                  </div>
-                </li>
-              </ul>
+                </div>
+                <div class="slider-grid">
+                  <label class="slider-box">
+                    <span class="slider-head"><span>Slide A phase</span><span id="phase-a-val">+0.00 rad</span></span>
+                    <input type="range" id="phase-a" min="-3.14" max="3.14" step="0.02" value="0"/>
+                  </label>
+                  <label class="slider-box">
+                    <span class="slider-head"><span>Slide B phase</span><span id="phase-b-val">+0.00 rad</span></span>
+                    <input type="range" id="phase-b" min="-3.14" max="3.14" step="0.02" value="0"/>
+                  </label>
+                </div>
+              </div>
+            </div>
+            <p class="figure-caption">
+              Simulated detector view from my three-path PBS interferometer. Block individual arms, tilt the phase slides, or turn off the 633&thinsp;nm feedback loop to watch thermal phase drift wash out the fringes. <a href="/research.html" class="text-link">See full optical layouts &rarr;</a>
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SELECTED WORK ==================== -->
+    <section class="section" id="work">
+      <div class="container">
+        <h2>Selected Work</h2>
+        <div class="work-list">
+          <div class="work-item">
+            <div class="work-meta">
+              Two-photon SPDC
+              <span class="mono">790 nm · BBO / BiBO</span>
+            </div>
+            <div class="work-body">
+              <h3><a href="/research.html#tomographic-locality" class="text-link">Experimental test of tomographic locality</a></h3>
+              <p>
+                Built and ran a two-photon polarization experiment testing whether bipartite states can always be characterized from local measurements alone. Used a frequency-doubled Ti:sapphire laser pumping two orthogonal &beta;-BBO crystals, recombined the photons at a central PBS with 94% Hong-Ou-Mandel dip visibility, and collected 3,600 stabilizer state/measurement combinations analyzed without assuming quantum theory.
+              </p>
+            </div>
+          </div>
+
+          <div class="work-item">
+            <div class="work-meta">
+              Free-space interferometry
+              <span class="mono">790 nm + 633 nm · PI-MAX 4</span>
+            </div>
+            <div class="work-body">
+              <h3><a href="/research.html#hoi" class="text-link">Higher-order interference in a three-path interferometer</a></h3>
+              <p>
+                Three-path PBS interferometer for heralded single photons with a co-propagating 633&thinsp;nm He-Ne reference beam for active phase stabilization on motorized N-BK7 glass slides. Includes an unattended coarse-to-fine delay search to lock onto a 3&thinsp;ns single-photon camera gate, Jones-calculus polarization modeling, and cross-validated matrix factorization to measure state-space dimension.
+              </p>
+            </div>
+          </div>
+
+          <div class="work-item">
+            <div class="work-meta">
+              Lab software &amp; DAQ
+              <span class="mono">Python · PyQt · UQD Logic16</span>
+            </div>
+            <div class="work-body">
+              <h3>Real-time singles and coincidence counter</h3>
+              <p>
+                Wrote a Python/PyQt desktop counter talking directly to the UQD Logic16 time-tagger DLL so we could retire legacy LabVIEW VIs during alignment. Streams 16-channel singles, configurable coincidence patterns, accidental subtraction, live arrival-time histograms, auto-delay alignment, and overnight stability logs (Allan deviation and APD dead-time/afterpulsing reports).
+              </p>
+            </div>
+          </div>
+
+          <div class="work-item">
+            <div class="work-meta">
+              Optical tracking
+              <span class="mono">Queen's University BSc</span>
+            </div>
+            <div class="work-body">
+              <h3>Balloon-borne telescope attitude determination</h3>
+              <p>
+                Undergraduate honours thesis with Prof. Laura Fissel developing a real-time optical tracking routine to estimate the pointing orientation of a stratospheric balloon-borne telescope directly from onboard camera frames.
+              </p>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ==================== CONTACT CTA ==================== -->
+    <!-- ==================== TECHNICAL STACK ==================== -->
     <section class="section">
       <div class="container">
-        <div class="cta-band">
-          <div>
-            <div class="eyebrow">Contact</div>
-            <h2>Interested in working together?</h2>
-            <p>Connecting with teams in photonic quantum computing, optical engineering, and quantum hardware.</p>
+        <h2>Technical Skills</h2>
+        <div class="stack-grid">
+          <div class="stack-col">
+            <h3>Optical Bench</h3>
+            <ul>
+              <li>Free-space multi-path interferometry</li>
+              <li>Type-I/II SPDC sources (&beta;-BBO, PPKTP)</li>
+              <li>395, 405, 633, 790 &amp; 810&thinsp;nm laser lines</li>
+              <li>Single-mode fiber coupling &amp; beam shaping</li>
+              <li>Hong-Ou-Mandel two-photon interference</li>
+              <li>Polarization tomography</li>
+            </ul>
           </div>
-          <div class="btn-row">
-            <a href="mailto:tlismer@uwaterloo.ca" class="btn btn-primary">tlismer@uwaterloo.ca &rarr;</a>
-            <a href="/cv_tristan_lismer.pdf" target="_blank" class="btn btn-secondary">CV (PDF)</a>
+          <div class="stack-col">
+            <h3>Hardware &amp; Control</h3>
+            <ul>
+              <li>Princeton Instruments PI-MAX 4 emICCD</li>
+              <li>Perkin-Elmer / Excelitas Si APDs</li>
+              <li>UQD Logic16 time-tagging hardware</li>
+              <li>Newport XPS motorized rotation &amp; delay stages</li>
+              <li>Closed-loop phase &amp; pump-rate stabilization</li>
+              <li>Replacing LabVIEW workflows in Python</li>
+            </ul>
+          </div>
+          <div class="stack-col">
+            <h3>Software &amp; Modeling</h3>
+            <ul>
+              <li>Python (NumPy, SciPy, JAX, QuTiP)</li>
+              <li>PyQt5 / pyqtgraph instrument GUIs</li>
+              <li>Jones calculus &amp; optical dispersion models</li>
+              <li>Cross-validated ALS matrix factorization</li>
+              <li>Open quantum systems (Lindblad solvers)</li>
+              <li>Git, Linux &amp; SLURM compute clusters</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== BACKGROUND & PUBLICATIONS ==================== -->
+    <section class="section">
+      <div class="container">
+        <div class="two-col">
+          <div>
+            <img src="DSCF7754.jpg" alt="Tristan Lismer" class="portrait"/>
+            <p class="portrait-note">
+              Outside the lab I'm president of the UW Triathlon Club and run long-course triathlons and mountain ultras (<a href="/personal.html" class="text-link">11:17 Ironman, 12:03 Bromont 80K</a>).
+            </p>
+          </div>
+
+          <div>
+            <h2>Experience &amp; Education</h2>
+            <div class="timeline" style="margin-bottom: 2.5rem;">
+              <div class="tl-item">
+                <div class="tl-date">2022 – present</div>
+                <div>
+                  <h3>PhD Candidate, Physics (Quantum Information)</h3>
+                  <div class="tl-org">Institute for Quantum Computing, University of Waterloo</div>
+                  <p>Experimental photonic tests of quantum theory with Prof. Kevin Resch. TA for the graduate Photonic Quantum Technology Lab (PHYS 761) and Geometrical &amp; Physical Optics (PHYS 256).</p>
+                </div>
+              </div>
+              <div class="tl-item">
+                <div class="tl-date">2021 – 2022</div>
+                <div>
+                  <h3>Junior Officer, Regulatory Program Divisions</h3>
+                  <div class="tl-org">Canadian Nuclear Safety Commission · Ottawa</div>
+                  <p>Two work terms supporting regulatory oversight and technical review for the Darlington and Pickering nuclear generating stations.</p>
+                </div>
+              </div>
+              <div class="tl-item">
+                <div class="tl-date">2018 – 2022</div>
+                <div>
+                  <h3>BSc Honours, Astrophysics</h3>
+                  <div class="tl-org">Queen's University · Kingston</div>
+                  <p>Honours thesis with Prof. Laura Fissel on real-time optical attitude determination for a balloon-borne telescope.</p>
+                </div>
+              </div>
+            </div>
+
+            <h2>Publications &amp; Presentations</h2>
+            <ul class="pub-list">
+              <li>
+                <span class="pub-year">2025</span>
+                <div>
+                  <span class="pub-title">Experimental Test of the Principle of Tomographic Locality</span><br/>
+                  T. S. Lismer, K. B. Felefele, R. W. Spekkens, K. J. Resch &middot; IQC Waterloo &amp; Perimeter Institute.
+                </div>
+              </li>
+              <li>
+                <span class="pub-year">2022</span>
+                <div>
+                  <span class="pub-title">Real Time Attitude Determination of a Balloon-Borne Telescope Using Onboard Camera</span><br/>
+                  T. S. Lismer &middot; Undergraduate Thesis Poster, Queen's University.
+                </div>
+              </li>
+              <li>
+                <span class="pub-year">2021</span>
+                <div>
+                  <span class="pub-title">Examination of low temperature argon plasma by optical emission spectroscopy and comparison with Paschen's curve</span><br/>
+                  A. Micuda, T. S. Lismer, S. T. Horst, R. Wormington &middot; Queen's PHYS 350 Collection.
+                </div>
+              </li>
+            </ul>
           </div>
         </div>
       </div>
@@ -453,18 +287,18 @@
   <footer class="site-footer">
     <div class="container">
       <div class="footer-inner">
-        <span>&copy; 2026 Tristan S. Lismer &middot; Institute for Quantum Computing, University of Waterloo</span>
+        <span>Tristan S. Lismer &middot; Institute for Quantum Computing, University of Waterloo</span>
         <div class="footer-links">
           <a href="/research.html">Research</a>
           <a href="/cv.html">CV</a>
           <a href="/personal.html">Endurance</a>
           <a href="https://github.com/YuumiLismer" target="_blank">GitHub</a>
-          <a href="mailto:tlismer@uwaterloo.ca">Email</a>
+          <a href="mailto:tlismer@uwaterloo.ca">tlismer@uwaterloo.ca</a>
         </div>
       </div>
     </div>
   </footer>
 
-  <script src="interferometer.js?v=20261215b"></script>
+  <script src="interferometer.js?v=20261215c"></script>
 </body>
 </html>

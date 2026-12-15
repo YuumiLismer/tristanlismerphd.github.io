@@ -6,175 +6,132 @@
   <title>Endurance — Tristan S. Lismer</title>
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet"/>
-  <link rel="stylesheet" href="styles.css?v=20261215b"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="styles.css?v=20261215c"/>
 </head>
 <body>
-  <div class="spectrum-bar" aria-hidden="true"></div>
-
   <header class="site-header">
     <div class="nav-wrap">
-      <a href="/" class="brand">
-        <span class="brand-dot" aria-hidden="true"></span>
-        <span>TRISTAN LISMER</span>
-        <span class="brand-sub">IQC WATERLOO</span>
-      </a>
+      <a href="/" class="brand">Tristan Lismer <span>IQC Waterloo</span></a>
       <ul class="nav-links">
         <li><a href="/">Overview</a></li>
         <li><a href="/research.html">Research</a></li>
         <li><a href="/cv.html">CV</a></li>
         <li><a href="/personal.html" class="active">Endurance</a></li>
       </ul>
-      <a href="mailto:tlismer@uwaterloo.ca" class="nav-cta">tlismer@uwaterloo.ca</a>
     </div>
   </header>
 
   <main>
-    <section class="page-hero">
+    <section class="page-intro">
       <div class="container">
-        <div class="eyebrow">Endurance &amp; Training Analytics</div>
-        <h1>Ironman Triathlete &amp; Ultra-Trail Runner</h1>
+        <h1>Running &amp; Triathlon</h1>
         <p>
-          Outside the optics lab, I serve as President of the University of Waterloo Triathlon Club and race long-course triathlon and mountain ultras — logging <strong>2,060&thinsp;km of running</strong> (23,400&thinsp;m D+) and <strong>2,002&thinsp;km of cycling</strong> in 2026 on the way to finishing the <strong>Bromont Ultra 80K</strong> in <strong>12:03:16</strong>.
+          Outside the lab I'm president of the University of Waterloo Triathlon Club and spend most mornings running or riding. Over the past few years I've moved from road marathons and Ironman triathlon into technical trail ultras.
         </p>
       </div>
     </section>
 
-    <!-- ==================== WHY I BUILT THIS & WHAT I DID ==================== -->
+    <!-- ==================== BROMONT 80K WRITEUP ==================== -->
     <section class="section">
       <div class="container">
-        <div class="section-head">
-          <div>
-            <div class="eyebrow">Training Build · Jan – Oct 2026</div>
-            <h2 class="section-title">Why I Built This Plot: Training for an 80 km, 3,330 m+ Trail Race</h2>
-          </div>
-          <a href="https://github.com/YuumiLismer/bromont-80k-analysis" target="_blank" class="card-link">Python Pipeline &nearr;</a>
+        <div class="prose" style="margin-bottom: 1.75rem;">
+          <h2>Training for Bromont 80K (and why I made this plot)</h2>
+          <p>
+            At the start of 2026 I signed up for the October <strong>Bromont Ultra 80K</strong> in Quebec: 80&thinsp;km of rocky, rooty single-track across Mont Brome, Mont Gale, and Mont Oak with more than <strong>3,330&thinsp;m of elevation gain</strong> and under 15% flat ground. Coming off a 3:23 road marathon and an 11:17 full Ironman, I knew I had decent aerobic endurance, but shifting from heavy cycling volume into 80&thinsp;km of mountain running makes it very easy to overtrain.
+          </p>
+          <p>
+            Instead of paying for a TrainingPeaks or Strava subscription to track load, I wrote a small <a href="https://github.com/YuumiLismer/bromont-80k-analysis" target="_blank" class="text-link">Python script</a> that pulls my raw Garmin Connect workouts and computes a Banister impulse-response Performance Management Chart. Using a threshold heart rate of 175&thinsp;bpm, each activity gets a heart-rate stress score <code>hrTSS = hours &times; (avg_HR / 175)&sup2; &times; 100</code>, which feeds a 42-day exponential moving average for long-term fitness (CTL) and a 7-day average for acute fatigue (ATL).
+          </p>
+          <p>
+            Over the year I logged <strong>2,060&thinsp;km of running</strong> (23,400&thinsp;m D+) and <strong>2,002&thinsp;km on the bike</strong>. I used winter cycling to hold base fitness around CTL&nbsp;44, built through four 30–34&thinsp;km summer long runs up to a peak week of <strong>100.8&thinsp;km of running</strong> (+45&thinsp;km riding) and a pre-race fitness peak of <strong>CTL&nbsp;73.7</strong> on Sept&nbsp;25, then tapered for three weeks to arrive at the start line rested at <strong>TSB&nbsp;+25.4</strong>.
+          </p>
         </div>
 
-        <div class="systems-grid" style="margin-bottom: 2rem;">
-          <article class="system-card">
-            <div>
-              <div class="card-top">
-                <span class="card-id">MOTIVATION</span>
-                <span>TRIATHLON &rarr; MOUNTAIN ULTRA</span>
-              </div>
-              <h3>Why I Wrote My Own PMC</h3>
-              <p>
-                In early 2026 I signed up for the October <strong>Bromont Ultra 80K</strong> in Quebec — an 80+&thinsp;km mountain course with over <strong>3,330&thinsp;m of climbing</strong> across Mont Brome, Mont Gale, and Mont Oak, where less than 15% of the trail is flat. Coming from road marathons (3:23) and Ironman triathlon (11:17), I wanted a transparent way to manage cumulative fatigue while shifting from winter cycling into high-volume running without getting injured.
-              </p>
-              <p>
-                Rather than paying for a subscription dashboard, I wrote a Python script pulling my Garmin Connect history and computing a Banister impulse-response Performance Management Chart from raw heart-rate data.
-              </p>
-            </div>
-          </article>
-
-          <article class="system-card">
-            <div>
-              <div class="card-top">
-                <span class="card-id">WHAT I DID</span>
-                <span>JAN – OCT BUILD</span>
-              </div>
-              <h3>How the Build Progressed</h3>
-              <p>
-                Using a threshold heart rate of <strong>175&thinsp;bpm</strong>, every workout was scored via <code>hrTSS = hours &times; (avg_HR / LTHR)&sup2; &times; 100</code> and tracked through 42-day fitness (<strong>CTL</strong>), 7-day fatigue (<strong>ATL</strong>), and form (<strong>TSB = CTL &minus; ATL</strong>):
-              </p>
-              <ul class="spec-list">
-                <li><strong>Aerobic ramp:</strong> grew CTL steadily from <strong>44</strong> in January to a pre-race peak of <strong>73.7</strong> on Sept&nbsp;25</li>
-                <li><strong>Peak volume block:</strong> topped out at <strong>100.8&thinsp;km of running</strong> (+45&thinsp;km cycling, 696&thinsp;TSS) five weeks out, anchored by four 30–34&thinsp;km long runs</li>
-                <li><strong>Three-week taper:</strong> shed acute fatigue from ATL&nbsp;100.9 down to 35.2, hitting the start line rested at <strong>TSB&nbsp;+25.4</strong></li>
-              </ul>
-            </div>
-          </article>
-        </div>
-
-        <!-- FULL-SEASON PMC CHART -->
-        <div class="instrument" style="margin-bottom: 3rem;">
-          <div class="instrument-bar">
-            <span class="instrument-title">
-              <span class="led"></span>
-              <span>2026 Performance Management Chart (CTL · ATL · Daily hrTSS)</span>
-            </span>
-            <span id="pmc-race-label">2026 Season</span>
+        <div class="figure-box" style="margin-bottom: 0.65rem;">
+          <div class="figure-header">
+            <span>2026 Training Load — Fitness (CTL), Fatigue (ATL) &amp; Daily hrTSS</span>
+            <span class="muted" id="pmc-race-label">2026</span>
           </div>
-          <div class="telemetry-strip">
-            <div class="tele-cell">
-              <span class="tele-label" id="pmc-ctl-lbl">Peak Build Fitness (CTL)</span>
-              <span class="tele-val ok" id="pmc-ctl">73.7</span>
+          <div class="readout-row">
+            <div class="readout-cell">
+              <span class="readout-label">Peak build CTL</span>
+              <span class="readout-val ok" id="pmc-ctl">73.7</span>
             </div>
-            <div class="tele-cell">
-              <span class="tele-label" id="pmc-atl-lbl">Start-Line Fatigue (ATL)</span>
-              <span class="tele-val" id="pmc-atl">35.2</span>
+            <div class="readout-cell">
+              <span class="readout-label">Start-line ATL</span>
+              <span class="readout-val" id="pmc-atl">35.2</span>
             </div>
-            <div class="tele-cell">
-              <span class="tele-label" id="pmc-tsb-lbl">Start-Line Form (TSB)</span>
-              <span class="tele-val ok" id="pmc-tsb">+25.4</span>
+            <div class="readout-cell">
+              <span class="readout-label">Start-line form (TSB)</span>
+              <span class="readout-val ok" id="pmc-tsb">+25.4</span>
             </div>
-            <div class="tele-cell">
-              <span class="tele-label">Race-Day Load</span>
-              <span class="tele-val ir" id="pmc-lthr">734 hrTSS</span>
+            <div class="readout-cell">
+              <span class="readout-label">Race-day load</span>
+              <span class="readout-val ir" id="pmc-lthr">734 hrTSS</span>
             </div>
           </div>
-          <div class="canvas-wrap" style="padding:0.75rem 0.5rem;">
-            <canvas id="pmc-canvas" width="1100" height="270"></canvas>
-          </div>
-          <div class="instrument-foot">
-            <span>Full 2026 Garmin Connect activity history (361 sessions)</span>
-            <span>Fitness CTL (teal) · Fatigue ATL (orange) · Daily hrTSS (bars)</span>
+          <div class="canvas-wrap" style="padding: 0.75rem 0.5rem;">
+            <canvas id="pmc-canvas" width="1100" height="265"></canvas>
           </div>
         </div>
+        <p class="figure-caption" style="margin-bottom: 3rem;">
+          Computed directly from all 361 Garmin sessions in 2026. Teal is 42-day fitness (CTL), orange is 7-day fatigue (ATL), and red bars are daily hrTSS.
+        </p>
 
-        <!-- ==================== RACE RESULT & GARMIN SPLIT ANALYSIS ==================== -->
-        <div class="section-head">
-          <div>
-            <div class="eyebrow">Race Telemetry · Oct 17, 2026</div>
-            <h2 class="section-title">Bromont Ultra 80K — Race Result &amp; Split Analysis</h2>
-          </div>
+        <!-- ==================== RACE RESULT & ANALYSIS ==================== -->
+        <div class="prose" style="margin-bottom: 1.75rem;">
+          <h2>Race Day &amp; Post-Race Data (Oct 17, 2026)</h2>
+          <p>
+            I finished the Bromont 80K in <strong>12:03:16</strong> (100th of 253 finishers, 11h&nbsp;18m moving time), covering <strong>81.17&thinsp;km</strong> with <strong>+3,393&thinsp;m of climbing</strong> and <strong>&minus;3,390&thinsp;m of descent</strong> on my watch. To put the terrain in perspective, running 81&thinsp;km on those trails took me 46 minutes longer than covering 226&thinsp;km in a full Ironman (11:17:33).
+          </p>
+          <p>
+            Pulling the 1&thinsp;km splits off my Garmin watch afterward showed the clearest takeaway of the whole build. My average heart rate dropped steadily across every 20&thinsp;km quarter of the race: <strong>162.5 &rarr; 151.3 &rarr; 134.4 &rarr; 128.1&thinsp;bpm</strong> (141&thinsp;bpm overall). Aerobically I wasn't redlining at all; what slowed me down after km&nbsp;55 was leg fatigue. Because I did most of my training in flat Southern Ontario, my longest training runs topped out at 466&thinsp;m of climbing, whereas Bromont saved its hardest terrain for last, packing <strong>+1,173&thinsp;m of climbing and &minus;1,080&thinsp;m of steep technical descent into the final 21&thinsp;km</strong>.
+          </p>
+          <p>
+            As an experiment on myself, the <code>hrTSS</code> chart worked well for building aerobic volume without injury and timing the three-week taper, but it missed eccentric muscular damage: on steep technical downhills your heart rate drops right when your quads are taking the worst beating. For the next mountain race, I'll weight weekly stress by vertical gain and loss alongside heart rate.
+          </p>
         </div>
 
-        <div class="instrument" style="margin-bottom: 1.5rem;">
-          <div class="instrument-bar">
-            <span class="instrument-title">
-              <span class="led"></span>
-              <span>Bromont Ultra 80K — Garmin Watch Telemetry</span>
-            </span>
-            <span>Oct 17, 2026 · 81.17 km GPS · Top 40% (100 / 253)</span>
+        <div class="figure-box" style="margin-bottom: 0.65rem;">
+          <div class="figure-header">
+            <span>Bromont Ultra 80K — Km-by-km heart rate, climbing &amp; pace</span>
+            <span class="muted">12:03:16 · 81.2 km · +3,393 m D+</span>
           </div>
-          <div class="telemetry-strip">
-            <div class="tele-cell">
-              <span class="tele-label">Official Time (Moving)</span>
-              <span class="tele-val ok">12:03:16 (11:18)</span>
+          <div class="readout-row">
+            <div class="readout-cell">
+              <span class="readout-label">Finish (moving)</span>
+              <span class="readout-val ok">12:03:16 (11:18)</span>
             </div>
-            <div class="tele-cell">
-              <span class="tele-label">Elevation Gain / Loss</span>
-              <span class="tele-val">+3,393 m / &minus;3,390 m</span>
+            <div class="readout-cell">
+              <span class="readout-label">Elevation</span>
+              <span class="readout-val">+3,393 m / &minus;3,390 m</span>
             </div>
-            <div class="tele-cell">
-              <span class="tele-label">Heart Rate (Avg / Max)</span>
-              <span class="tele-val ir">141 / 182 bpm</span>
+            <div class="readout-cell">
+              <span class="readout-label">Heart rate (avg / max)</span>
+              <span class="readout-val ir">141 / 182 bpm</span>
             </div>
-            <div class="tele-cell">
-              <span class="tele-label">Energy Expenditure</span>
-              <span class="tele-val">6,193 kcal</span>
+            <div class="readout-cell">
+              <span class="readout-label">Placement</span>
+              <span class="readout-val">100 / 253 finishers</span>
             </div>
           </div>
-          <div class="canvas-wrap" style="padding:0.75rem 0.5rem;">
-            <canvas id="splits-canvas" width="1100" height="250"></canvas>
-          </div>
-          <div class="instrument-foot">
-            <span>Km-by-km race splits (km 1–81.2) from Garmin watch recording</span>
-            <span>Heart rate (crimson line, bpm) · Km climb D+ (teal bars, m/km) · Pace (amber dots)</span>
+          <div class="canvas-wrap" style="padding: 0.75rem 0.5rem;">
+            <canvas id="splits-canvas" width="1100" height="245"></canvas>
           </div>
         </div>
+        <p class="figure-caption" style="margin-bottom: 2rem;">
+          Garmin 1&thinsp;km race splits. Red trace is heart rate (left axis, bpm), amber points are split pace (right axis, min/km), and teal bars show elevation gained in each kilometer.
+        </p>
 
-        <!-- QUARTER BREAKDOWN TABLE -->
-        <table class="data-table" style="margin-bottom: 1.75rem;">
+        <table class="data-table">
           <thead>
             <tr>
-              <th>Segment</th>
+              <th>Race Quarter</th>
               <th>Split Time</th>
               <th>Avg Pace</th>
-              <th>Climbing / Descent</th>
-              <th>Avg Heart Rate</th>
+              <th>Climb / Descent</th>
+              <th>Avg HR</th>
             </tr>
           </thead>
           <tbody>
@@ -208,42 +165,25 @@
             </tr>
           </tbody>
         </table>
+      </div>
+    </section>
 
-        <div class="bench-summary" style="margin-bottom: 3rem;">
-          <div class="bench-note">
-            <div class="bench-note-label">1. Heart Rate Dropped as Pace Slowed</div>
-            <p>
-              Average heart rate fell monotonically across every 20&thinsp;km quarter (<strong>162.5 &rarr; 151.3 &rarr; 134.4 &rarr; 128.1&thinsp;bpm</strong>). Aerobically I had plenty of headroom left — muscular fatigue from steep climbing and eccentric braking capped how hard I could push my cardiovascular system late in the race.
-            </p>
-          </div>
-          <div class="bench-note">
-            <div class="bench-note-label">2. Flat Ontario Training vs. Back-Loaded Vert</div>
-            <p>
-              Training in Waterloo meant my four 30–34&thinsp;km long runs topped out at <strong>466&thinsp;m</strong> of elevation gain, whereas Bromont packed <strong>+1,173&thinsp;m / &minus;1,080&thinsp;m into the final 21&thinsp;km alone</strong> — making the 81&thinsp;km trail race 46 minutes longer than my 226&thinsp;km Ironman (12:03:16 vs 11:17:33).
-            </p>
-          </div>
-          <div class="bench-note">
-            <div class="bench-note-label">3. Model Takeaway</div>
-            <p>
-              The Banister <code>hrTSS</code> model nailed aerobic base building (CTL&nbsp;73.7) and taper timing (TSB&nbsp;+25.4, 11h&nbsp;18m moving time with only 45&thinsp;min at aid stations), but showed why trail models need a separate <strong>vertical / eccentric load</strong> metric alongside heart rate.
-            </p>
-          </div>
-        </div>
-
-        <!-- ==================== PERSONAL BESTS ==================== -->
-        <div class="eyebrow">Personal Bests</div>
+    <!-- ==================== PERSONAL BESTS ==================== -->
+    <section class="section">
+      <div class="container">
+        <h2>Personal Bests</h2>
         <table class="data-table">
           <thead>
-            <tr><th>Event</th><th>Time</th><th>Notes</th></tr>
+            <tr><th>Distance</th><th>Time</th><th>Notes</th></tr>
           </thead>
           <tbody>
             <tr><td>5K</td><td class="mono">18:32</td><td>Road</td></tr>
             <tr><td>10K</td><td class="mono">38:55</td><td>Road</td></tr>
             <tr><td>Half Marathon</td><td class="mono">1:27:00</td><td>Road</td></tr>
             <tr><td>Marathon</td><td class="mono">3:23:00</td><td>Road</td></tr>
-            <tr><td>70.3 (Half Ironman)</td><td class="mono">4:52:00</td><td>1.9 km swim / 90 km bike / 21.1 km run</td></tr>
-            <tr><td>Ironman 226 km</td><td class="mono">11:17:33</td><td>3.8 km swim / 180 km bike / 42.2 km run</td></tr>
-            <tr><td>Bromont Ultra 80K</td><td class="mono">12:03:16</td><td>81.2 km GPS · 3,393 m D+ (Oct 2026)</td></tr>
+            <tr><td>70.3 Half Ironman</td><td class="mono">4:52:00</td><td>1.9 km swim / 90 km bike / 21.1 km run</td></tr>
+            <tr><td>Ironman (226 km)</td><td class="mono">11:17:33</td><td>3.8 km swim / 180 km bike / 42.2 km run</td></tr>
+            <tr><td>Bromont Ultra 80K</td><td class="mono">12:03:16</td><td>81.2 km trail · +3,393 m D+ (Oct 2026)</td></tr>
           </tbody>
         </table>
       </div>
@@ -253,184 +193,178 @@
   <footer class="site-footer">
     <div class="container">
       <div class="footer-inner">
-        <span>&copy; 2026 Tristan S. Lismer &middot; Institute for Quantum Computing, University of Waterloo</span>
+        <span>Tristan S. Lismer &middot; Institute for Quantum Computing, University of Waterloo</span>
         <div class="footer-links">
           <a href="/">Overview</a>
           <a href="/research.html">Research</a>
           <a href="/cv.html">CV</a>
           <a href="https://github.com/YuumiLismer" target="_blank">GitHub</a>
+          <a href="mailto:tlismer@uwaterloo.ca">tlismer@uwaterloo.ca</a>
         </div>
       </div>
     </div>
   </footer>
 
-  <script src="training_data.js?v=20261215b"></script>
+  <script src="training_data.js?v=20261215c"></script>
   <script>
     function renderTrainingCharts(data) {
-        if (!data || !Array.isArray(data.pmc) || !data.pmc.length) return;
-        const pts = data.pmc;
-        document.getElementById('pmc-race-label').textContent =
-          `${pts[0].date} → ${pts[pts.length - 1].date}`;
+      if (!data || !Array.isArray(data.pmc) || !data.pmc.length) return;
+      const pts = data.pmc;
+      document.getElementById('pmc-race-label').textContent =
+        `${pts[0].date} → ${pts[pts.length - 1].date}`;
 
-        const pre = data.pre_race || data.current;
-        const peakCtl = data.peak_ctl != null ? data.peak_ctl : data.current.ctl;
-        document.getElementById('pmc-ctl').textContent = peakCtl.toFixed(1);
-        document.getElementById('pmc-atl').textContent = pre.atl.toFixed(1);
-        const tsb = pre.tsb;
-        const tsbEl = document.getElementById('pmc-tsb');
-        tsbEl.textContent = `${tsb >= 0 ? '+' : ''}${tsb.toFixed(1)}`;
-        tsbEl.className = 'tele-val ' + (tsb >= 0 ? 'ok' : 'warn');
-        if (data.race_day_pmc && data.race_day_pmc.tss) {
-          document.getElementById('pmc-lthr').textContent = `${Math.round(data.race_day_pmc.tss)} hrTSS`;
-        }
+      const pre = data.pre_race || data.current;
+      const peakCtl = data.peak_ctl != null ? data.peak_ctl : data.current.ctl;
+      document.getElementById('pmc-ctl').textContent = peakCtl.toFixed(1);
+      document.getElementById('pmc-atl').textContent = pre.atl.toFixed(1);
+      const tsb = pre.tsb;
+      const tsbEl = document.getElementById('pmc-tsb');
+      tsbEl.textContent = `${tsb >= 0 ? '+' : ''}${tsb.toFixed(1)}`;
+      tsbEl.className = 'readout-val ' + (tsb >= 0 ? 'ok' : 'warn');
+      if (data.race_day_pmc && data.race_day_pmc.tss) {
+        document.getElementById('pmc-lthr').textContent = `${Math.round(data.race_day_pmc.tss)} hrTSS`;
+      }
 
-        // 1. Render Full-Season PMC Chart
-        const canvas = document.getElementById('pmc-canvas');
-        const ctx = canvas.getContext('2d');
-        const W = canvas.width, H = canvas.height;
-        const pad = { l: 42, r: 18, t: 22, b: 28 };
-        const maxCurve = Math.max(100, ...pts.map(p => Math.max(p.ctl, p.atl) * 1.12));
-        const maxY = Math.ceil(maxCurve / 25) * 25;
+      // 1. Full-Season PMC Chart
+      const canvas = document.getElementById('pmc-canvas');
+      const ctx = canvas.getContext('2d');
+      const W = canvas.width, H = canvas.height;
+      const pad = { l: 42, r: 18, t: 22, b: 28 };
+      const maxCurve = Math.max(100, ...pts.map(p => Math.max(p.ctl, p.atl) * 1.12));
+      const maxY = Math.ceil(maxCurve / 25) * 25;
 
-        const xOf = i => pad.l + (i / (pts.length - 1)) * (W - pad.l - pad.r);
-        const yOf = v => H - pad.b - (Math.min(v, maxY) / maxY) * (H - pad.t - pad.b);
+      const xOf = i => pad.l + (i / (pts.length - 1)) * (W - pad.l - pad.r);
+      const yOf = v => H - pad.b - (Math.min(v, maxY) / maxY) * (H - pad.t - pad.b);
 
-        ctx.strokeStyle = 'rgba(255,255,255,0.07)';
-        ctx.fillStyle = 'rgba(160,164,174,0.65)';
-        ctx.font = '11px "JetBrains Mono", monospace';
-        for (let v = 0; v <= maxY; v += 25) {
-          const y = yOf(v);
-          ctx.beginPath(); ctx.moveTo(pad.l, y); ctx.lineTo(W - pad.r, y); ctx.stroke();
-          ctx.fillText(String(v), 8, y + 4);
-        }
+      ctx.strokeStyle = 'rgba(255,255,255,0.06)';
+      ctx.fillStyle = 'rgba(150,156,168,0.7)';
+      ctx.font = '11px "JetBrains Mono", monospace';
+      for (let v = 0; v <= maxY; v += 25) {
+        const y = yOf(v);
+        ctx.beginPath(); ctx.moveTo(pad.l, y); ctx.lineTo(W - pad.r, y); ctx.stroke();
+        ctx.fillText(String(v), 8, y + 4);
+      }
 
-        const bw = Math.max(1.5, (W - pad.l - pad.r) / pts.length - 0.6);
-        ctx.fillStyle = 'rgba(232, 59, 86, 0.24)';
-        pts.forEach((p, i) => {
-          const scaled = Math.min(maxY, p.tss * 0.45);
-          const h = (scaled / maxY) * (H - pad.t - pad.b);
-          ctx.fillRect(xOf(i) - bw / 2, H - pad.b - h, bw, h);
+      const bw = Math.max(1.5, (W - pad.l - pad.r) / pts.length - 0.6);
+      ctx.fillStyle = 'rgba(224, 82, 99, 0.24)';
+      pts.forEach((p, i) => {
+        const scaled = Math.min(maxY, p.tss * 0.45);
+        const h = (scaled / maxY) * (H - pad.t - pad.b);
+        ctx.fillRect(xOf(i) - bw / 2, H - pad.b - h, bw, h);
+      });
+
+      const raceIdx = pts.findIndex(p => p.date === (data.race_date || '2026-10-17'));
+      if (raceIdx >= 0) {
+        const rx = xOf(raceIdx);
+        ctx.save();
+        ctx.strokeStyle = 'rgba(224, 166, 75, 0.8)';
+        ctx.setLineDash([4, 3]);
+        ctx.lineWidth = 1.4;
+        ctx.beginPath();
+        ctx.moveTo(rx, pad.t);
+        ctx.lineTo(rx, H - pad.b);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.fillStyle = '#e0a64b';
+        ctx.font = '500 10.5px "JetBrains Mono", monospace';
+        ctx.fillText('Oct 17 · Bromont 80K (12:03:16)', Math.max(pad.l + 4, rx - 205), pad.t + 12);
+        ctx.restore();
+      }
+
+      ctx.beginPath();
+      pts.forEach((p, i) => i === 0 ? ctx.moveTo(xOf(i), yOf(p.atl)) : ctx.lineTo(xOf(i), yOf(p.atl)));
+      ctx.strokeStyle = '#e07a4b';
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+
+      ctx.beginPath();
+      pts.forEach((p, i) => i === 0 ? ctx.moveTo(xOf(i), yOf(p.ctl)) : ctx.lineTo(xOf(i), yOf(p.ctl)));
+      ctx.strokeStyle = '#38b2a6';
+      ctx.lineWidth = 2.1;
+      ctx.stroke();
+
+      ctx.fillStyle = 'rgba(150,156,168,0.7)';
+      [0, Math.floor(pts.length * 0.25), Math.floor(pts.length * 0.5), Math.floor(pts.length * 0.75), pts.length - 1].forEach(idx => {
+        const x = Math.min(W - 84, Math.max(pad.l, xOf(idx) - 28));
+        ctx.fillText(pts[idx].date, x, H - 8);
+      });
+
+      // 2. Race-Day Km-by-Km Split Chart
+      const sc = document.getElementById('splits-canvas');
+      if (sc && data.race_activity && Array.isArray(data.race_activity.splits)) {
+        const sctx = sc.getContext('2d');
+        const SW = sc.width, SH = sc.height;
+        const spad = { l: 46, r: 48, t: 20, b: 28 };
+        const splits = data.race_activity.splits.filter(s => s.distance_km >= 0.4);
+        if (!splits.length) return;
+
+        const sxOf = i => spad.l + (i / (splits.length - 1)) * (SW - spad.l - spad.r);
+        const hrMin = 105, hrMax = 185;
+        const yHr = hr => SH - spad.b - ((Math.max(hrMin, Math.min(hrMax, hr)) - hrMin) / (hrMax - hrMin)) * (SH - spad.t - spad.b);
+        const maxGain = 160;
+
+        sctx.strokeStyle = 'rgba(255,255,255,0.06)';
+        sctx.fillStyle = 'rgba(150,156,168,0.7)';
+        sctx.font = '10.5px "JetBrains Mono", monospace';
+        [120, 140, 160, 180].forEach(hr => {
+          const y = yHr(hr);
+          sctx.beginPath(); sctx.moveTo(spad.l, y); sctx.lineTo(SW - spad.r, y); sctx.stroke();
+          sctx.fillText(`${hr}`, 10, y + 4);
+        });
+        sctx.fillText('bpm', 10, spad.t - 4);
+        sctx.fillText('min/km', SW - 44, spad.t - 4);
+
+        const pMin = 5, pMax = 17;
+        const yPace = p => SH - spad.b - ((Math.max(pMin, Math.min(pMax, p)) - pMin) / (pMax - pMin)) * (SH - spad.t - spad.b);
+        [6, 10, 14].forEach(p => {
+          sctx.fillText(`${p}:00`, SW - 42, yPace(p) + 4);
         });
 
-        const raceIdx = pts.findIndex(p => p.date === (data.race_date || '2026-10-17'));
-        if (raceIdx >= 0) {
-          const rx = xOf(raceIdx);
-          ctx.save();
-          ctx.strokeStyle = 'rgba(245, 185, 66, 0.85)';
-          ctx.setLineDash([4, 3]);
-          ctx.lineWidth = 1.5;
-          ctx.beginPath();
-          ctx.moveTo(rx, pad.t);
-          ctx.lineTo(rx, H - pad.b);
-          ctx.stroke();
-          ctx.setLineDash([]);
-          ctx.fillStyle = '#f5b942';
-          ctx.font = '600 10.5px "JetBrains Mono", monospace';
-          ctx.fillText('Oct 17 · Bromont 80K (12:03:16)', Math.max(pad.l + 4, rx - 198), pad.t + 12);
-          ctx.restore();
-        }
-
-        ctx.beginPath();
-        pts.forEach((p, i) => i === 0 ? ctx.moveTo(xOf(i), yOf(p.atl)) : ctx.lineTo(xOf(i), yOf(p.atl)));
-        ctx.strokeStyle = '#ff6b35';
-        ctx.lineWidth = 1.5;
-        ctx.stroke();
-
-        ctx.beginPath();
-        pts.forEach((p, i) => i === 0 ? ctx.moveTo(xOf(i), yOf(p.ctl)) : ctx.lineTo(xOf(i), yOf(p.ctl)));
-        ctx.strokeStyle = '#2dd4bf';
-        ctx.lineWidth = 2.2;
-        ctx.stroke();
-
-        ctx.fillStyle = 'rgba(160,164,174,0.65)';
-        [0, Math.floor(pts.length * 0.25), Math.floor(pts.length * 0.5), Math.floor(pts.length * 0.75), pts.length - 1].forEach(idx => {
-          const x = Math.min(W - 84, Math.max(pad.l, xOf(idx) - 28));
-          ctx.fillText(pts[idx].date, x, H - 8);
+        const sbw = Math.max(3, (SW - spad.l - spad.r) / splits.length - 2);
+        sctx.fillStyle = 'rgba(56, 178, 166, 0.22)';
+        splits.forEach((s, i) => {
+          const gainPerKm = s.elevation_gain_m / Math.max(s.distance_km, 0.5);
+          const h = (Math.min(maxGain, gainPerKm) / maxGain) * (SH - spad.t - spad.b) * 0.72;
+          sctx.fillRect(sxOf(i) - sbw / 2, SH - spad.b - h, sbw, h);
         });
 
-        // 2. Render Race-Day Km-by-Km Split Chart
-        const sc = document.getElementById('splits-canvas');
-        if (sc && data.race_activity && Array.isArray(data.race_activity.splits)) {
-          const sctx = sc.getContext('2d');
-          const SW = sc.width, SH = sc.height;
-          const spad = { l: 46, r: 48, t: 20, b: 28 };
-          const splits = data.race_activity.splits.filter(s => s.distance_km >= 0.4);
-          if (!splits.length) return;
-
-          const sxOf = i => spad.l + (i / (splits.length - 1)) * (SW - spad.l - spad.r);
-          // Left axis: Heart rate [105..185 bpm]
-          const hrMin = 105, hrMax = 185;
-          const yHr = hr => SH - spad.b - ((Math.max(hrMin, Math.min(hrMax, hr)) - hrMin) / (hrMax - hrMin)) * (SH - spad.t - spad.b);
-          // Climb bars: 0..160 m/km
-          const maxGain = 160;
-
-          sctx.strokeStyle = 'rgba(255,255,255,0.07)';
-          sctx.fillStyle = 'rgba(160,164,174,0.65)';
-          sctx.font = '10.5px "JetBrains Mono", monospace';
-          [120, 140, 160, 180].forEach(hr => {
-            const y = yHr(hr);
-            sctx.beginPath(); sctx.moveTo(spad.l, y); sctx.lineTo(SW - spad.r, y); sctx.stroke();
-            sctx.fillText(`${hr}`, 10, y + 4);
-          });
-          sctx.fillText('bpm', 10, spad.t - 4);
-          sctx.fillText('min/km', SW - 44, spad.t - 4);
-
-          // Right axis labels for pace (5..17 min/km)
-          const pMin = 5, pMax = 17;
-          const yPace = p => SH - spad.b - ((Math.max(pMin, Math.min(pMax, p)) - pMin) / (pMax - pMin)) * (SH - spad.t - spad.b);
-          [6, 10, 14].forEach(p => {
-            sctx.fillText(`${p}:00`, SW - 42, yPace(p) + 4);
-          });
-
-          // Elevation gain bars (teal)
-          const sbw = Math.max(3, (SW - spad.l - spad.r) / splits.length - 2);
-          sctx.fillStyle = 'rgba(45, 212, 191, 0.22)';
-          splits.forEach((s, i) => {
-            const gainPerKm = s.elevation_gain_m / Math.max(s.distance_km, 0.5);
-            const h = (Math.min(maxGain, gainPerKm) / maxGain) * (SH - spad.t - spad.b) * 0.72;
-            sctx.fillRect(sxOf(i) - sbw / 2, SH - spad.b - h, sbw, h);
-          });
-
-          // Pace dots/line (amber)
+        sctx.beginPath();
+        splits.forEach((s, i) => {
+          const x = sxOf(i), y = yPace(s.pace_min_km);
+          if (i === 0) sctx.moveTo(x, y); else sctx.lineTo(x, y);
+        });
+        sctx.strokeStyle = 'rgba(224, 166, 75, 0.45)';
+        sctx.lineWidth = 1.1;
+        sctx.stroke();
+        sctx.fillStyle = '#e0a64b';
+        splits.forEach((s, i) => {
           sctx.beginPath();
-          splits.forEach((s, i) => {
-            const x = sxOf(i), y = yPace(s.pace_min_km);
-            if (i === 0) sctx.moveTo(x, y); else sctx.lineTo(x, y);
-          });
-          sctx.strokeStyle = 'rgba(245, 185, 66, 0.5)';
-          sctx.lineWidth = 1.2;
-          sctx.stroke();
-          sctx.fillStyle = '#f5b942';
-          splits.forEach((s, i) => {
-            sctx.beginPath();
-            sctx.arc(sxOf(i), yPace(s.pace_min_km), 2.1, 0, Math.PI * 2);
-            sctx.fill();
-          });
+          sctx.arc(sxOf(i), yPace(s.pace_min_km), 2.1, 0, Math.PI * 2);
+          sctx.fill();
+        });
 
-          // Heart-rate trace (crimson)
-          sctx.beginPath();
-          splits.forEach((s, i) => {
-            const x = sxOf(i), y = yHr(s.avg_hr);
-            if (i === 0) sctx.moveTo(x, y); else sctx.lineTo(x, y);
-          });
-          sctx.strokeStyle = '#e83b56';
-          sctx.lineWidth = 2.1;
-          sctx.stroke();
+        sctx.beginPath();
+        splits.forEach((s, i) => {
+          const x = sxOf(i), y = yHr(s.avg_hr);
+          if (i === 0) sctx.moveTo(x, y); else sctx.lineTo(x, y);
+        });
+        sctx.strokeStyle = '#e05263';
+        sctx.lineWidth = 2.0;
+        sctx.stroke();
 
-          // Km x-axis ticks
-          sctx.fillStyle = 'rgba(160,164,174,0.65)';
-          [0, 19, 39, 59, splits.length - 1].forEach(i => {
-            if (i < splits.length) {
-              sctx.fillText(`km ${i + 1}`, Math.min(SW - 82, sxOf(i) - 14), SH - 8);
-            }
-          });
-        }
+        sctx.fillStyle = 'rgba(150,156,168,0.7)';
+        [0, 19, 39, 59, splits.length - 1].forEach(i => {
+          if (i < splits.length) {
+            sctx.fillText(`km ${i + 1}`, Math.min(SW - 82, sxOf(i) - 14), SH - 8);
+          }
+        });
+      }
     }
 
     if (window.TRAINING_ANALYTICS) {
       renderTrainingCharts(window.TRAINING_ANALYTICS);
     } else {
-      fetch('./training_analytics.json?v=20261215b', { cache: 'no-store' })
+      fetch('./training_analytics.json?v=20261215c', { cache: 'no-store' })
         .then(r => r.json())
         .then(renderTrainingCharts)
         .catch(() => {});

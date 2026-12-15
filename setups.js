@@ -88,16 +88,16 @@
       // For |Phi+> input & |Phi-> projection (WP1=22.5, WP12=22.5), HOM dip drops to 1 - 0.94 = 0.06
       const dip = (st.wp1Entangled && st.wp12Entangled) ? (1 - v) : (0.5 + 0.5 * (1 - v));
       teleState.textContent = st.wp1Entangled ? '(|HH⟩+|VV⟩)/√2' : '|H⟩|H⟩';
-      teleState.className = 'tele-val ' + (st.wp1Entangled ? 'ir' : '');
-      teleMeas.textContent = st.wp12Entangled ? 'Bell Basis' : 'Product Basis';
+      teleState.className = 'readout-val ' + (st.wp1Entangled ? 'ir' : '');
+      teleMeas.textContent = st.wp12Entangled ? 'Bell basis' : 'Product basis';
       teleHom.textContent = `${(v * 100).toFixed(1)}%`;
-      teleHom.className = 'tele-val ' + (v > 0.8 ? 'ok' : 'warn');
+      teleHom.className = 'readout-val ' + (v > 0.8 ? 'ok' : 'warn');
       if (st.realSector) {
         teleRank.textContent = '10 vs 9 (Mismatch)';
-        teleRank.className = 'tele-val warn';
+        teleRank.className = 'readout-val warn';
       } else {
         teleRank.textContent = '16 vs 16 (Match)';
-        teleRank.className = 'tele-val ok';
+        teleRank.className = 'readout-val ok';
       }
     }
 
@@ -583,18 +583,18 @@
       const nOpen = (st.open.A ? 1 : 0) + (st.open.B ? 1 : 0) + (st.open.C ? 1 : 0);
       if (st.fixOn) {
         teleCamVis.textContent = nOpen >= 2 ? 'All pairs (V = 1.00)' : 'Single path';
-        teleCamVis.className = 'tele-val ok';
+        teleCamVis.className = 'readout-val ok';
         telePdVis.textContent = (st.open.A && st.open.B) ? 'Active (V = 1.00)' : 'Path blocked';
-        telePdVis.className = 'tele-val ' + ((st.open.A && st.open.B) ? 'ok' : 'warn');
+        telePdVis.className = 'readout-val ' + ((st.open.A && st.open.B) ? 'ok' : 'warn');
         teleDiag.textContent = 'Balanced';
-        teleDiag.className = 'tele-val ok';
+        teleDiag.className = 'readout-val ok';
       } else {
         teleCamVis.textContent = 'AB only (AC, BC = 0)';
-        teleCamVis.className = 'tele-val warn';
+        teleCamVis.className = 'readout-val warn';
         telePdVis.textContent = 'No interference';
-        telePdVis.className = 'tele-val warn';
-        teleDiag.textContent = 'Orthogonal at camera/PD';
-        teleDiag.className = 'tele-val warn';
+        telePdVis.className = 'readout-val warn';
+        teleDiag.textContent = 'Orthogonal at cam/PD';
+        teleDiag.className = 'readout-val warn';
       }
       teleRank.textContent = 'K = n² − 1';
     }
@@ -605,7 +605,7 @@
       btnC.classList.toggle('on', st.open.C);
       btnFix.classList.toggle('locked', st.fixOn);
       btnFix.classList.toggle('unlocked', !st.fixOn);
-      btnFix.textContent = st.fixOn ? 'HWP_B & Polarizers: In' : 'HWP_B & Polarizers: Out';
+      btnFix.textContent = st.fixOn ? 'HWP_B & polarizers: in' : 'HWP_B & polarizers: out';
       updateTelemetry();
     }
 
