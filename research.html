@@ -40,6 +40,202 @@
       </div>
     </section>
 
+    <!-- ==================== INTERACTIVE EXPERIMENTAL CONFIGURATIONS ==================== -->
+    <section class="section" id="configurations">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">Interactive Optical Benches</div>
+            <h2 class="section-title">Experimental Configurations</h2>
+          </div>
+          <p class="section-note">Explore both flagship free-space setups — toggle waveplates, shutters, delay stages, and polarization optics in real time.</p>
+        </div>
+
+        <div class="bench-tabs" role="tablist" aria-label="Experimental configuration selector">
+          <button type="button" class="bench-tab active" role="tab" aria-selected="true" data-bench-tab="tl">
+            01 // Tomographic Locality (Two-Photon SPDC &amp; HOM PBS)
+          </button>
+          <button type="button" class="bench-tab" role="tab" aria-selected="false" data-bench-tab="hoi">
+            02 // Higher-Order Interference (3-Path PBS + 633 nm Lock)
+          </button>
+        </div>
+
+        <!-- BENCH 1: TOMOGRAPHIC LOCALITY -->
+        <div class="bench-panel active" data-bench-panel="tl">
+          <div class="instrument">
+            <div class="instrument-bar">
+              <span class="instrument-title">
+                <span class="led"></span>
+                <span>EXP-TL // EXPERIMENTAL TEST OF TOMOGRAPHIC LOCALITY (LISMER ET AL.)</span>
+              </span>
+              <span>60&times;60 STABILIZER MATRIX · 790 nm SPDC</span>
+            </div>
+
+            <div class="bench-canvas-wrap">
+              <canvas id="tl-canvas" width="920" height="420"></canvas>
+            </div>
+
+            <div class="bench-inspector" id="tl-inspector">
+              Hover any optical component on the bench to inspect its lab specifications.
+            </div>
+
+            <div class="telemetry-strip">
+              <div class="tele-cell">
+                <span class="tele-label">Initial State (WP1)</span>
+                <span class="tele-val ir" id="tl-tele-state">(|HH&rang;+|VV&rang;)/&radic;2</span>
+              </div>
+              <div class="tele-cell">
+                <span class="tele-label">Measurement (WP12)</span>
+                <span class="tele-val" id="tl-tele-meas">Bell Basis (22.5&deg;)</span>
+              </div>
+              <div class="tele-cell">
+                <span class="tele-label">HOM Visibility</span>
+                <span class="tele-val ok" id="tl-tele-hom">94.0% (C=0.06)</span>
+              </div>
+              <div class="tele-cell">
+                <span class="tele-label">GPT Effective Rank</span>
+                <span class="tele-val ok" id="tl-tele-rank">16 = 16 (TL HOLDS)</span>
+              </div>
+            </div>
+
+            <div class="instrument-controls">
+              <div class="ctrl-row">
+                <div class="shutter-group">
+                  <span class="ctrl-label">WP1 Prep</span>
+                  <button type="button" class="shutter-btn" id="tl-wp1-prod">0&deg; |HH&rang;</button>
+                  <button type="button" class="shutter-btn on" id="tl-wp1-ent">22.5&deg; Entangled</button>
+                </div>
+                <div class="shutter-group">
+                  <span class="ctrl-label">WP12 Meas</span>
+                  <button type="button" class="shutter-btn" id="tl-wp12-prod">0&deg; Product</button>
+                  <button type="button" class="shutter-btn on" id="tl-wp12-ent">22.5&deg; Bell</button>
+                </div>
+                <div class="shutter-group">
+                  <span class="ctrl-label">GPT Sector</span>
+                  <button type="button" class="mode-btn locked" id="tl-sec-complex">Complex QM (60&times;60)</button>
+                  <button type="button" class="mode-btn" id="tl-sec-real">Real Foil (24&times;24)</button>
+                </div>
+              </div>
+              <div class="slider-grid">
+                <label class="slider-box" style="grid-column: 1 / -1;">
+                  <span class="slider-head">
+                    <span>Temporal Delay Stage (&tau;) — Sweep across HOM-like interference dip (V = 0.94)</span>
+                    <span id="tl-delay-val">+0 fs</span>
+                  </span>
+                  <input type="range" id="tl-delay" min="-200" max="200" step="2" value="0"/>
+                </label>
+              </div>
+            </div>
+
+            <div class="instrument-foot">
+              <span>Interactive recreation of Fig. 3–5 from <em>Experimental Test of the Principle of Tomographic Locality</em> (Lismer, Felefele, Spekkens, Resch)</span>
+              <span>3,600 stabilizer pairings</span>
+            </div>
+          </div>
+
+          <div class="bench-summary">
+            <div class="bench-note">
+              <div class="bench-note-label">Operational Tensor Product</div>
+              <p>Local waveplates (WP2–6 and WP7–11) act independently on modes A and B, providing an implementation-factorizing handle on the GPT tensor product structure.</p>
+            </div>
+            <div class="bench-note">
+              <div class="bench-note-label">Complex Quantum Sector</div>
+              <p>Across all 60 stabilizer states &times; 60 effects, both the full matrix and product-state submatrix yield effective rank <strong>16</strong> &mdash; confirming tomographic locality.</p>
+            </div>
+            <div class="bench-note">
+              <div class="bench-note-label">Real-Amplitude Foil Benchmark</div>
+              <p>Restricting to the 24&times;24 real-amplitude sector exposes the missing holistic <em>Y&otimes;Y</em> degree of freedom: effective rank <strong>10</strong> (all) vs <strong>9</strong> (product).</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- BENCH 2: HIGHER-ORDER INTERFERENCE -->
+        <div class="bench-panel" data-bench-panel="hoi">
+          <div class="instrument">
+            <div class="instrument-bar">
+              <span class="instrument-title">
+                <span class="led"></span>
+                <span>EXP-HOI // THREE-PATH PBS INTERFEROMETER &amp; 633 nm ACTIVE PHASE LOCK</span>
+              </span>
+              <span>790 nm SIGNAL · 633 nm HE-NE · PI-MAX 4</span>
+            </div>
+
+            <div class="bench-canvas-wrap">
+              <canvas id="hoi-canvas" width="920" height="420"></canvas>
+            </div>
+
+            <div class="bench-inspector" id="hoi-inspector">
+              Hover any optic on the 3-path bench to inspect its Jones-calculus role.
+            </div>
+
+            <div class="telemetry-strip">
+              <div class="tele-cell">
+                <span class="tele-label">Camera Visibility</span>
+                <span class="tele-val ok" id="hoi-tele-cam">AB 1.00 · AC 1.00 · BC 1.00</span>
+              </div>
+              <div class="tele-cell">
+                <span class="tele-label">Photodiode 633 nm Vis.</span>
+                <span class="tele-val ok" id="hoi-tele-pd">1.00 (633 nm LOCK READY)</span>
+              </div>
+              <div class="tele-cell">
+                <span class="tele-label">Jones Diagnostics</span>
+                <span class="tele-val ok" id="hoi-tele-diag">OPTIMAL (HWP_B + POL + ANA)</span>
+              </div>
+              <div class="tele-cell">
+                <span class="tele-label">Target GPT Rank</span>
+                <span class="tele-val" id="hoi-tele-rank">K = n&sup2;&minus;1 (8 for 3-path)</span>
+              </div>
+            </div>
+
+            <div class="instrument-controls">
+              <div class="ctrl-row">
+                <div class="shutter-group">
+                  <span class="ctrl-label">Arm Shutters</span>
+                  <button type="button" class="shutter-btn on" id="hoi-shut-a">Arm A</button>
+                  <button type="button" class="shutter-btn on" id="hoi-shut-b">Arm B</button>
+                  <button type="button" class="shutter-btn on" id="hoi-shut-c">Arm C</button>
+                </div>
+                <div class="shutter-group">
+                  <span class="ctrl-label">Polarization Routing</span>
+                  <button type="button" class="mode-btn locked" id="hoi-fix-toggle">OPTICS FIX: APPLIED</button>
+                </div>
+              </div>
+              <div class="slider-grid">
+                <label class="slider-box">
+                  <span class="slider-head"><span>Glass Slide A (&theta;<sub>A</sub>, N-BK7 1 mm)</span><span id="hoi-slide-a-val">10.00&deg;</span></span>
+                  <input type="range" id="hoi-slide-a" min="8.0" max="12.0" step="0.02" value="10.0"/>
+                </label>
+                <label class="slider-box">
+                  <span class="slider-head"><span>Glass Slide B (&theta;<sub>B</sub>, N-BK7 1 mm)</span><span id="hoi-slide-b-val">12.00&deg;</span></span>
+                  <input type="range" id="hoi-slide-b" min="10.0" max="14.0" step="0.02" value="12.0"/>
+                </label>
+              </div>
+            </div>
+
+            <div class="instrument-foot">
+              <span>Live Jones-calculus bench matching <code>hoi-theory/fringe_simulation/interferometer.py</code> &mdash; toggle the optics fix to see why HWP_B + polarizers are required</span>
+              <span>790 nm / 633 nm</span>
+            </div>
+          </div>
+
+          <div class="bench-summary">
+            <div class="bench-note">
+              <div class="bench-note-label">Dual-Wavelength Architecture</div>
+              <p>790&thinsp;nm heralded single photons and a 633&thinsp;nm He-Ne reference co-propagate through PBS1&ndash;4; an OD5 long-pass filter isolates the 790&thinsp;nm fringes on the PI-MAX&nbsp;4.</p>
+            </div>
+            <div class="bench-note">
+              <div class="bench-note-label">Active Slit-Photodiode Lock</div>
+              <p>PBS3&rsquo;s top port sends 633&thinsp;nm A&ndash;B fringes through a 50&thinsp;&mu;m slit onto a photodiode, driving Newport XPS tilted glass slides to cancel thermal phase drift.</p>
+            </div>
+            <div class="bench-note">
+              <div class="bench-note-label">GPT Rank Test of HOI</div>
+              <p>Stacking all slit &amp; phase configurations into a probability matrix tests whether the operational state-space dimension matches quantum mechanics (<em>K</em> = <em>n</em>&sup2;&minus;1).</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section class="section">
       <div class="container">
         <div class="systems-grid">
@@ -227,5 +423,6 @@
       </div>
     </div>
   </footer>
+  <script src="setups.js" defer></script>
 </body>
 </html>
