@@ -92,21 +92,21 @@
           <div class="instrument-bar">
             <span class="instrument-title">
               <span class="led"></span>
-              <span>Early-Build Snapshot — Performance Management Chart (CTL · ATL · TSS)</span>
+              <span id="pmc-title-text">Performance Management Chart (CTL · ATL · TSS)</span>
             </span>
-            <span id="pmc-race-label">Bromont 80K Build (Jan – Apr Snapshot)</span>
+            <span id="pmc-race-label">Bromont 80K Build (2026)</span>
           </div>
           <div class="telemetry-strip">
             <div class="tele-cell">
-              <span class="tele-label">Snapshot Fitness (CTL)</span>
+              <span class="tele-label" id="pmc-ctl-lbl">Peak Fitness (CTL)</span>
               <span class="tele-val ok" id="pmc-ctl">—</span>
             </div>
             <div class="tele-cell">
-              <span class="tele-label">Snapshot Fatigue (ATL)</span>
+              <span class="tele-label" id="pmc-atl-lbl">Race-Eve Fatigue (ATL)</span>
               <span class="tele-val warn" id="pmc-atl">—</span>
             </div>
             <div class="tele-cell">
-              <span class="tele-label">Form (TSB)</span>
+              <span class="tele-label" id="pmc-tsb-lbl">Race-Eve Form (TSB)</span>
               <span class="tele-val" id="pmc-tsb">—</span>
             </div>
             <div class="tele-cell">
@@ -118,7 +118,7 @@
             <canvas id="pmc-canvas" width="1100" height="270"></canvas>
           </div>
           <div class="instrument-foot">
-            <span>Spring base-to-vertical transition from <code>training_analytics.json</code> — showing the April shift into 2,600–3,100 m/week climbing blocks</span>
+            <span id="pmc-foot-note">Synced from Garmin Connect via <code>garmin_sync.py</code></span>
             <span>CTL (teal) · ATL (orange) · Daily hrTSS (bars)</span>
           </div>
         </div>
@@ -219,9 +219,21 @@
       .then(r => r.json())
       .then(data => {
         if (!data || !Array.isArray(data.pmc) || !data.pmc.length) return;
-        document.getElementById('pmc-ctl').textContent = data.current.ctl.toFixed(1);
-        document.getElementById('pmc-atl').textContent = data.current.atl.toFixed(1);
-        const tsb = data.current.tsb;
+        const pts = data.pmc;
+        const firstDate = pts[0].date;
+        const lastDate = pts[pts.length - 1].date;
+        document.getElementById('pmc-race-label').textContent = `${firstDate} → ${lastDate}`;
+
+        const pre = data.pre_race || data.current;
+        const peakCtl = data.peak_ctl != null ? data.peak_ctl : data.current.ctl;
+        if (!data.pre_race) {
+          document.getElementById('pmc-ctl-lbl').textContent = 'Fitness (CTL)';
+          document.getElementById('pmc-atl-lbl').textContent = 'Fatigue (ATL)';
+          document.getElementById('pmc-tsb-lbl').textContent = 'Form (TSB)';
+        }
+        document.getElementById('pmc-ctl').textContent = peakCtl.toFixed(1);
+        document.getElementById('pmc-atl').textContent = pre.atl.toFixed(1);
+        const tsb = pre.tsb;
         const tsbEl = document.getElementById('pmc-tsb');
         tsbEl.textContent = `${tsb >= 0 ? '+' : ''}${tsb.toFixed(1)}`;
         tsbEl.className = 'tele-val ' + (tsb >= 0 ? 'ok' : 'warn');
@@ -230,12 +242,13 @@
         const canvas = document.getElementById('pmc-canvas');
         const ctx = canvas.getContext('2d');
         const W = canvas.width, H = canvas.height;
-        const pad = { l: 42, r: 18, t: 18, b: 28 };
-        const pts = data.pmc;
-        const maxY = Math.max(85, ...pts.map(p => Math.max(p.ctl, p.atl, p.tss * 0.65)));
+        const pad = { l: 42, r: 18, t: 20, b: 28 };
+        // Cap single-day ultra TSS spike on y-scale so CTL/ATL curves remain readable
+        const maxCurve = Math.max(85, ...pts.map(p => Math.max(p.ctl, p.atl) * 1.18));
+        const maxY = Math.ceil(maxCurve / 25) * 25;
 
         const xOf = i => pad.l + (i / (pts.length - 1)) * (W - pad.l - pad.r);
-        const yOf = v => H - pad.b - (v / maxY) * (H - pad.t - pad.b);
+        const yOf = v => H - pad.b - (Math.min(v, maxY) / maxY) * (H - pad.t - pad.b);
 
         ctx.strokeStyle = 'rgba(255,255,255,0.07)';
         ctx.fillStyle = 'rgba(160,164,174,0.65)';
@@ -246,12 +259,32 @@
           ctx.fillText(String(v), 8, y + 4);
         }
 
-        const bw = Math.max(2, (W - pad.l - pad.r) / pts.length - 2);
-        ctx.fillStyle = 'rgba(232, 59, 86, 0.22)';
+        const bw = Math.max(1.5, (W - pad.l - pad.r) / pts.length - 1);
+        ctx.fillStyle = 'rgba(232, 59, 86, 0.24)';
         pts.forEach((p, i) => {
-          const h = (p.tss * 0.5 / maxY) * (H - pad.t - pad.b);
+          const scaled = Math.min(maxY, p.tss * 0.45);
+          const h = (scaled / maxY) * (H - pad.t - pad.b);
           ctx.fillRect(xOf(i) - bw / 2, H - pad.b - h, bw, h);
         });
+
+        // Race-day vertical marker if Oct 17 is inside the date range
+        const raceIdx = pts.findIndex(p => p.date === (data.race_date || '2026-10-17'));
+        if (raceIdx >= 0) {
+          const rx = xOf(raceIdx);
+          ctx.save();
+          ctx.strokeStyle = 'rgba(245, 185, 66, 0.75)';
+          ctx.setLineDash([4, 3]);
+          ctx.lineWidth = 1.4;
+          ctx.beginPath();
+          ctx.moveTo(rx, pad.t);
+          ctx.lineTo(rx, H - pad.b);
+          ctx.stroke();
+          ctx.setLineDash([]);
+          ctx.fillStyle = '#f5b942';
+          ctx.font = '600 10px "JetBrains Mono", monospace';
+          ctx.fillText('BROMONT 80K (12:03:16)', Math.min(W - 175, Math.max(pad.l + 4, rx - 145)), pad.t + 12);
+          ctx.restore();
+        }
 
         ctx.beginPath();
         pts.forEach((p, i) => i === 0 ? ctx.moveTo(xOf(i), yOf(p.atl)) : ctx.lineTo(xOf(i), yOf(p.atl)));
