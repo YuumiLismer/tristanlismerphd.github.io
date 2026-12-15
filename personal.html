@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Endurance &amp; Telemetry — Tristan S. Lismer</title>
+  <title>Endurance — Tristan S. Lismer</title>
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet"/>
@@ -32,39 +32,77 @@
   <main>
     <section class="page-hero">
       <div class="container">
-        <div class="eyebrow">Endurance Athletics &amp; Applied Analytics</div>
+        <div class="eyebrow">Endurance &amp; Training Analytics</div>
         <h1>Ironman Triathlete &amp; Ultra-Trail Runner</h1>
         <p>
-          Outside the optics lab, I serve as President of the UW Triathlon Club and train for long-course endurance events — moving from full Ironman (226&thinsp;km) into ultra-trail running, currently building toward the <strong>Bromont 80K</strong> with a custom Python Strava/Garmin Performance Management Chart pipeline.
+          Outside the optics lab, I am President of the University of Waterloo Triathlon Club and race long-course triathlon and mountain ultras — most recently completing the <strong>Bromont Ultra 80K</strong> (80&thinsp;km, 3,330&thinsp;m+ elevation gain) in <strong>12:03:16</strong>.
         </p>
       </div>
     </section>
 
+    <!-- ==================== WHY I BUILT THIS & WHAT I DID ==================== -->
     <section class="section">
       <div class="container">
         <div class="section-head">
           <div>
-            <div class="eyebrow">Live Training Telemetry</div>
-            <h2 class="section-title">Bromont 80K Performance Management Chart</h2>
+            <div class="eyebrow">Case Study · October 2026</div>
+            <h2 class="section-title">Why I Built This Plot: Training for an 80 km, 3,330 m+ Mountain Ultra</h2>
           </div>
-          <a href="https://github.com/YuumiLismer/bromont-80k-analysis" target="_blank" class="card-link">Python PMC Pipeline &nearr;</a>
+          <a href="https://github.com/YuumiLismer/bromont-80k-analysis" target="_blank" class="card-link">Python Pipeline &nearr;</a>
         </div>
 
-        <div class="instrument" style="margin-bottom:3rem;">
+        <div class="systems-grid" style="margin-bottom: 2rem;">
+          <article class="system-card">
+            <div>
+              <div class="card-top">
+                <span class="card-id">THE PROBLEM</span>
+                <span>TRIATHLON &rarr; MOUNTAIN ULTRA</span>
+              </div>
+              <h3>Why I Needed Custom Tracking</h3>
+              <p>
+                In early 2026 I signed up for the <strong>Bromont Ultra 80K</strong> in October — 80&thinsp;km across steep, technical Quebec single-track with over <strong>3,330&thinsp;m of climbing</strong> and less than 15% flat ground. Coming from road marathons (3:23) and Ironman triathlon (11:17), I had plenty of aerobic volume on the bike, but cycling fitness hides a trap: your cardiovascular engine outpaces what your quads and tendons can absorb on hours of technical climbs and descents.
+              </p>
+              <p>
+                Rather than paying for a closed subscription dashboard or guessing weekly load, I wrote a Python pipeline pulling raw activity streams from the Strava and Garmin APIs to track exactly how my training load, fatigue, and vertical gain were evolving.
+              </p>
+            </div>
+          </article>
+
+          <article class="system-card">
+            <div>
+              <div class="card-top">
+                <span class="card-id">THE APPROACH</span>
+                <span>BANISTER IMPULSE-RESPONSE</span>
+              </div>
+              <h3>What I Tracked</h3>
+              <p>
+                Using a lactate threshold heart rate of <strong>175&thinsp;bpm</strong> (calibrated from half-marathon race data), each session is converted into heart-rate Training Stress Score, <code>hrTSS = hours &times; (avg_HR / LTHR)&sup2; &times; 100</code>, and fed into two exponential moving averages:
+              </p>
+              <ul class="spec-list">
+                <li><strong>Fitness (CTL, 42-day decay):</strong> long-term aerobic load built through winter cycling and spring/summer running</li>
+                <li><strong>Fatigue (ATL, 7-day decay) &amp; Form (TSB = CTL &minus; ATL):</strong> acute stress used to cap overload blocks and time the October taper</li>
+                <li><strong>Vertical &amp; surface split:</strong> separating trail km and elevation gain from road and bike volume so aerobic CTL wasn't propped up by flat miles alone</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+
+        <!-- PMC CHART -->
+        <div class="instrument" style="margin-bottom: 2rem;">
           <div class="instrument-bar">
             <span class="instrument-title">
               <span class="led"></span>
-              <span>STRAVA / GARMIN PMC // CTL · ATL · TSB</span>
+              <span>Early-Build Snapshot — Performance Management Chart (CTL · ATL · TSS)</span>
             </span>
-            <span id="pmc-race-label">TARGET: BROMONT 80K (2026-10-17)</span>
+            <span id="pmc-race-label">Bromont 80K Build (Jan – Apr Snapshot)</span>
           </div>
           <div class="telemetry-strip">
             <div class="tele-cell">
-              <span class="tele-label">Fitness (CTL)</span>
+              <span class="tele-label">Snapshot Fitness (CTL)</span>
               <span class="tele-val ok" id="pmc-ctl">—</span>
             </div>
             <div class="tele-cell">
-              <span class="tele-label">Fatigue (ATL)</span>
+              <span class="tele-label">Snapshot Fatigue (ATL)</span>
               <span class="tele-val warn" id="pmc-atl">—</span>
             </div>
             <div class="tele-cell">
@@ -72,19 +110,77 @@
               <span class="tele-val" id="pmc-tsb">—</span>
             </div>
             <div class="tele-cell">
-              <span class="tele-label">LTHR</span>
+              <span class="tele-label">Threshold HR</span>
               <span class="tele-val ir" id="pmc-lthr">175 bpm</span>
             </div>
           </div>
           <div class="canvas-wrap" style="padding:0.75rem 0.5rem;">
-            <canvas id="pmc-canvas" width="1100" height="290"></canvas>
+            <canvas id="pmc-canvas" width="1100" height="270"></canvas>
           </div>
           <div class="instrument-foot">
-            <span>Rendered live from <code>training_analytics.json</code> synced via Python Strava &amp; Garmin scripts</span>
-            <span>CTL (teal) · ATL (orange) · Daily TSS (bars)</span>
+            <span>Spring base-to-vertical transition from <code>training_analytics.json</code> — showing the April shift into 2,600–3,100 m/week climbing blocks</span>
+            <span>CTL (teal) · ATL (orange) · Daily hrTSS (bars)</span>
           </div>
         </div>
 
+        <!-- ==================== RACE RESULT & POST-RACE ANALYSIS ==================== -->
+        <div class="section-head" style="margin-top: 3rem;">
+          <div>
+            <div class="eyebrow">Race Outcome · Oct 17, 2026</div>
+            <h2 class="section-title">Bromont Ultra 80K — Result &amp; Post-Race Analysis</h2>
+          </div>
+        </div>
+
+        <div class="instrument" style="margin-bottom: 1.5rem;">
+          <div class="instrument-bar">
+            <span class="instrument-title">
+              <span class="led"></span>
+              <span>Bromont Ultra 80K — Official Result</span>
+            </span>
+            <span>October 17, 2026 · Bromont, QC</span>
+          </div>
+          <div class="telemetry-strip">
+            <div class="tele-cell">
+              <span class="tele-label">Finish Time</span>
+              <span class="tele-val ok">12:03:16</span>
+            </div>
+            <div class="tele-cell">
+              <span class="tele-label">Course Profile</span>
+              <span class="tele-val">80 km · 3,330 m+ D+</span>
+            </div>
+            <div class="tele-cell">
+              <span class="tele-label">Avg Moving Effort</span>
+              <span class="tele-val">9:02 /km (~42 m/km grade)</span>
+            </div>
+            <div class="tele-cell">
+              <span class="tele-label">Field Placement</span>
+              <span class="tele-val ir">Top 40% Overall (253 finishers)</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="bench-summary" style="margin-bottom: 3rem;">
+          <div class="bench-note">
+            <div class="bench-note-label">1. Longer Than a Full Ironman</div>
+            <p>
+              Covering 80&thinsp;km with 3,330&thinsp;m+ of technical climbing and descending took <strong>12:03:16</strong> — 46 minutes longer than my 226&thinsp;km full Ironman (<strong>11:17:33</strong>). With under 15% flat ground across Mont Brome, Mont Gale, and Mont Oak, sustained grade and rocky footing dictated pacing far more than flat-road speed.
+            </p>
+          </div>
+          <div class="bench-note">
+            <div class="bench-note-label">2. Aerobic Base &amp; Taper Held Up</div>
+            <p>
+              Building early-season CTL with low-impact bike volume before shifting into high-vert trail weeks kept aerobic drift low across all 12 hours, and tapering into positive TSB eliminated the late-race energy crash typical of first 50-mile mountain efforts.
+            </p>
+          </div>
+          <div class="bench-note">
+            <div class="bench-note-label">3. What Heart-Rate TSS Missed</div>
+            <p>
+              The main limitation of pure <code>hrTSS</code> showed up after km&nbsp;55: heart rate drops on steep technical descents even while eccentric quad load is near its peak. For the next ultra build, I'm weighting training stress by elevation loss/gain (GAP + D&minus;) alongside heart rate.
+            </p>
+          </div>
+        </div>
+
+        <!-- ==================== PERSONAL BESTS ==================== -->
         <div class="eyebrow">Personal Bests</div>
         <table class="data-table">
           <thead>
@@ -95,9 +191,9 @@
             <tr><td>10K</td><td class="mono">38:55</td><td>Road</td></tr>
             <tr><td>Half Marathon</td><td class="mono">1:27:00</td><td>Road</td></tr>
             <tr><td>Marathon</td><td class="mono">3:23:00</td><td>Road</td></tr>
-            <tr><td>70.3 (Half Ironman)</td><td class="mono">4:52:00</td><td>1.9 km / 90 km / 21.1 km</td></tr>
-            <tr><td>Ironman 226 km</td><td class="mono">11:17:33</td><td>3.8 km / 180 km / 42.2 km</td></tr>
-            <tr><td>Bromont 80K</td><td class="mono">Oct 2026</td><td>Ultra-trail build &rarr;</td></tr>
+            <tr><td>70.3 (Half Ironman)</td><td class="mono">4:52:00</td><td>1.9 km swim / 90 km bike / 21.1 km run</td></tr>
+            <tr><td>Ironman 226 km</td><td class="mono">11:17:33</td><td>3.8 km swim / 180 km bike / 42.2 km run</td></tr>
+            <tr><td>Bromont Ultra 80K</td><td class="mono">12:03:16</td><td>80 km trail · 3,330 m+ D+ (Oct 2026)</td></tr>
           </tbody>
         </table>
       </div>
@@ -141,7 +237,6 @@
         const xOf = i => pad.l + (i / (pts.length - 1)) * (W - pad.l - pad.r);
         const yOf = v => H - pad.b - (v / maxY) * (H - pad.t - pad.b);
 
-        // Grid
         ctx.strokeStyle = 'rgba(255,255,255,0.07)';
         ctx.fillStyle = 'rgba(160,164,174,0.65)';
         ctx.font = '11px "JetBrains Mono", monospace';
@@ -151,7 +246,6 @@
           ctx.fillText(String(v), 8, y + 4);
         }
 
-        // Daily TSS bars (scaled)
         const bw = Math.max(2, (W - pad.l - pad.r) / pts.length - 2);
         ctx.fillStyle = 'rgba(232, 59, 86, 0.22)';
         pts.forEach((p, i) => {
@@ -159,21 +253,18 @@
           ctx.fillRect(xOf(i) - bw / 2, H - pad.b - h, bw, h);
         });
 
-        // ATL curve (orange)
         ctx.beginPath();
         pts.forEach((p, i) => i === 0 ? ctx.moveTo(xOf(i), yOf(p.atl)) : ctx.lineTo(xOf(i), yOf(p.atl)));
         ctx.strokeStyle = '#ff6b35';
         ctx.lineWidth = 1.6;
         ctx.stroke();
 
-        // CTL curve (teal)
         ctx.beginPath();
         pts.forEach((p, i) => i === 0 ? ctx.moveTo(xOf(i), yOf(p.ctl)) : ctx.lineTo(xOf(i), yOf(p.ctl)));
         ctx.strokeStyle = '#2dd4bf';
         ctx.lineWidth = 2.2;
         ctx.stroke();
 
-        // Date labels
         ctx.fillStyle = 'rgba(160,164,174,0.65)';
         [0, Math.floor(pts.length / 3), Math.floor(2 * pts.length / 3), pts.length - 1].forEach(idx => {
           const x = Math.min(W - 84, Math.max(pad.l, xOf(idx) - 28));
