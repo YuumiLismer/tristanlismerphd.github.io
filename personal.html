@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet"/>
-  <link rel="stylesheet" href="styles.css"/>
+  <link rel="stylesheet" href="styles.css?v=20261215b"/>
 </head>
 <body>
   <div class="spectrum-bar" aria-hidden="true"></div>
@@ -264,10 +264,9 @@
     </div>
   </footer>
 
+  <script src="training_data.js?v=20261215b"></script>
   <script>
-    fetch('/training_analytics.json')
-      .then(r => r.json())
-      .then(data => {
+    function renderTrainingCharts(data) {
         if (!data || !Array.isArray(data.pmc) || !data.pmc.length) return;
         const pts = data.pmc;
         document.getElementById('pmc-race-label').textContent =
@@ -426,8 +425,16 @@
             }
           });
         }
-      })
-      .catch(() => {});
+    }
+
+    if (window.TRAINING_ANALYTICS) {
+      renderTrainingCharts(window.TRAINING_ANALYTICS);
+    } else {
+      fetch('./training_analytics.json?v=20261215b', { cache: 'no-store' })
+        .then(r => r.json())
+        .then(renderTrainingCharts)
+        .catch(() => {});
+    }
   </script>
 </body>
 </html>

@@ -436,7 +436,9 @@ def main() -> None:
 
     with open("training_analytics.json", "w") as f:
         json.dump(training_data, f, indent=2)
-    print(f"Saved training_analytics.json ({len(pmc)} PMC days, {len(weekly)} weeks, {len(long_runs)} long runs)")
+    with open("training_data.js", "w") as f:
+        f.write("window.TRAINING_ANALYTICS = " + json.dumps(training_data, separators=(",", ":")) + ";\n")
+    print(f"Saved training_analytics.json & training_data.js ({len(pmc)} PMC days, {len(weekly)} weeks, {len(long_runs)} long runs)")
 
     if race_details:
         print(
