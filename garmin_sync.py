@@ -405,7 +405,7 @@ def main() -> None:
     pre_race_str = (RACE_DATE - timedelta(days=1)).isoformat()
     pre_race_pmc = next((p for p in pmc if p["date"] == pre_race_str), None)
     race_day_pmc = next((p for p in pmc if p["date"] == race_day_str), None)
-    peak_ctl = max((p["ctl"] for p in pmc if p["date"] <= race_day_str), default=0.0)
+    peak_ctl = max((p["ctl"] for p in pmc if p["date"] < race_day_str), default=0.0)
     latest_pmc = pmc[-1] if pmc else {"ctl": 0.0, "atl": 0.0, "tsb": 0.0}
 
     race_details = extract_race_details(api, acts_year)
