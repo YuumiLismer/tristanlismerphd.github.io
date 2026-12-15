@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet"/>
-  <link rel="stylesheet" href="styles.css?v=20261215c"/>
+  <link rel="stylesheet" href="styles.css?v=20261215d"/>
 </head>
 <body>
   <header class="site-header">
@@ -18,6 +18,7 @@
         <li><a href="/research.html">Research</a></li>
         <li><a href="/cv.html">CV</a></li>
         <li><a href="/personal.html" class="active">Endurance</a></li>
+        <li><a href="/cv_tristan_lismer.pdf" target="_blank">PDF &darr;</a></li>
       </ul>
     </div>
   </header>
@@ -96,7 +97,7 @@
         <div class="figure-box" style="margin-bottom: 0.65rem;">
           <div class="figure-header">
             <span>Bromont Ultra 80K — Km-by-km heart rate, climbing &amp; pace</span>
-            <span class="muted">12:03:16 · 81.2 km · +3,393 m D+</span>
+            <span class="muted" id="splits-hover-label">12:03:16 · 81.2 km · +3,393 m D+</span>
           </div>
           <div class="readout-row">
             <div class="readout-cell">
@@ -225,71 +226,105 @@
         document.getElementById('pmc-lthr').textContent = `${Math.round(data.race_day_pmc.tss)} hrTSS`;
       }
 
-      // 1. Full-Season PMC Chart
+      // 1. Full-Season PMC Chart (with hover scrub)
       const canvas = document.getElementById('pmc-canvas');
       const ctx = canvas.getContext('2d');
       const W = canvas.width, H = canvas.height;
       const pad = { l: 42, r: 18, t: 22, b: 28 };
       const maxCurve = Math.max(100, ...pts.map(p => Math.max(p.ctl, p.atl) * 1.12));
       const maxY = Math.ceil(maxCurve / 25) * 25;
-
       const xOf = i => pad.l + (i / (pts.length - 1)) * (W - pad.l - pad.r);
       const yOf = v => H - pad.b - (Math.min(v, maxY) / maxY) * (H - pad.t - pad.b);
+      const defaultRange = `${pts[0].date} → ${pts[pts.length - 1].date}`;
 
-      ctx.strokeStyle = 'rgba(255,255,255,0.06)';
-      ctx.fillStyle = 'rgba(150,156,168,0.7)';
-      ctx.font = '11px "JetBrains Mono", monospace';
-      for (let v = 0; v <= maxY; v += 25) {
-        const y = yOf(v);
-        ctx.beginPath(); ctx.moveTo(pad.l, y); ctx.lineTo(W - pad.r, y); ctx.stroke();
-        ctx.fillText(String(v), 8, y + 4);
-      }
+      function drawPMC(hoverIdx) {
+        ctx.clearRect(0, 0, W, H);
+        ctx.strokeStyle = 'rgba(255,255,255,0.06)';
+        ctx.fillStyle = 'rgba(150,156,168,0.7)';
+        ctx.font = '11px "JetBrains Mono", monospace';
+        for (let v = 0; v <= maxY; v += 25) {
+          const y = yOf(v);
+          ctx.beginPath(); ctx.moveTo(pad.l, y); ctx.lineTo(W - pad.r, y); ctx.stroke();
+          ctx.fillText(String(v), 8, y + 4);
+        }
 
-      const bw = Math.max(1.5, (W - pad.l - pad.r) / pts.length - 0.6);
-      ctx.fillStyle = 'rgba(224, 82, 99, 0.24)';
-      pts.forEach((p, i) => {
-        const scaled = Math.min(maxY, p.tss * 0.45);
-        const h = (scaled / maxY) * (H - pad.t - pad.b);
-        ctx.fillRect(xOf(i) - bw / 2, H - pad.b - h, bw, h);
-      });
+        const bw = Math.max(1.5, (W - pad.l - pad.r) / pts.length - 0.6);
+        ctx.fillStyle = 'rgba(224, 82, 99, 0.24)';
+        pts.forEach((p, i) => {
+          const scaled = Math.min(maxY, p.tss * 0.45);
+          const h = (scaled / maxY) * (H - pad.t - pad.b);
+          ctx.fillRect(xOf(i) - bw / 2, H - pad.b - h, bw, h);
+        });
 
-      const raceIdx = pts.findIndex(p => p.date === (data.race_date || '2026-10-17'));
-      if (raceIdx >= 0) {
-        const rx = xOf(raceIdx);
-        ctx.save();
-        ctx.strokeStyle = 'rgba(224, 166, 75, 0.8)';
-        ctx.setLineDash([4, 3]);
-        ctx.lineWidth = 1.4;
+        const raceIdx = pts.findIndex(p => p.date === (data.race_date || '2026-10-17'));
+        if (raceIdx >= 0) {
+          const rx = xOf(raceIdx);
+          ctx.save();
+          ctx.strokeStyle = 'rgba(224, 166, 75, 0.8)';
+          ctx.setLineDash([4, 3]);
+          ctx.lineWidth = 1.4;
+          ctx.beginPath();
+          ctx.moveTo(rx, pad.t);
+          ctx.lineTo(rx, H - pad.b);
+          ctx.stroke();
+          ctx.setLineDash([]);
+          ctx.fillStyle = '#e0a64b';
+          ctx.font = '500 10.5px "JetBrains Mono", monospace';
+          ctx.fillText('Oct 17 · Bromont 80K (12:03:16)', Math.max(pad.l + 4, rx - 205), pad.t + 12);
+          ctx.restore();
+        }
+
         ctx.beginPath();
-        ctx.moveTo(rx, pad.t);
-        ctx.lineTo(rx, H - pad.b);
+        pts.forEach((p, i) => i === 0 ? ctx.moveTo(xOf(i), yOf(p.atl)) : ctx.lineTo(xOf(i), yOf(p.atl)));
+        ctx.strokeStyle = '#e07a4b';
+        ctx.lineWidth = 1.5;
         ctx.stroke();
-        ctx.setLineDash([]);
-        ctx.fillStyle = '#e0a64b';
-        ctx.font = '500 10.5px "JetBrains Mono", monospace';
-        ctx.fillText('Oct 17 · Bromont 80K (12:03:16)', Math.max(pad.l + 4, rx - 205), pad.t + 12);
-        ctx.restore();
+
+        ctx.beginPath();
+        pts.forEach((p, i) => i === 0 ? ctx.moveTo(xOf(i), yOf(p.ctl)) : ctx.lineTo(xOf(i), yOf(p.ctl)));
+        ctx.strokeStyle = '#38b2a6';
+        ctx.lineWidth = 2.1;
+        ctx.stroke();
+
+        if (hoverIdx != null && hoverIdx >= 0 && hoverIdx < pts.length) {
+          const hx = xOf(hoverIdx);
+          const hp = pts[hoverIdx];
+          ctx.strokeStyle = 'rgba(255,255,255,0.28)';
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(hx, pad.t);
+          ctx.lineTo(hx, H - pad.b);
+          ctx.stroke();
+          ctx.fillStyle = '#38b2a6';
+          ctx.beginPath(); ctx.arc(hx, yOf(hp.ctl), 3.5, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#e07a4b';
+          ctx.beginPath(); ctx.arc(hx, yOf(hp.atl), 3.5, 0, Math.PI * 2); ctx.fill();
+        }
+
+        ctx.fillStyle = 'rgba(150,156,168,0.7)';
+        [0, Math.floor(pts.length * 0.25), Math.floor(pts.length * 0.5), Math.floor(pts.length * 0.75), pts.length - 1].forEach(idx => {
+          const x = Math.min(W - 84, Math.max(pad.l, xOf(idx) - 28));
+          ctx.fillText(pts[idx].date, x, H - 8);
+        });
       }
 
-      ctx.beginPath();
-      pts.forEach((p, i) => i === 0 ? ctx.moveTo(xOf(i), yOf(p.atl)) : ctx.lineTo(xOf(i), yOf(p.atl)));
-      ctx.strokeStyle = '#e07a4b';
-      ctx.lineWidth = 1.5;
-      ctx.stroke();
-
-      ctx.beginPath();
-      pts.forEach((p, i) => i === 0 ? ctx.moveTo(xOf(i), yOf(p.ctl)) : ctx.lineTo(xOf(i), yOf(p.ctl)));
-      ctx.strokeStyle = '#38b2a6';
-      ctx.lineWidth = 2.1;
-      ctx.stroke();
-
-      ctx.fillStyle = 'rgba(150,156,168,0.7)';
-      [0, Math.floor(pts.length * 0.25), Math.floor(pts.length * 0.5), Math.floor(pts.length * 0.75), pts.length - 1].forEach(idx => {
-        const x = Math.min(W - 84, Math.max(pad.l, xOf(idx) - 28));
-        ctx.fillText(pts[idx].date, x, H - 8);
+      drawPMC(null);
+      canvas.addEventListener('mousemove', (ev) => {
+        const rect = canvas.getBoundingClientRect();
+        const mx = (ev.clientX - rect.left) * (W / rect.width);
+        const u = Math.max(0, Math.min(1, (mx - pad.l) / (W - pad.l - pad.r)));
+        const idx = Math.round(u * (pts.length - 1));
+        const p = pts[idx];
+        document.getElementById('pmc-race-label').textContent =
+          `${p.date} · CTL ${p.ctl.toFixed(1)} · ATL ${p.atl.toFixed(1)} · TSB ${p.tsb >= 0 ? '+' : ''}${p.tsb.toFixed(1)} · ${p.tss.toFixed(0)} TSS`;
+        drawPMC(idx);
+      });
+      canvas.addEventListener('mouseleave', () => {
+        document.getElementById('pmc-race-label').textContent = defaultRange;
+        drawPMC(null);
       });
 
-      // 2. Race-Day Km-by-Km Split Chart
+      // 2. Race-Day Km-by-Km Split Chart (with hover scrub)
       const sc = document.getElementById('splits-canvas');
       if (sc && data.race_activity && Array.isArray(data.race_activity.splits)) {
         const sctx = sc.getContext('2d');
@@ -302,61 +337,101 @@
         const hrMin = 105, hrMax = 185;
         const yHr = hr => SH - spad.b - ((Math.max(hrMin, Math.min(hrMax, hr)) - hrMin) / (hrMax - hrMin)) * (SH - spad.t - spad.b);
         const maxGain = 160;
-
-        sctx.strokeStyle = 'rgba(255,255,255,0.06)';
-        sctx.fillStyle = 'rgba(150,156,168,0.7)';
-        sctx.font = '10.5px "JetBrains Mono", monospace';
-        [120, 140, 160, 180].forEach(hr => {
-          const y = yHr(hr);
-          sctx.beginPath(); sctx.moveTo(spad.l, y); sctx.lineTo(SW - spad.r, y); sctx.stroke();
-          sctx.fillText(`${hr}`, 10, y + 4);
-        });
-        sctx.fillText('bpm', 10, spad.t - 4);
-        sctx.fillText('min/km', SW - 44, spad.t - 4);
-
         const pMin = 5, pMax = 17;
         const yPace = p => SH - spad.b - ((Math.max(pMin, Math.min(pMax, p)) - pMin) / (pMax - pMin)) * (SH - spad.t - spad.b);
-        [6, 10, 14].forEach(p => {
-          sctx.fillText(`${p}:00`, SW - 42, yPace(p) + 4);
-        });
+        const fmtPace = p => {
+          const m = Math.floor(p);
+          const s = Math.round((p - m) * 60);
+          return `${m}:${String(s).padStart(2, '0')}`;
+        };
 
-        const sbw = Math.max(3, (SW - spad.l - spad.r) / splits.length - 2);
-        sctx.fillStyle = 'rgba(56, 178, 166, 0.22)';
-        splits.forEach((s, i) => {
-          const gainPerKm = s.elevation_gain_m / Math.max(s.distance_km, 0.5);
-          const h = (Math.min(maxGain, gainPerKm) / maxGain) * (SH - spad.t - spad.b) * 0.72;
-          sctx.fillRect(sxOf(i) - sbw / 2, SH - spad.b - h, sbw, h);
-        });
+        function drawSplits(hoverIdx) {
+          sctx.clearRect(0, 0, SW, SH);
+          sctx.strokeStyle = 'rgba(255,255,255,0.06)';
+          sctx.fillStyle = 'rgba(150,156,168,0.7)';
+          sctx.font = '10.5px "JetBrains Mono", monospace';
+          [120, 140, 160, 180].forEach(hr => {
+            const y = yHr(hr);
+            sctx.beginPath(); sctx.moveTo(spad.l, y); sctx.lineTo(SW - spad.r, y); sctx.stroke();
+            sctx.fillText(`${hr}`, 10, y + 4);
+          });
+          sctx.fillText('bpm', 10, spad.t - 4);
+          sctx.fillText('min/km', SW - 44, spad.t - 4);
+          [6, 10, 14].forEach(p => {
+            sctx.fillText(`${p}:00`, SW - 42, yPace(p) + 4);
+          });
 
-        sctx.beginPath();
-        splits.forEach((s, i) => {
-          const x = sxOf(i), y = yPace(s.pace_min_km);
-          if (i === 0) sctx.moveTo(x, y); else sctx.lineTo(x, y);
-        });
-        sctx.strokeStyle = 'rgba(224, 166, 75, 0.45)';
-        sctx.lineWidth = 1.1;
-        sctx.stroke();
-        sctx.fillStyle = '#e0a64b';
-        splits.forEach((s, i) => {
+          const sbw = Math.max(3, (SW - spad.l - spad.r) / splits.length - 2);
+          sctx.fillStyle = 'rgba(56, 178, 166, 0.22)';
+          splits.forEach((s, i) => {
+            const gainPerKm = s.elevation_gain_m / Math.max(s.distance_km, 0.5);
+            const h = (Math.min(maxGain, gainPerKm) / maxGain) * (SH - spad.t - spad.b) * 0.72;
+            sctx.fillRect(sxOf(i) - sbw / 2, SH - spad.b - h, sbw, h);
+          });
+
           sctx.beginPath();
-          sctx.arc(sxOf(i), yPace(s.pace_min_km), 2.1, 0, Math.PI * 2);
-          sctx.fill();
-        });
+          splits.forEach((s, i) => {
+            const x = sxOf(i), y = yPace(s.pace_min_km);
+            if (i === 0) sctx.moveTo(x, y); else sctx.lineTo(x, y);
+          });
+          sctx.strokeStyle = 'rgba(224, 166, 75, 0.45)';
+          sctx.lineWidth = 1.1;
+          sctx.stroke();
+          sctx.fillStyle = '#e0a64b';
+          splits.forEach((s, i) => {
+            sctx.beginPath();
+            sctx.arc(sxOf(i), yPace(s.pace_min_km), 2.1, 0, Math.PI * 2);
+            sctx.fill();
+          });
 
-        sctx.beginPath();
-        splits.forEach((s, i) => {
-          const x = sxOf(i), y = yHr(s.avg_hr);
-          if (i === 0) sctx.moveTo(x, y); else sctx.lineTo(x, y);
-        });
-        sctx.strokeStyle = '#e05263';
-        sctx.lineWidth = 2.0;
-        sctx.stroke();
+          sctx.beginPath();
+          splits.forEach((s, i) => {
+            const x = sxOf(i), y = yHr(s.avg_hr);
+            if (i === 0) sctx.moveTo(x, y); else sctx.lineTo(x, y);
+          });
+          sctx.strokeStyle = '#e05263';
+          sctx.lineWidth = 2.0;
+          sctx.stroke();
 
-        sctx.fillStyle = 'rgba(150,156,168,0.7)';
-        [0, 19, 39, 59, splits.length - 1].forEach(i => {
-          if (i < splits.length) {
-            sctx.fillText(`km ${i + 1}`, Math.min(SW - 82, sxOf(i) - 14), SH - 8);
+          if (hoverIdx != null && hoverIdx >= 0 && hoverIdx < splits.length) {
+            const hx = sxOf(hoverIdx);
+            const hs = splits[hoverIdx];
+            sctx.strokeStyle = 'rgba(255,255,255,0.28)';
+            sctx.lineWidth = 1;
+            sctx.beginPath();
+            sctx.moveTo(hx, spad.t);
+            sctx.lineTo(hx, SH - spad.b);
+            sctx.stroke();
+            sctx.fillStyle = '#e05263';
+            sctx.beginPath(); sctx.arc(hx, yHr(hs.avg_hr), 3.6, 0, Math.PI * 2); sctx.fill();
+            sctx.fillStyle = '#e0a64b';
+            sctx.beginPath(); sctx.arc(hx, yPace(hs.pace_min_km), 3.6, 0, Math.PI * 2); sctx.fill();
           }
+
+          sctx.fillStyle = 'rgba(150,156,168,0.7)';
+          [0, 19, 39, 59, splits.length - 1].forEach(i => {
+            if (i < splits.length) {
+              sctx.fillText(`km ${i + 1}`, Math.min(SW - 82, sxOf(i) - 14), SH - 8);
+            }
+          });
+        }
+
+        drawSplits(null);
+        const splitLbl = document.getElementById('splits-hover-label');
+        sc.addEventListener('mousemove', (ev) => {
+          const rect = sc.getBoundingClientRect();
+          const mx = (ev.clientX - rect.left) * (SW / rect.width);
+          const u = Math.max(0, Math.min(1, (mx - spad.l) / (SW - spad.l - spad.r)));
+          const idx = Math.round(u * (splits.length - 1));
+          const s = splits[idx];
+          if (splitLbl) {
+            splitLbl.textContent = `Km ${idx + 1} · ${fmtPace(s.pace_min_km)} /km · +${Math.round(s.elevation_gain_m)}m / −${Math.round(s.elevation_loss_m)}m · ${Math.round(s.avg_hr)} bpm`;
+          }
+          drawSplits(idx);
+        });
+        sc.addEventListener('mouseleave', () => {
+          if (splitLbl) splitLbl.textContent = '12:03:16 · 81.2 km · +3,393 m D+';
+          drawSplits(null);
         });
       }
     }

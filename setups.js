@@ -137,9 +137,35 @@
       st.hoverId = found ? found.id : null;
       tlCanvas.style.cursor = found ? 'pointer' : 'default';
       if (inspector) {
+        const hint = (found && (found.id === 'wp1' || found.id === 'wp12' || found.id === 'delay'))
+          ? ' (click to toggle)'
+          : '';
         inspector.textContent = found
-          ? `${found.label}: ${found.info}`
-          : 'Hover any optical component to see its role in the setup.';
+          ? `${found.label}${hint}: ${found.info}`
+          : 'Hover any component for specs — or click WP1, WP12, or Delay τ directly on the table.';
+      }
+    });
+
+    tlCanvas.addEventListener('click', (ev) => {
+      const rect = tlCanvas.getBoundingClientRect();
+      const mx = (ev.clientX - rect.left) * (W / rect.width);
+      const my = (ev.clientY - rect.top) * (H / rect.height);
+      if (mx >= 785 && my >= 190) {
+        st.realSector = !st.realSector;
+        syncButtons();
+        return;
+      }
+      if (st.hoverId === 'wp1') {
+        st.wp1Entangled = !st.wp1Entangled;
+        syncButtons();
+      } else if (st.hoverId === 'wp12') {
+        st.wp12Entangled = !st.wp12Entangled;
+        syncButtons();
+      } else if (st.hoverId === 'delay') {
+        st.tauFs = Math.abs(st.tauFs) < 20 ? 150 : 0;
+        delaySlider.value = String(st.tauFs);
+        delayVal.textContent = `${st.tauFs >= 0 ? '+' : ''}${st.tauFs.toFixed(0)} fs`;
+        updateTelemetry();
       }
     });
 
@@ -570,6 +596,14 @@
         info: 'PBS4 — combines (A+B) with arm C (from M2) toward HWP_out, analyzer, LPF, and PI-MAX 4 camera.' },
       { id: 'cam', x: 668, y: 126, w: 66, h: 52, label: 'PI-MAX 4 emICCD',
         info: 'PI-MAX 4 1024x1024 emICCD camera behind OD5 633 nm long-pass filter — records 790 nm multi-path fringes.' },
+      { id: 'hwpB', x: 350, y: 168, w: 40, h: 24, label: 'HWP_B (6.5°)',
+        info: 'Half-wave plate in arm B sending 5% of arm B to the 633 nm lock photodiode so A and B can interfere.' },
+      { id: 'armA', x: 196, y: 162, w: 42, h: 36, label: 'Arm A Shutter',
+        info: 'Click to open or block arm A.' },
+      { id: 'armB', x: 336, y: 238, w: 42, h: 34, label: 'Arm B Shutter',
+        info: 'Click to open or block arm B.' },
+      { id: 'armC', x: 512, y: 212, w: 46, h: 42, label: 'Arm C Shutter',
+        info: 'Click to open or block arm C.' },
     ];
 
     function slidePhaseRad(thetaDeg, lamNm) {
@@ -636,9 +670,34 @@
       st.hoverId = found ? found.id : null;
       hoiCanvas.style.cursor = found ? 'pointer' : 'default';
       if (inspector) {
+        const clickable = found && ['armA', 'armB', 'armC', 'hwpB', 'slideA', 'slideB'].includes(found.id);
         inspector.textContent = found
-          ? `${found.label}: ${found.info}`
-          : 'Hover any optical component to see its role in the interferometer.';
+          ? `${found.label}${clickable ? ' (click to adjust)' : ''}: ${found.info}`
+          : 'Hover any optic for specs — or click arms A/B/C, slides, or HWP_B directly on the diagram.';
+      }
+    });
+
+    hoiCanvas.addEventListener('click', () => {
+      if (st.hoverId === 'armA') {
+        st.open.A = !st.open.A;
+        syncButtons();
+      } else if (st.hoverId === 'armB') {
+        st.open.B = !st.open.B;
+        syncButtons();
+      } else if (st.hoverId === 'armC') {
+        st.open.C = !st.open.C;
+        syncButtons();
+      } else if (st.hoverId === 'hwpB') {
+        st.fixOn = !st.fixOn;
+        syncButtons();
+      } else if (st.hoverId === 'slideA') {
+        st.thetaA = st.thetaA > 11.5 ? 8.5 : +(st.thetaA + 0.35).toFixed(2);
+        slA.value = String(st.thetaA);
+        slAVal.textContent = `${st.thetaA.toFixed(2)}°`;
+      } else if (st.hoverId === 'slideB') {
+        st.thetaB = st.thetaB > 13.5 ? 10.5 : +(st.thetaB + 0.35).toFixed(2);
+        slB.value = String(st.thetaB);
+        slBVal.textContent = `${st.thetaB.toFixed(2)}°`;
       }
     });
 
