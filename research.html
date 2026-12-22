@@ -24,18 +24,26 @@
         <div class="prose" style="margin-bottom: 1.75rem;">
 
 <div class="label">01 / Quantum optics</div>
-<h2>Two-photon interference</h2>
-<p>Can separate measurements on two photons tell us everything about their joint state? We tested this question, known as tomographic locality, using photon pairs produced by spontaneous parametric down-conversion (SPDC).</p>
-<p>I aligned the source and automated a scan of 60 state preparations against 60 measurements. We achieved <strong>94% Hong–Ou–Mandel visibility</strong>, a measure of how well the photons overlap at the beam splitter.</p>
+<h2>What can two polarization analyzers tell us?</h2>
+<p>Imagine a source that sends one photon to each of two polarization analyzers. With both analyzers set to the same basis, each reads 50% horizontal and 50% vertical. Do the photons always have the same polarization in this basis, or do they always give opposite results?</p>
+<p><strong>The singles rates look identical. The coincidences tell the difference.</strong> Match the clicks pair by pair and you can see whether the two readings agree, even though you measured each photon separately.</p>
+<p>Now rotate the analyzers through different polarization bases. Can those correlations predict every measurement you could make on the pair, even one that brings the photons together at a beam splitter? That’s the question behind <strong>tomographic locality</strong>.</p>
+<p>Within the precision of our experiment, <strong>we found no extra information that only a joint measurement could reveal.</strong></p>
 </div>
-        <div class="figure-box">
+
+<div class="prose" style="margin-bottom:1.5rem">
+  <h3>On the optical table</h3>
+  <p>I aligned the photon-pair source and automated the waveplate scan. To match the photons’ arrival times at the polarizing beam splitter, we moved a fiber coupler on a translation stage and watched the coincidence rate dip. The dip had <strong>94% visibility</strong>.</p>
+  <p>We then cycled through 60 ways to prepare a pair and 60 ways to measure it. For each of the <strong>3,600 combinations</strong>, we recorded coincidences in a 3 ns window.</p>
+</div>
+<div class="figure-box">
           <div class="figure-header">
-            <span>Figure 1 — Two-photon SPDC &amp; Hong-Ou-Mandel PBS apparatus</span>
+            <span>Interactive model · Two-photon polarization bench</span>
             <span class="muted">790 nm Ti:sapphire &rarr; 395 nm BiBO &rarr; &beta;-BBO</span>
           </div>
 
           <div class="canvas-wrap">
-            <canvas id="tl-canvas" width="920" height="420"></canvas>
+            <canvas id="tl-canvas" width="920" height="420" role="img" aria-label="Photon pairs pass through waveplates in two arms and meet at a polarizing beam splitter before coincidence detection."></canvas>
           </div>
 
           <div class="figure-inspector" id="tl-inspector">
@@ -52,11 +60,11 @@
               <span class="readout-val" id="tl-tele-meas">Bell Basis</span>
             </div>
             <div class="readout-cell">
-              <span class="readout-label">HOM visibility</span>
+              <span class="readout-label">Simulated contrast</span>
               <span class="readout-val ok" id="tl-tele-hom">94.0%</span>
             </div>
             <div class="readout-cell">
-              <span class="readout-label">Effective rank</span>
+              <span class="readout-label">Study ranks</span>
               <span class="readout-val ok" id="tl-tele-rank">16 vs 16 (Match)</span>
             </div>
           </div>
@@ -90,18 +98,36 @@
             </div>
           </div>
         </div>
-        <p class="figure-caption" style="margin-bottom: 2rem;">
-          Figure 1A: Experimental layout adapted from Lismer, Felefele, Spekkens &amp; Resch. Click <code>WP1</code>, <code>WP12</code>, or <code>Delay &tau;</code> directly on the bench to toggle the state, measurement basis, or temporal overlap.
-        </p>
+<p class="figure-caption" style="margin-bottom:2rem">Try moving the delay away from zero to see how timing affects interference. Switch WP12 between product and Bell measurements to change how the pair is analyzed. The ranks compare all settings with product settings only. They summarize the selected dataset and stay fixed as you move the delay.</p>
 
-        <!-- FIGURE 1B: EXPERIMENTAL RESULTS (FIGS. 4 & 5) -->
-        <div class="figure-box">
+<div class="prose">
+  <h3>How we checked for missing information</h3>
+  <p>Think of each preparation as a row of 60 readings. Many rows carry overlapping information. We counted how many independent patterns stood out above the noise, a number called the <strong>effective rank</strong>.</p>
+  <p>If a joint measurement could reveal something the separate analyzers missed, we’d expect a higher rank when we included joint settings.</p>
+  <table class="data-table" style="margin:1rem 0;text-align:left">
+    <caption style="text-align:left;font-weight:600">Effective rank from the experiment</caption>
+    <thead><tr><th scope="col">Dataset</th><th scope="col">All settings</th><th scope="col">Product only</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Full experiment</th><td>16</td><td>16</td></tr>
+      <tr><th scope="row">Restricted test</th><td>10</td><td>9</td></tr>
+    </tbody>
+  </table>
+  <p><strong>Could the method actually spot a difference?</strong> We repeated the analysis using only settings described by real amplitudes. In this deliberately restricted test, theory predicts one missing pattern. We saw exactly that gap, from 9 to 10. In the full experiment, both ranks were 16.</p>
+  <p><a class="text-link" href="https://arxiv.org/abs/2506.07775">Read the paper on arXiv ↗</a></p>
+</div>
+
+<details>
+  <summary>How we accounted for imperfect optics and counting noise</summary>
+  <p>Small alignment errors and a beam splitter’s finite extinction ratio can introduce unwanted correlations. We used the waveplates in separate arms as our reference for independent operations. From the fitted data, we reconstructed the preparations and measurements that factor into one operation per arm. These are the product settings in the table.</p>
+  <p>We tested how well the model predicted held-out data. To estimate the noise floor, we left out one of 36 product measurements at a time and compared its predicted count with the measured count. We counted singular values above 0.1 when estimating rank.</p>
+  <p>The plots below use illustrative values. Figures 4 and 5 in <a class="text-link" href="https://arxiv.org/html/2506.07775v1">the paper</a> show the study results.</p>
+  <div class="figure-box">
           <div class="figure-header">
-            <span>Figure 1B — Illustrative model selection &amp; Effective Rank</span>
+            <span>Illustrative data · Effective rank and model selection</span>
             <span class="muted" id="tl-res-hover">Figs. 4 &amp; 5 · Lismer et al.</span>
           </div>
           <div class="canvas-wrap">
-            <canvas id="tl-results-canvas" width="920" height="340"></canvas>
+            <canvas id="tl-results-canvas" width="920" height="340" role="img" aria-label="Illustration of the rank comparison summarized in the table above."></canvas>
           </div>
           <div class="figure-controls">
             <div class="ctrl-row">
@@ -116,14 +142,7 @@
             </div>
           </div>
         </div>
-        <p class="figure-caption" style="margin-bottom: 1.5rem;">
-
-Illustrative values based on the two-photon study. Switch between singular values and cross-validation to compare the models.
-</p>
-<div class="prose"><h3>What the measurements showed</h3>
-<p>We estimated how many independent quantities describe the state. The full dataset and the product states both gave <strong>rank 16</strong>, consistent with tomographic locality at our experimental precision.</p>
-<p>As a check, we restricted the analysis to real amplitudes. The method detected the expected difference of <strong>10 versus 9</strong> in that subset.</p>
-        </div>
+</details>
       </div>
     </section>
 
