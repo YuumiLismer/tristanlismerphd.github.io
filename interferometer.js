@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Live Three-Path 810 nm Quantum Interferometer + PI-MAX 4 + 633 nm Lock
+   Live Three-Path 790 nm Quantum Interferometer + PI-MAX 4 + 633 nm Lock
    Real-time coherent interference & Sorkin kappa simulation
    ========================================================================== */
 (() => {
@@ -18,14 +18,13 @@
   const valAEl = document.getElementById('phase-a-val');
   const valBEl = document.getElementById('phase-b-val');
 
-  const ledEl = document.getElementById('lock-led');
   const statusEl = document.getElementById('lock-status-text');
   const teleVis = document.getElementById('tele-vis');
   const teleErr = document.getElementById('tele-err');
   const teleKappa = document.getElementById('tele-kappa');
   const teleState = document.getElementById('tele-state');
 
-  // Physical model parameters (matching 810 nm PI-MAX 4 3-path setup)
+  // Physical model parameters (matching 790 nm PI-MAX 4 3-path setup)
   const W = canvas.width;   // 640
   const H = canvas.height;  // 340
   const CAM_H = 224;        // Top 2D PI-MAX 4 sensor strip
@@ -70,7 +69,7 @@
   let savedShutters = null;
   let kappaAccum = 0;
   let kappaMax = 1e-6;
-  let lastKappaStr = '+0.0002 ± 0.0008';
+  let lastKappaStr = '—';
 
   // Precompute x-grid [-1, 1] and Gaussian beam envelope
   const xGrid = new Float32Array(W);
@@ -89,7 +88,7 @@
   const profile1D = new Float32Array(W);
   const imgData = ctx.createImageData(W, CAM_H);
 
-  // Authentic 810 nm NIR false-color LUT (obsidian -> deep crimson -> bright rose-amber -> white hot)
+  // Authentic 790 nm NIR false-color LUT (obsidian -> deep crimson -> bright rose-amber -> white hot)
   const lutR = new Uint8ClampedArray(256);
   const lutG = new Uint8ClampedArray(256);
   const lutB = new Uint8ClampedArray(256);
@@ -118,7 +117,6 @@
     btnLock.classList.toggle('locked', locked);
     btnLock.classList.toggle('unlocked', !locked);
     btnLock.textContent = locked ? 'Phase lock: on' : 'Phase lock: off';
-    if (ledEl) ledEl.classList.toggle('unlocked', !locked);
     if (statusEl) statusEl.textContent = locked ? 'Phase lock: on' : 'Phase lock: off';
   }
 
@@ -183,6 +181,7 @@
   let frameCount = 0;
 
   function step() {
+    if (panel && !panel.open) return;
     t += 0.016;
     frameCount++;
 
@@ -328,5 +327,8 @@
   syncShutterUI();
   syncLockUI();
   teleKappa.textContent = lastKappaStr;
-  requestAnimationFrame(step);
+  const panel = canvas.closest("details");
+  if (panel) {
+    panel.addEventListener("toggle", () => { if (panel.open) requestAnimationFrame(step); });
+  } else requestAnimationFrame(step);
 })();

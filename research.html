@@ -1,51 +1,33 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8"/>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Research — Tristan S. Lismer</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com"/>
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet"/>
-  <link rel="stylesheet" href="styles.css?v=20261215d"/>
-</head>
-<body>
-  <header class="site-header">
-    <div class="nav-wrap">
-      <a href="/" class="brand">Tristan Lismer <span>IQC Waterloo</span></a>
-      <ul class="nav-links">
-        <li><a href="/">Overview</a></li>
-        <li><a href="/research.html" class="active">Research</a></li>
-        <li><a href="/cv.html">CV</a></li>
-        <li><a href="/personal.html">Endurance</a></li>
-        <li><a href="/cv_tristan_lismer.pdf" target="_blank">PDF &darr;</a></li>
-      </ul>
-    </div>
-  </header>
-
-  <main>
-    <section class="page-intro">
-      <div class="container">
-        <h1>Research &amp; Optical Setups</h1>
-        <p>
-          My PhD work at the Institute for Quantum Computing tests foundational principles of quantum mechanics using single photons. The core challenge is avoiding circularity: standard quantum state tomography already assumes quantum mechanics is right. Instead, we build high-stability free-space photonic setups, measure large tables of raw detection probabilities across many preparations and measurements, and fit them inside the theory-agnostic framework of <strong>Generalized Probabilistic Theories (GPTs)</strong>. Using cross-validation, the data itself selects the minimum state-space dimension needed to explain the experiment—allowing us to test whether quantum mechanics holds or if post-quantum degrees of freedom appear.
-        </p>
-      </div>
-    </section>
-
-    <!-- ==================== PROJECT 1: TOMOGRAPHIC LOCALITY ==================== -->
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Research | Tristan S. Lismer</title>
+<meta name="description" content="Interactive quantum optics experiments, phase control and Python acquisition software.">
+<meta property="og:title" content="Tristan S. Lismer | Research">
+<meta property="og:description" content="Interactive quantum optics experiments, phase control and Python acquisition software.">
+<meta property="og:image" content="https://tristanlismer.ca/DSCF7754.jpg">
+<link rel="icon" href="lens.svg">
+<link rel="stylesheet" href="styles.css?v=portfolio1">
+</head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="container bar">
+<a class="brand" href="index.html"><img src="lens.svg" width="39" height="36" alt="">Tristan Lismer</a>
+<nav><a href="index.html">Home</a><a href="research.html" aria-current="page">Research</a><a href="cv.html">CV</a><a class="contact" href="mailto:tlismer@uwaterloo.ca">Contact ↗</a></nav>
+</div></header>
+<main id="main"><section class="page-intro"><div class="container">
+<div class="label field">Institute for Quantum Computing</div>
+<h1>Research</h1><p>In Kevin Resch’s lab, I use single photons to test predictions of quantum mechanics. I build and align the optics, automate measurements and use cross-validation to see which models predict new data.</p>
+<div class="inline-links"><a class="text-link" href="#tomographic-locality">Two photons</a><a class="text-link" href="#hoi">Interferometry</a><a class="text-link" href="#software">Lab software</a></div></div></section>
     <section class="section" id="tomographic-locality">
       <div class="container">
         <div class="prose" style="margin-bottom: 1.75rem;">
-          <h2>1. Experimental Test of Tomographic Locality</h2>
-          <p>
-            Tomographic locality states that any state of a composite system can be fully reconstructed from local measurements performed separately on each subsystem. Standard complex-Hilbert-space quantum mechanics obeys this principle, whereas several foil theories (such as quantum theory restricted to real amplitudes) violate it.
-          </p>
-          <p>
-            To test this directly on two polarization-encoded photons without assuming quantum theory in the fit, we use independent local waveplate banks in each arm to identify the operational tensor-product structure, then compare the effective singular-value rank of all 60&times;60 stabilizer state/measurement pairings against the rank of strictly product states. Across the full dataset both ranks equal <strong>16</strong> (no violation); when we restrict to the 24&times;24 real-amplitude subset as a benchmark, we recover the expected dimensional gap (rank <strong>10</strong> overall vs. rank <strong>9</strong> for product states, corresponding to the holistic <em>Y&otimes;Y</em> direction).
-          </p>
-        </div>
 
+<div class="label">01 / Quantum optics</div>
+<h2>Two-photon interference</h2>
+<p>Can separate measurements on two photons tell us everything about their joint state? We tested this question, known as tomographic locality, using photon pairs produced by spontaneous parametric down-conversion (SPDC).</p>
+<p>I aligned the source and automated a scan of 60 state preparations against 60 measurements. We achieved <strong>94% Hong–Ou–Mandel visibility</strong>, a measure of how well the photons overlap at the beam splitter.</p>
+</div>
         <div class="figure-box">
           <div class="figure-header">
             <span>Figure 1 — Two-photon SPDC &amp; Hong-Ou-Mandel PBS apparatus</span>
@@ -115,7 +97,7 @@
         <!-- FIGURE 1B: EXPERIMENTAL RESULTS (FIGS. 4 & 5) -->
         <div class="figure-box">
           <div class="figure-header">
-            <span>Figure 1B — Experimental Results: Model Selection &amp; Effective Rank</span>
+            <span>Figure 1B — Illustrative model selection &amp; Effective Rank</span>
             <span class="muted" id="tl-res-hover">Figs. 4 &amp; 5 · Lismer et al.</span>
           </div>
           <div class="canvas-wrap">
@@ -135,20 +117,12 @@
           </div>
         </div>
         <p class="figure-caption" style="margin-bottom: 1.5rem;">
-          Hover any bar to inspect values. In 10-fold cross-validation (Fig. 4), embedding dimension <strong>d&sup2; = 16</strong> minimizes test &chi;&sup2;/pt while d&sup2; = 25 overfits. Above the empirically measured <code>10&minus;1</code> noise floor (Fig. 5), the full quantum dataset shows all 16 singular values for both all states and product states, whereas the real-amplitude benchmark drops to rank 9 for product states vs. rank 10 overall.
-        </p>
 
-        <div class="prose">
-          <h3>What we can conclude</h3>
-          <p>
-            <strong>1. Tomographic locality holds at our experimental precision:</strong> Comparing the full 60&times;60 matrix against strictly factorizing product states yields identical effective rank (<strong>16 vs. 16</strong>), meaning entangled measurements reveal no extra state-space dimensions beyond local tomography.
-          </p>
-          <p>
-            <strong>2. Our method catches a violation when one is present:</strong> Restricting the exact same dataset and analysis pipeline to the 24&times;24 real-amplitude sector (simulating Real Quantum Theory) produces a clean <strong>10 vs. 9 rank gap</strong>—directly isolating the holistic <em>Y&otimes;Y</em> degree of freedom that local real measurements cannot see.
-          </p>
-          <p>
-            <strong>3. A practical handle on tensor products:</strong> Real state preparations and Bell measurements are never perfectly factorizing, but local waveplates in separate spatial arms are. Constraining only the local transformations to factorize (reducing 1,860 fit parameters to 478) gives a general way to reconstruct a bipartite tensor-product structure directly from experimental data.
-          </p>
+Illustrative values based on the two-photon study. Switch between singular values and cross-validation to compare the models.
+</p>
+<div class="prose"><h3>What the measurements showed</h3>
+<p>We estimated how many independent quantities describe the state. The full dataset and the product states both gave <strong>rank 16</strong>, consistent with tomographic locality at our experimental precision.</p>
+<p>As a check, we restricted the analysis to real amplitudes. The method detected the expected difference of <strong>10 versus 9</strong> in that subset.</p>
         </div>
       </div>
     </section>
@@ -157,15 +131,12 @@
     <section class="section" id="hoi">
       <div class="container">
         <div class="prose" style="margin-bottom: 1.75rem;">
-          <h2>2. Higher-Order Interference in a Three-Path Interferometer</h2>
-          <p>
-            Born's rule implies that multi-path quantum interference reduces entirely to pairwise terms (zero third-order Sorkin parameter &kappa;, and an operational GPT state-space rank of <em>K = n&sup2; &minus; 1</em> for an <em>n</em>-path interferometer). Testing this with heralded single photons over multi-hour camera exposures requires holding optical path lengths stable against air currents and thermal drift.
-          </p>
-          <p>
-            The apparatus below routes 790&thinsp;nm signal photons through three spatial arms defined by four PBS cubes while co-propagating a 633&thinsp;nm He-Ne reference laser. PBS3's secondary port sends 633&thinsp;nm fringes through a 50&thinsp;&mu;m slit onto a photodiode to drive motorized N-BK7 glass slides, while an OD5 long-pass filter isolates the 790&thinsp;nm single-photon fringes on a gated PI-MAX&nbsp;4 emICCD camera.
-          </p>
-        </div>
 
+<div class="label">02 / Interferometry</div>
+<h2>Keeping three optical paths in phase</h2>
+<p>Quantum mechanics predicts that pairwise interference accounts for the entire three-path pattern. Testing that prediction means keeping the paths stable while a camera collects individual photons over hours.</p>
+<p>I use a 633 nm reference laser alongside the 790 nm signal. A photodiode monitors the reference fringes, and the controller rotates glass slides to compensate for drift. A filter blocks the reference light at the camera.</p>
+</div>
         <div class="figure-box">
           <div class="figure-header">
             <span>Figure 2 — Dual-wavelength three-path PBS interferometer</span>
@@ -228,10 +199,69 @@
           Figure 2A: Interactive port of my Jones-calculus interferometer model. Click arms A/B/C, the glass slides, or <code>HWP_B</code> directly on the diagram to see how polarization routing controls visibility at both the camera and the 633&thinsp;nm lock photodiode.
         </p>
 
-        <!-- FIGURE 2B: GPT RANK SWEEP VALIDATION -->
+
+<details><summary>Try the simulated camera and phase lock</summary>
+<p>Close one path to compare two beams with three. Turn off the lock to see drift. The κ sweep estimates the residual after accounting for pairwise interference. All readouts here are simulated.</p>
+<div class="figure-box" aria-label="Three-path interferometer simulation">
+              <div class="figure-header">
+                <span>Simulation · Three-path interference</span>
+                <span class="muted" id="lock-status-text">Phase lock: on</span>
+              </div>
+
+              <div class="canvas-wrap">
+                <canvas id="interferometer-canvas" width="640" height="330"></canvas>
+              </div>
+
+              <div class="readout-row">
+                <div class="readout-cell">
+                  <span class="readout-label">Open paths</span>
+                  <span class="readout-val ir" id="tele-state">ABC</span>
+                </div>
+                <div class="readout-cell">
+                  <span class="readout-label">Visibility</span>
+                  <span class="readout-val" id="tele-vis">99.4%</span>
+                </div>
+                <div class="readout-cell">
+                  <span class="readout-label">Phase drift</span>
+                  <span class="readout-val ok" id="tele-err">2.4 mrad</span>
+                </div>
+                <div class="readout-cell">
+                  <span class="readout-label">Sorkin &kappa;</span>
+                  <span class="readout-val ok" id="tele-kappa">—</span>
+                </div>
+              </div>
+
+              <div class="figure-controls">
+                <div class="ctrl-row">
+                  <div class="ctrl-group">
+                    <span class="ctrl-label">Paths</span>
+                    <button type="button" class="ctrl-btn on" id="shutter-a">A</button>
+                    <button type="button" class="ctrl-btn on" id="shutter-b">B</button>
+                    <button type="button" class="ctrl-btn on" id="shutter-c">C</button>
+                  </div>
+                  <div class="ctrl-group">
+                    <button type="button" class="ctrl-btn locked" id="lock-toggle">Phase lock: on</button>
+                    <button type="button" class="ctrl-btn" id="kappa-measure">Measure &kappa;</button>
+                  </div>
+                </div>
+                <div class="slider-grid">
+                  <label class="slider-box">
+                    <span class="slider-head"><span>Slide A phase</span><span id="phase-a-val">+0.00 rad</span></span>
+                    <input type="range" id="phase-a" min="-3.14" max="3.14" step="0.02" value="0"/>
+                  </label>
+                  <label class="slider-box">
+                    <span class="slider-head"><span>Slide B phase</span><span id="phase-b-val">+0.00 rad</span></span>
+                    <input type="range" id="phase-b" min="-3.14" max="3.14" step="0.02" value="0"/>
+                  </label>
+                </div>
+              </div>
+            </div>
+
+</details>
+<h3>Testing the analysis with simulated data</h3>
         <div class="figure-box">
           <div class="figure-header">
-            <span>Figure 2B — Theory Validation: Joint GPT Rank Sweep (10-Fold CV)</span>
+            <span>Figure 2B — Simulated four-slit rank sweep</span>
             <span class="muted" id="hoi-res-hover">Simulated 4-slit validation · 10-fold CV · shared pixel effects V</span>
           </div>
           <div class="canvas-wrap">
@@ -239,25 +269,20 @@
           </div>
         </div>
         <p class="figure-caption" style="margin-bottom: 1.5rem;">
-          Hover any rank <em>K = 1&hellip;20</em> to inspect train and test &chi;&sup2;/pt from the joint bilinear ALS fitter on simulated Poisson-noisy interference matrices (1-, 2-, 3-, and 4-slit configurations stacked with shared pixel effects).
-        </p>
 
-        <div class="prose">
-          <h3>Status &amp; what the experiment tests</h3>
-          <p>
-            Unlike a standard Sorkin &kappa; measurement—which only checks a single linear combination of intensities—measuring the joint GPT rank directly determines the full dimension of the interference state space. In our validated theory pipeline above, classical non-interfering models (<em>K = 4</em>) severely underfit, test error hits its exact minimum at the quantum prediction <strong>K = n&sup2; &minus; 1 = 15</strong>, and higher ranks (<em>K &gt; 15</em>) overfit the shot noise.
-          </p>
-          <p>
-            With the optical model, 3&thinsp;ns single-photon camera delay search, Logic16 time-tagging GUI, and slide phase-lock software in place, the next milestone is running simultaneous 633&thinsp;nm stabilization and 790&thinsp;nm single-photon acquisition to apply this same rank test directly to multi-path lab data.
-          </p>
+This illustrative four-slit simulation is separate from the three-path apparatus. The model with 15 parameters per normalized state gives the lowest prediction error in this example.
+</p><div class="prose"><p><strong>In progress.</strong> The next step is to run the reference lock and gated single-photon acquisition together, then apply the analysis to lab measurements.</p>
+<a class="text-link" href="https://github.com/YuumiLismer/experimental_hoi_gpt_rank">Simulation and model selection on GitHub ↗</a>
         </div>
       </div>
     </section>
 
-    <!-- ==================== LAB SOFTWARE & INSTRUMENTATION ==================== -->
-    <section class="section">
+    
+    <section class="section" id="software">
       <div class="container">
-        <h2>Instrumentation &amp; Analysis Code</h2>
+
+<div class="label">03 / Instrumentation</div>
+<h2>Lab software</h2>
         <div class="work-list">
           <div class="work-item">
             <div class="work-meta">
@@ -265,10 +290,10 @@
               <span class="mono">3 ns gated imaging</span>
             </div>
             <div class="work-body">
-              <h3>Unattended heralded-photon gate search &amp; rate lock</h3>
-              <p>
-                Automated Python routine that steps the PI-MAX&nbsp;4 intensifier gate from 1&thinsp;&mu;s coarse windows down a binary halving ladder to a 3&thinsp;ns fine delay scan to locate heralded single photons without manual beam blocking, paired with a Newport XPS pump-waveplate feedback loop that holds herald trigger rates steady.
-              </p>
+              <h3>Automated camera timing and rate control</h3>
+
+<p>I automated the search for the photon arrival time by progressively narrowing the camera gate from 1 µs to 3 ns. A separate feedback loop adjusts a pump waveplate to stabilize the trigger rate.</p>
+<a class="text-link" href="https://github.com/YuumiLismer/Single-Photon-Imaging">Camera code on GitHub ↗</a>
             </div>
           </div>
 
@@ -279,9 +304,8 @@
             </div>
             <div class="work-body">
               <h3>Live 16-channel time-tagger counter &amp; overnight diagnostics</h3>
-              <p>
-                Direct ctypes/DLL interface and live GUI for the UQD Logic16 time-tagger, replacing legacy LabVIEW VIs. Computes real-time singles, 10-row coincidence logic patterns, accidental-subtracted heralding ratios, arrival-time histograms, and overnight Allan deviation and APD afterpulsing/dead-time plots.
-              </p>
+
+<p>I replaced LabVIEW routines with a Python interface to the time-tagger driver. The PyQt5 dashboard shows count rates, coincidences and arrival times during alignment. Overnight logs help diagnose detector dead time and long-term drift.</p>
             </div>
           </div>
 
@@ -291,10 +315,9 @@
               <span class="mono">NumPy · SciPy · joblib</span>
             </div>
             <div class="work-body">
-              <h3>Joint bilinear ALS rank cross-validation</h3>
-              <p>
-                10-fold cross-validated weighted alternating least squares fitter testing candidate state-space ranks <em>K = 1&hellip;20</em> simultaneously across 1-, 2-, 3-, and 4-slit probability matrices with a shared pixel-effect basis under Poisson shot noise.
-              </p>
+              <h3>Selecting a model with cross-validation</h3>
+
+<p>I fit several slit configurations together, then test each candidate rank on held-out measurements. This checks whether a larger model predicts new data or simply fits photon counting noise.</p>
             </div>
           </div>
         </div>
@@ -350,24 +373,11 @@
         </table>
       </div>
     </section>
-  </main>
+</main>
+<footer><div class="container bar"><a href="mailto:tlismer@uwaterloo.ca">tlismer@uwaterloo.ca</a>
+<div><a href="https://github.com/YuumiLismer">GitHub ↗</a><a href="personal.html">Outside the lab</a><a href="cv_tristan_lismer.pdf">CV (PDF) ↓</a></div></div></footer>
 
-  <footer class="site-footer">
-    <div class="container">
-      <div class="footer-inner">
-        <span>Tristan S. Lismer &middot; Institute for Quantum Computing, University of Waterloo</span>
-        <div class="footer-links">
-          <a href="/">Overview</a>
-          <a href="/cv.html">CV</a>
-          <a href="/personal.html">Endurance</a>
-          <a href="https://github.com/YuumiLismer" target="_blank">GitHub</a>
-          <a href="mailto:tlismer@uwaterloo.ca">tlismer@uwaterloo.ca</a>
-        </div>
-      </div>
-    </div>
-  </footer>
 
   <script src="setups.js?v=20261215e" defer></script>
   <script src="results_plots.js?v=20261215e" defer></script>
-</body>
-</html>
+<script defer src="interferometer.js?v=2"></script></body></html>

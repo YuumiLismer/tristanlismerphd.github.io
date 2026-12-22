@@ -1,32 +1,24 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8"/>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Endurance — Tristan S. Lismer</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com"/>
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet"/>
-  <link rel="stylesheet" href="styles.css?v=20261215d"/>
-</head>
-<body>
-  <header class="site-header">
-    <div class="nav-wrap">
-      <a href="/" class="brand">Tristan Lismer <span>IQC Waterloo</span></a>
-      <ul class="nav-links">
-        <li><a href="/">Overview</a></li>
-        <li><a href="/research.html">Research</a></li>
-        <li><a href="/cv.html">CV</a></li>
-        <li><a href="/personal.html" class="active">Endurance</a></li>
-        <li><a href="/cv_tristan_lismer.pdf" target="_blank">PDF &darr;</a></li>
-      </ul>
-    </div>
-  </header>
-
-  <main>
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Outside the lab | Tristan S. Lismer</title>
+<meta name="description" content="Running, triathlon and a Python analysis of training for the Bromont 80K.">
+<meta property="og:title" content="Tristan S. Lismer | Outside the lab">
+<meta property="og:description" content="Running, triathlon and a Python analysis of training for the Bromont 80K.">
+<meta property="og:image" content="https://tristanlismer.ca/DSCF7754.jpg">
+<link rel="icon" href="lens.svg">
+<link rel="stylesheet" href="styles.css?v=portfolio1">
+</head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="container bar">
+<a class="brand" href="index.html"><img src="lens.svg" width="39" height="36" alt="">Tristan Lismer</a>
+<nav><a href="index.html">Home</a><a href="research.html">Research</a><a href="cv.html">CV</a><a class="contact" href="mailto:tlismer@uwaterloo.ca">Contact ↗</a></nav>
+</div></header>
+<main id="main">
     <section class="page-intro">
       <div class="container">
-        <h1>Running &amp; Triathlon</h1>
+        <div class="label field">Outside the lab</div><h1>Running &amp; Triathlon</h1>
         <p>
           Outside the lab I'm president of the University of Waterloo Triathlon Club and spend most mornings running or riding. Over the past few years I've moved from road marathons and Ironman triathlon into technical trail ultras.
         </p>
@@ -37,16 +29,9 @@
     <section class="section">
       <div class="container">
         <div class="prose" style="margin-bottom: 1.75rem;">
-          <h2>Training for Bromont 80K (and why I made this plot)</h2>
-          <p>
-            At the start of 2026 I signed up for the October <strong>Bromont Ultra 80K</strong> in Quebec: 80&thinsp;km of rocky, rooty single-track across Mont Brome, Mont Gale, and Mont Oak with more than <strong>3,330&thinsp;m of elevation gain</strong> and under 15% flat ground. Coming off a 3:23 road marathon and an 11:17 full Ironman, I knew I had decent aerobic endurance, but shifting from heavy cycling volume into 80&thinsp;km of mountain running makes it very easy to overtrain.
-          </p>
-          <p>
-            Instead of paying for a TrainingPeaks or Strava subscription to track load, I wrote a small <a href="https://github.com/YuumiLismer/bromont-80k-analysis" target="_blank" class="text-link">Python script</a> that pulls my raw Garmin Connect workouts and computes a Banister impulse-response Performance Management Chart. Using a threshold heart rate of 175&thinsp;bpm, each activity gets a heart-rate stress score <code>hrTSS = hours &times; (avg_HR / 175)&sup2; &times; 100</code>, which feeds a 42-day exponential moving average for long-term fitness (CTL) and a 7-day average for acute fatigue (ATL).
-          </p>
-          <p>
-            Over the year I logged <strong>2,060&thinsp;km of running</strong> (23,400&thinsp;m D+) and <strong>2,002&thinsp;km on the bike</strong>. I used winter cycling to hold base fitness around CTL&nbsp;44, built through four 30–34&thinsp;km summer long runs up to a peak week of <strong>100.8&thinsp;km of running</strong> (+45&thinsp;km riding) and a pre-race fitness peak of <strong>CTL&nbsp;73.7</strong> on Sept&nbsp;25, then tapered for three weeks to arrive at the start line rested at <strong>TSB&nbsp;+25.4</strong>.
-          </p>
+<h2>Training for the Bromont 80K</h2>
+<p>My first challenge was trading cycling volume for long trail runs. I built a <a class="text-link" href="https://github.com/YuumiLismer/bromont-80k-analysis">Python training chart ↗</a> to compare my recent workload with my longer-term baseline.</p>
+<p>I estimated each workout’s load from its duration and average heart rate. The chart compares a 7-day average with a 42-day average. The gap narrowed as I tapered for race day.</p>
         </div>
 
         <div class="figure-box" style="margin-bottom: 0.65rem;">
@@ -82,16 +67,9 @@
 
         <!-- ==================== RACE RESULT & ANALYSIS ==================== -->
         <div class="prose" style="margin-bottom: 1.75rem;">
-          <h2>Race Day &amp; Post-Race Data (Oct 17, 2026)</h2>
-          <p>
-            I finished the Bromont 80K in <strong>12:03:16</strong> (100th of 253 finishers, 11h&nbsp;18m moving time), covering <strong>81.17&thinsp;km</strong> with <strong>+3,393&thinsp;m of climbing</strong> and <strong>&minus;3,390&thinsp;m of descent</strong> on my watch. To put the terrain in perspective, running 81&thinsp;km on those trails took me 46 minutes longer than covering 226&thinsp;km in a full Ironman (11:17:33).
-          </p>
-          <p>
-            Pulling the 1&thinsp;km splits off my Garmin watch afterward showed the clearest takeaway of the whole build. My average heart rate dropped steadily across every 20&thinsp;km quarter of the race: <strong>162.5 &rarr; 151.3 &rarr; 134.4 &rarr; 128.1&thinsp;bpm</strong> (141&thinsp;bpm overall). Aerobically I wasn't redlining at all; what slowed me down after km&nbsp;55 was leg fatigue. Because I did most of my training in flat Southern Ontario, my longest training runs topped out at 466&thinsp;m of climbing, whereas Bromont saved its hardest terrain for last, packing <strong>+1,173&thinsp;m of climbing and &minus;1,080&thinsp;m of steep technical descent into the final 21&thinsp;km</strong>.
-          </p>
-          <p>
-            As an experiment on myself, the <code>hrTSS</code> chart worked well for building aerobic volume without injury and timing the three-week taper, but it missed eccentric muscular damage: on steep technical downhills your heart rate drops right when your quads are taking the worst beating. For the next mountain race, I'll weight weekly stress by vertical gain and loss alongside heart rate.
-          </p>
+<h2>What heart rate missed</h2>
+<p>I finished the Bromont 80K in <strong>12:03:16</strong>. Over the final 21 km, the course climbed 1,173 m and descended another 1,080 m. My heart rate fell, but my legs were working harder with every descent.</p>
+<p>That’s the blind spot in my chart. Heart rate captures aerobic effort well, but it misses the cost of braking on steep trails. Next time I’ll track elevation gain and loss alongside it.</p>
         </div>
 
         <div class="figure-box" style="margin-bottom: 0.65rem;">
@@ -190,21 +168,9 @@
       </div>
     </section>
   </main>
+<footer><div class="container bar"><a href="mailto:tlismer@uwaterloo.ca">tlismer@uwaterloo.ca</a>
+<div><a href="https://github.com/YuumiLismer">GitHub ↗</a><a href="personal.html">Outside the lab</a><a href="cv_tristan_lismer.pdf">CV (PDF) ↓</a></div></div></footer>
 
-  <footer class="site-footer">
-    <div class="container">
-      <div class="footer-inner">
-        <span>Tristan S. Lismer &middot; Institute for Quantum Computing, University of Waterloo</span>
-        <div class="footer-links">
-          <a href="/">Overview</a>
-          <a href="/research.html">Research</a>
-          <a href="/cv.html">CV</a>
-          <a href="https://github.com/YuumiLismer" target="_blank">GitHub</a>
-          <a href="mailto:tlismer@uwaterloo.ca">tlismer@uwaterloo.ca</a>
-        </div>
-      </div>
-    </div>
-  </footer>
 
   <script src="training_data.js?v=20261215c"></script>
   <script>
@@ -445,5 +411,4 @@
         .catch(() => {});
     }
   </script>
-</body>
-</html>
+</body></html>
