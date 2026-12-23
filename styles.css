@@ -639,3 +639,56 @@ footer .bar div{flex-wrap:wrap;gap:14px}
 }
 @media print{header,footer,.inline-links,.copy-btn,.skip{display:none}.section,.page-intro{padding:12px 0}.tl-item,li,tr{break-inside:avoid}}
 .hero>*{min-width:0}.portrait{align-self:center}.hero .portrait{justify-self:end}@media(max-width:720px){.hero .portrait{align-self:flex-start}}
+
+/* Optical experiments */
+.experiment{background:white;border:1px solid #cbd7e4;border-radius:12px;--ink:#132f51;--ink-muted:#415b75;--ink-body:#324b65;--bg:white;--bg-surface:#f5f8fc;--rule:#d7e1eb;--rule-strong:#a5b6c9;--accent:#155ac0;--teal:#006c69;--amber:#934100}
+.lab-head,.lab-head>div,.lab-note{display:flex;align-items:center;flex-wrap:wrap;gap:9px}
+.lab-head,.lab-note{padding:13px 18px;border-bottom:1px solid var(--rule);font-size:14px}
+.lab-head{justify-content:space-between;color:var(--ink);font-size:16px}
+.experiment button{background:white;color:var(--ink);border:1px solid #b2c3d6;padding:7px 12px;border-radius:6px;cursor:pointer;font:500 13px/1.4 var(--font-sans)}
+.experiment button:hover{border-color:#165eba;background:#eef5ff}
+.experiment button[aria-pressed=true],.lab-note button{background:#1757ae;color:white;border-color:#1757ae}
+.lab-note button:hover{background:#16447e}
+.experiment button:disabled{opacity:.65;cursor:default}
+.experiment :focus-visible{outline:3px solid #f29529;outline-offset:2px}
+.bench-grid{display:grid;grid-template-columns:1.58fr 1fr;background:#f3f7fc}
+.diagram,.monitor{display:grid;align-content:center;min-width:0}
+.optics{display:block;width:100%;height:auto}
+.optics [data-action]{cursor:pointer}
+.optics [data-action]:hover{filter:drop-shadow(0 0 4px #75b5ff)}
+.monitor,.camera{background:#0c1c33;color:white;padding:16px 20px}
+.monitor canvas,.camera canvas{width:100%;height:auto;display:block}
+.camera canvas{max-width:800px;margin:auto}
+.lab-title{font-size:15px;font-weight:500}
+.monitor div:last-child{color:#87ebd1;font:13px/1.5 var(--font-mono);min-height:2em;padding-top:6px}
+.lab-note{font-size:13px;color:#425b75}
+.key:before{content:"";display:inline-block;width:18px;height:4px;margin-right:6px;vertical-align:middle;background:#438fdb}
+.key.avg:before{background:#22aa90}
+#lock-status-text{margin-left:auto}
+.experiment .readout-val{font-size:14px;overflow-wrap:anywhere;color:#102b4a}
+.experiment .readout-label{font-size:12px;letter-spacing:0;text-transform:none}
+.experiment .figure-controls{padding:18px;gap:18px}
+.experiment input{height:26px}
+.experiment .slider-head{font-size:14px;gap:6px}
+.experiment .ctrl-label{font-size:13px;font-weight:600}
+@media(max-width:900px){
+ .bench-grid{grid-template-columns:1fr}
+ .diagram{max-width:640px;width:100%;margin:auto}
+ .monitor canvas{max-width:430px;margin:auto}
+ .monitor{text-align:center}
+ .experiment .readout-row{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .lab-head,.lab-note,.experiment .figure-controls{padding:12px}
+ .experiment .ctrl-group{gap:6px}
+ .experiment .ctrl-btn{padding:8px}
+ .experiment .ctrl-label{flex-basis:100%}
+ .experiment .slider-grid{grid-template-columns:1fr}
+ .experiment .readout-cell{padding:10px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .project .art svg{transition:transform .6s ease}
+ .project:is(:hover,:focus-visible) .art svg{transform:scale(1.055)}
+ .project:is(:hover,:focus-visible) path{animation:trace-beam 1.35s ease-out both;stroke-dasharray:1400;stroke-dashoffset:0}
+ .project:is(:hover,:focus-visible) path:nth-child(3n){animation-delay:.06s}
+ .project:is(:hover,:focus-visible) path:nth-child(3n+1){animation-delay:.12s}
+ @keyframes trace-beam{from{stroke-dashoffset:1240}to{stroke-dashoffset:0}}
+}

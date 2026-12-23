@@ -8,7 +8,7 @@
 <meta property="og:description" content="Experimental tests of tomographic locality and higher-order interference, with optical layouts and instrumentation software.">
 <meta property="og:image" content="https://tristanlismer.ca/DSCF7754.jpg">
 <link rel="icon" href="cat.svg">
-<link rel="stylesheet" href="styles.css?v=portfolio1">
+<link rel="stylesheet" href="styles.css?v=optics3">
 </head><body>
 <a class="skip" href="#main">Skip to content</a>
 <header><div class="container bar">
@@ -34,21 +34,44 @@
   <p>I aligned the photon-pair source and automated the waveplate sequence for 60 polarization preparations and 60 measurement settings. We recorded coincidences within a 3 ns window for each of the 3,600 combinations.</p>
   <p>To switch between product and entangled measurements, we rotated a half-wave plate (WP12) from 0° to 22.5°. The entangled measurements relied on interference at a polarizing beam splitter. We adjusted the relative arrival time of the photons by translating one fibre coupler and measured a coincidence dip analogous to the Hong–Ou–Mandel effect, with <strong>94% visibility</strong>.</p>
 </div>
-<div class="figure-box">
-          <div class="figure-header">
-            <span>Interactive model · Two-photon polarization bench</span>
-            <span class="muted">790 nm Ti:sapphire &rarr; 395 nm BiBO &rarr; &beta;-BBO</span>
-          </div>
-
-          <div class="canvas-wrap">
-            <canvas id="tl-canvas" width="920" height="420" role="img" aria-label="Photon pairs pass through waveplates in two arms and meet at a polarizing beam splitter before coincidence detection."></canvas>
-          </div>
-
-          <div class="figure-inspector" id="tl-inspector">
-            Hover any component for specs — or click WP1, WP12, or Delay &tau; directly on the table.
-          </div>
-
-          <div class="readout-row">
+<div class="figure-box experiment" id="tl-lab">
+<div class="lab-head"><strong>Two-photon interference · Simulation</strong><div><button id="tl-play">Pause</button><button id="tl-reset">Reset</button></div></div><div class="bench-grid"><div class="diagram"><svg class="optics" id="tl-bench" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 310" font-family="Arial,sans-serif" font-size="14" text-anchor="middle" fill="#173355" aria-label="Two-photon timing schematic">
+<defs><pattern id="tldots" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="9" cy="9" r="1" fill="#d3deea"/></pattern></defs>
+<rect width="540" height="310" fill="#f3f7fc"/><rect width="540" height="310" fill="url(#tldots)"/>
+<path  d="M50 155H113" fill="none" stroke="#8951d5" stroke-width="2.8" stroke-linejoin="round"/>
+<path id="route-a" d="M113 155L192 76H365V201" fill="none" stroke="#1a62cc" stroke-width="2.8" stroke-linejoin="round"/>
+<path id="route-b" d="M113 155L159 201H365" fill="none" stroke="#00837d" stroke-width="2.8" stroke-linejoin="round"/>
+<path  d="M365 201H487M365 201V267" fill="none" stroke="#586889" stroke-width="2.8" stroke-linejoin="round"/>
+<rect x="6" y="140" width="70" height="30" rx="5" fill="#102c4e"/><text x="41" y="160" fill="white">395 nm</text>
+<text x="49" y="128">Pump</text>
+<path d="M101 130L125 140V180L101 170Z" fill="#d9c7fe" stroke="#6745b5" stroke-width="2"/>
+<text x="116" y="116">β-BBO</text>
+<g data-action="source" tabindex="0" role="button" aria-label="Switch pump polarization"><title>Switch pump polarization</title><g transform="translate(87 155)"><rect id="wp1" transform="rotate(0)" x="-5" y="-16" width="10" height="32" rx="2" fill="#bee1ef" stroke="#245479" stroke-width="1.8"/></g><text x="85" y="202">WP1</text></g>
+<path d="M178 82L206 70M145 195L173 207M353 64L377 88" stroke="#304867" stroke-width="4"/>
+<text x="276" y="30">Fibre delay</text>
+<path d="M221 48H331M221 43V53M331 43V53" stroke="#6d819d" stroke-width="2"/>
+<g data-action="zero" tabindex="0" role="button" aria-label="Set delay to zero"><title>Set delay to zero</title><g id="carriage"><rect x="249" y="61" width="54" height="30" rx="5" fill="#102c4e"/><text x="276" y="81" fill="white">τ</text></g></g>
+<text x="410" y="70">Arm A</text>
+<text x="410" y="89">790 nm</text>
+<g transform="translate(365 130)"><rect  transform="rotate(90)" x="-5" y="-16" width="10" height="32" rx="2" fill="#bee1ef" stroke="#245479" stroke-width="1.8"/></g>
+<g transform="translate(365 144)"><rect  transform="rotate(90)" x="-5" y="-16" width="10" height="32" rx="2" fill="#bee1ef" stroke="#245479" stroke-width="1.8"/></g>
+<text x="293" y="143">Waveplates</text>
+<g transform="translate(250 201)"><rect  transform="rotate(0)" x="-5" y="-16" width="10" height="32" rx="2" fill="#bee1ef" stroke="#245479" stroke-width="1.8"/></g>
+<g transform="translate(265 201)"><rect  transform="rotate(0)" x="-5" y="-16" width="10" height="32" rx="2" fill="#bee1ef" stroke="#245479" stroke-width="1.8"/></g>
+<text x="201" y="232">Arm B</text>
+<text x="201" y="251">790 nm</text>
+<g transform="translate(365 201)" stroke="#305988" stroke-width="1.7"><rect x="-15" y="-15" width="30" height="30" fill="#d1e9fa" fill-opacity=".88"/><path d="M-15 -15L15 15"/></g>
+<text x="333" y="232">PBS</text>
+<g data-action="measurement" tabindex="0" role="button" aria-label="Switch measurement basis"><title>Switch measurement basis</title><g transform="translate(420 201)"><rect id="wp12" transform="rotate(0)" x="-5" y="-16" width="10" height="32" rx="2" fill="#bee1ef" stroke="#245479" stroke-width="1.8"/></g><text x="420" y="171">WP12</text></g>
+<rect x="455.5" y="186" width="65" height="30" rx="5" fill="#102c4e"/><text x="488" y="206" fill="white">APD 1</text>
+<rect x="332.5" y="256" width="65" height="30" rx="5" fill="#102c4e"/><text x="365" y="276" fill="white">APD 2</text>
+<path  d="M488 216V271H398" fill="none" stroke="#93a7bd" stroke-width="2.8" stroke-linejoin="round"/>
+<text x="466" y="293">Coincidences</text>
+<circle id="pulse-a" r="6" fill="#1a62cc" stroke="white" stroke-width="2" visibility="hidden"/>
+<circle id="pulse-b" r="6" fill="#00837d" stroke="white" stroke-width="2" visibility="hidden"/></svg></div>
+<div class="monitor"><div class="lab-title">Normalized coincidences</div><canvas id="tl-canvas" width="720" height="360" role="img" aria-label="Normalized coincidences"></canvas><div id="tl-result"></div></div></div>
+<div class="lab-note"><button id="tl-scan">Scan delay</button> The markers trace the two input paths to the PBS. The dashed line marks zero delay.</div>
+<div class="readout-row">
             <div class="readout-cell">
               <span class="readout-label">Source state (WP1)</span>
               <span class="readout-val ir" id="tl-tele-state">(|HH&rang;+|VV&rang;)/&radic;2</span>
@@ -58,11 +81,11 @@
               <span class="readout-val" id="tl-tele-meas">Bell Basis</span>
             </div>
             <div class="readout-cell">
-              <span class="readout-label">Simulated contrast</span>
-              <span class="readout-val ok" id="tl-tele-hom">94.0%</span>
+              <span class="readout-label">Temporal overlap</span>
+              <span class="readout-val ok" id="tl-tele-hom">100.0%</span>
             </div>
             <div class="readout-cell">
-              <span class="readout-label">Study ranks</span>
+              <span class="readout-label">All / product ranks</span>
               <span class="readout-val ok" id="tl-tele-rank">16 vs 16 (Match)</span>
             </div>
           </div>
@@ -88,7 +111,7 @@
             <div class="slider-grid">
               <label class="slider-box" style="grid-column: 1 / -1;">
                 <span class="slider-head">
-                  <span>Delay stage (&tau;) — temporal overlap at the central PBS</span>
+                  <span>Relative delay τ</span>
                   <span id="tl-delay-val">+0 fs</span>
                 </span>
                 <input type="range" id="tl-delay" min="-200" max="200" step="2" value="0"/>
@@ -96,7 +119,7 @@
             </div>
           </div>
         </div>
-<p class="figure-caption" style="margin-bottom:2rem">In this model, the delay stage controls temporal overlap and WP12 selects the measurement basis. The reported ranks refer to the selected dataset as a whole.</p>
+<p class="figure-caption" style="margin-bottom:2rem">The two input paths meet at 90° at the polarizing beam splitter (PBS). Translating the fibre coupler changes the relative arrival time along a fixed axis. The Gaussian overlap model uses the measured 94% visibility and an illustrative width of 65 fs. The dip represents the entangled input and Bell projection used for alignment. The ranks refer to the entire selected dataset.</p>
 
 <div class="prose">
   <h3>Testing for a violation</h3>
@@ -155,36 +178,65 @@
 <p>Under Born’s rule, the intensity distribution with all three paths open can be reconstructed from measurements with one and two paths open. A drift in relative phase between exposures can produce an apparent deviation from this prediction.</p>
 <p>To monitor phase drift during long exposures, I send a 633 nm reference beam through the interferometer along the same paths as the 790 nm photons. A photodiode measures the reference intensity at a fixed position in the fringe pattern. The feedback loop uses this signal to adjust the angles of two glass slides and correct the optical path lengths.</p>
 </div>
-        <div class="figure-box">
-          <div class="figure-header">
-            <span>Figure 2 — Dual-wavelength three-path PBS interferometer</span>
-            <span class="muted">790 nm signal + 633 nm He-Ne lock &rarr; PI-MAX 4</span>
-          </div>
-
-          <div class="canvas-wrap">
-            <canvas id="hoi-canvas" width="920" height="420"></canvas>
-          </div>
-
-          <div class="figure-inspector" id="hoi-inspector">
-            Hover any optic for specs — or click arms A/B/C, slides, or HWP_B directly on the diagram.
-          </div>
-
-          <div class="readout-row">
+        <div class="figure-box experiment" id="hoi-lab">
+<div class="lab-head"><strong>Three-path interferometer · Simulation</strong><div><button id="hoi-play">Pause</button><button id="hoi-reset">Reset</button></div></div><div class="bench-grid"><div class="diagram"><svg class="optics" id="hoi-bench" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 310" font-family="Arial,sans-serif" font-size="14" text-anchor="middle" fill="#173355" aria-label="Three-path interferometer schematic">
+<defs><pattern id="hoidots" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="9" cy="9" r="1" fill="#d3deea"/></pattern></defs>
+<rect width="540" height="310" fill="#f3f7fc"/><rect width="540" height="310" fill="url(#hoidots)"/>
+<path  d="M90 218H132" fill="none" stroke="#1a62cc" stroke-width="2.8" stroke-linejoin="round"/>
+<path  d="M132 280V218" fill="none" stroke="#c86b15" stroke-width="2.8" stroke-linejoin="round"/>
+<path  d="M132 218H284" fill="none" stroke="#1a62cc" stroke-width="2.8" stroke-linejoin="round"/>
+<path  d="M132 223H284" fill="none" stroke="#c86b15" stroke-width="2.8" stroke-linejoin="round"/>
+<g id="beam-a"><path id="signal-a" d="M132 218V86H284" fill="none" stroke="#1a62cc" stroke-width="2.8" stroke-linejoin="round"/><path  d="M137 218V91H284" fill="none" stroke="#c86b15" stroke-width="2.8" stroke-linejoin="round"/></g>
+<g id="beam-b"><path id="signal-b" d="M284 218V86" fill="none" stroke="#1a62cc" stroke-width="2.8" stroke-linejoin="round"/><path  d="M289 218V86" fill="none" stroke="#c86b15" stroke-width="2.8" stroke-linejoin="round"/></g>
+<g id="beam-c"><path id="signal-c" d="M284 218H410V86" fill="none" stroke="#1a62cc" stroke-width="2.8" stroke-linejoin="round"/><path  d="M284 223H415V86" fill="none" stroke="#c86b15" stroke-width="2.8" stroke-linejoin="round"/></g>
+<g id="beam-ab"><path id="signal-ab" d="M284 86H410" fill="none" stroke="#1a62cc" stroke-width="2.8" stroke-linejoin="round"/><path  d="M284 91H410" fill="none" stroke="#c86b15" stroke-width="2.8" stroke-linejoin="round"/></g>
+<path id="to-pd" d="M284 86V35" fill="none" stroke="#c86b15" stroke-width="2.8" stroke-linejoin="round"/>
+<path id="to-camera" d="M410 86H491" fill="none" stroke="#1a62cc" stroke-width="2.8" stroke-linejoin="round"/>
+<rect x="15" y="203" width="80" height="30" rx="5" fill="#102c4e"/><text x="55" y="223" fill="white">790 nm</text>
+<rect x="91" y="264" width="82" height="30" rx="5" fill="#102c4e"/><text x="132" y="284" fill="white">633 nm</text>
+<text x="55" y="190">Signal</text>
+<text x="52" y="284">He–Ne</text>
+<rect x="224" y="12" width="120" height="30" rx="5" fill="#102c4e"/><text x="284" y="32" fill="white">Photodiode</text>
+<rect x="444" y="71" width="86" height="30" rx="5" fill="#102c4e"/><text x="487" y="91" fill="white">PI-MAX 4</text>
+<g transform="translate(132 218)" stroke="#305988" stroke-width="1.7"><rect x="-15" y="-15" width="30" height="30" fill="#d1e9fa" fill-opacity=".88"/><path d="M-15 15L15 -15"/></g><text x="132" y="253">PBS 1</text>
+<g transform="translate(284 218)" stroke="#305988" stroke-width="1.7"><rect x="-15" y="-15" width="30" height="30" fill="#d1e9fa" fill-opacity=".88"/><path d="M-15 15L15 -15"/></g><text x="284" y="253">PBS 2</text>
+<g transform="translate(284 86)" stroke="#305988" stroke-width="1.7"><rect x="-15" y="-15" width="30" height="30" fill="#d1e9fa" fill-opacity=".88"/><path d="M-15 15L15 -15"/></g><text x="241" y="66">PBS 3</text>
+<g transform="translate(410 86)" stroke="#305988" stroke-width="1.7"><rect x="-15" y="-15" width="30" height="30" fill="#d1e9fa" fill-opacity=".88"/><path d="M-15 15L15 -15"/></g><text x="410" y="60">PBS 4</text>
+<path  d="M118 100L146 72M396 232L424 204" fill="none" stroke="#344966" stroke-width="2.8" stroke-linejoin="round"/>
+<g data-action="arm-a" tabindex="0" role="button" aria-label="Toggle path A"><title>Toggle path A</title><g id="gate-a"><rect x="66" y="141" width="48" height="30" rx="5" fill="#102c4e"/><text x="90" y="161" fill="white">A</text></g></g>
+<g data-action="arm-b" tabindex="0" role="button" aria-label="Toggle path B"><title>Toggle path B</title><g id="gate-b"><rect x="216" y="141" width="48" height="30" rx="5" fill="#102c4e"/><text x="240" y="161" fill="white">B</text></g></g>
+<g data-action="arm-c" tabindex="0" role="button" aria-label="Toggle path C"><title>Toggle path C</title><g id="gate-c"><rect x="433" y="141" width="48" height="30" rx="5" fill="#102c4e"/><text x="457" y="161" fill="white">C</text></g></g>
+<g data-action="slide-a" tabindex="0" role="button" aria-label="Advance slide A"><title>Advance slide A</title><g transform="translate(132 153)"><rect id="slide-a" transform="rotate(100)" x="-5" y="-16" width="10" height="32" rx="2" fill="#bee1ef" stroke="#245479" stroke-width="1.8"/></g></g>
+<g data-action="slide-b" tabindex="0" role="button" aria-label="Advance slide B"><title>Advance slide B</title><g transform="translate(284 173)"><rect id="slide-b" transform="rotate(102)" x="-5" y="-16" width="10" height="32" rx="2" fill="#bee1ef" stroke="#245479" stroke-width="1.8"/></g></g>
+<g data-action="fix" tabindex="0" role="button" aria-label="Toggle polarization optics"><title>Toggle polarization optics</title><g id="hwp"><g transform="translate(284 130)"><rect  transform="rotate(90)" x="-5" y="-16" width="10" height="32" rx="2" fill="#bee1ef" stroke="#245479" stroke-width="1.8"/></g><text x="344" y="135">HWP B</text></g></g>
+<text x="181" y="127">Slide A</text>
+<text x="344" y="179">Slide B</text>
+<text x="465" y="251">Mirror</text>
+<text x="132" y="60">Mirror</text>
+<circle id="spot-a" r="6" fill="#1a62cc" stroke="white" stroke-width="2" visibility="hidden"/>
+<circle id="spot-b" r="6" fill="#1a62cc" stroke="white" stroke-width="2" visibility="hidden"/>
+<circle id="spot-c" r="6" fill="#1a62cc" stroke="white" stroke-width="2" visibility="hidden"/>
+<circle id="spot-ab" r="6" fill="#1a62cc" stroke="white" stroke-width="2" visibility="hidden"/>
+<circle id="spot-cam" r="6" fill="#1a62cc" stroke="white" stroke-width="2" visibility="hidden"/>
+<circle id="spot-ref" r="6" fill="#c86b15" stroke="white" stroke-width="2" visibility="hidden"/></svg></div>
+<div class="monitor"><div class="lab-title">Camera intensity · 790 nm</div><canvas id="hoi-canvas" width="720" height="360" role="img" aria-label="Camera intensity · 790 nm"></canvas><div id="hoi-result"></div></div></div>
+<div class="lab-note"><button id="hoi-scan">Sweep slide A</button> Blue traces the 790 nm signal. Amber traces the 633 nm reference. Select A, B or C to block a path.</div>
+<div class="readout-row">
             <div class="readout-cell">
               <span class="readout-label">Camera fringes</span>
-              <span class="readout-val ok" id="hoi-tele-cam">All pairs (V = 1.00)</span>
+              <span class="readout-val ok" id="hoi-tele-cam">AB, AC, BC</span>
             </div>
             <div class="readout-cell">
               <span class="readout-label">633 nm lock port</span>
-              <span class="readout-val ok" id="hoi-tele-pd">Active (V = 1.00)</span>
+              <span class="readout-val ok" id="hoi-tele-pd">Active</span>
             </div>
             <div class="readout-cell">
               <span class="readout-label">Polarization</span>
               <span class="readout-val ok" id="hoi-tele-diag">Balanced</span>
             </div>
             <div class="readout-cell">
-              <span class="readout-label">Quantum rank</span>
-              <span class="readout-val" id="hoi-tele-rank">K = n&sup2; &minus; 1</span>
+              <span class="readout-label">Open paths</span>
+              <span class="readout-val" id="hoi-tele-rank">ABC</span>
             </div>
           </div>
 
@@ -214,34 +266,27 @@
           </div>
         </div>
         <p class="figure-caption" style="margin-bottom: 2rem;">
-          The Jones calculus model shows how the polarization in each arm affects fringe visibility at the camera and the reference photodiode. The arm selection, slide angles and half-wave plate in arm B (<code>HWP_B</code>) are adjustable.
-        </p>
+          This simplified model assumes equal signal amplitudes and 1 mm glass slides. With the polarization optics removed, path C is orthogonal to A and B. Its intensity still contributes, but it no longer interferes with either path.</p>
 
 
 <details><summary>Simulation of phase drift and active stabilization</summary>
-<p>The simulation compares the fringe pattern with and without feedback. The κ measurement cycles through the shutter configurations to estimate the residual interference after subtracting the pairwise contributions. All values are simulated.</p>
-<div class="figure-box" aria-label="Three-path interferometer simulation">
-              <div class="figure-header">
-                <span>Simulation · Three-path interference</span>
-                <span class="muted" id="lock-status-text">Phase lock: on</span>
-              </div>
-
-              <div class="canvas-wrap">
-                <canvas id="interferometer-canvas" width="640" height="330"></canvas>
-              </div>
-
-              <div class="readout-row">
+<p>Disable the lock to compare the instantaneous profile with a running exposure average (1 s time constant). The κ sweep samples the central pixel for eight shutter configurations. Phase drift between samples can produce a nonzero residual even with purely pairwise interference.</p>
+<div class="figure-box experiment" id="drift-lab">
+<div class="lab-head"><strong>Phase stabilization · Simulation</strong><div><button id="drift-play">Pause</button><button id="drift-reset">Reset</button></div></div>
+<div class="camera"><canvas id="interferometer-canvas" width="800" height="320" role="img" aria-label="Simulated beam intensity above the instantaneous and time-averaged profiles"></canvas></div>
+<div class="lab-note"><span class="key">Instantaneous</span><span class="key avg">Exposure average</span><span id="lock-status-text">Phase lock on</span></div>
+<div class="readout-row">
                 <div class="readout-cell">
                   <span class="readout-label">Open paths</span>
                   <span class="readout-val ir" id="tele-state">ABC</span>
                 </div>
                 <div class="readout-cell">
-                  <span class="readout-label">Visibility</span>
-                  <span class="readout-val" id="tele-vis">99.4%</span>
+                  <span class="readout-label">Fringe contrast</span>
+                  <span class="readout-val" id="tele-vis">—</span>
                 </div>
                 <div class="readout-cell">
-                  <span class="readout-label">Phase drift</span>
-                  <span class="readout-val ok" id="tele-err">2.4 mrad</span>
+                  <span class="readout-label">Phase error</span>
+                  <span class="readout-val ok" id="tele-err">—</span>
                 </div>
                 <div class="readout-cell">
                   <span class="readout-label">Sorkin &kappa;</span>
@@ -259,7 +304,7 @@
                   </div>
                   <div class="ctrl-group">
                     <button type="button" class="ctrl-btn locked" id="lock-toggle">Phase lock: on</button>
-                    <button type="button" class="ctrl-btn" id="kappa-measure">Measure &kappa;</button>
+                    <button type="button" class="ctrl-btn" id="kappa-measure">Run κ sweep</button>
                   </div>
                 </div>
                 <div class="slider-grid">
@@ -275,7 +320,7 @@
               </div>
             </div>
 
-</details>
+<p class="figure-caption">κ is the three-path residual divided by the sum of the absolute pairwise interference terms. A dash indicates no result or an undefined normalization. This idealized calculation excludes detector noise.</p></details>
 <h3>Model selection with simulated data</h3>
         <div class="figure-box">
           <div class="figure-header">
@@ -396,6 +441,6 @@ In this separate four-slit simulation, the prediction error on held-out data rea
 <div><a href="https://github.com/YuumiLismer">GitHub ↗</a><a href="personal.html">Outside the lab</a><a href="cv_tristan_lismer.pdf">CV (PDF) ↓</a></div></div></footer>
 
 
-  <script src="setups.js?v=20261215e" defer></script>
+  <script src="setups.js?v=optics3" defer></script>
   <script src="results_plots.js?v=20261215e" defer></script>
-<script defer src="interferometer.js?v=2"></script></body></html>
+<script defer src="interferometer.js?v=optics3"></script></body></html>
