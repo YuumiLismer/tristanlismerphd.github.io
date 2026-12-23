@@ -24,17 +24,15 @@
         <div class="prose" style="margin-bottom: 1.75rem;">
 
 <div class="label">01 / Quantum optics</div>
-<h2>What can two polarization analyzers tell us?</h2>
-<p>Imagine a source that sends one photon to each of two polarization analyzers. With both analyzers set to the same basis, each reads 50% horizontal and 50% vertical. Do the photons always have the same polarization in this basis, or do they always give opposite results?</p>
-<p><strong>The singles rates look identical. The coincidences tell the difference.</strong> Match the clicks pair by pair and you can see whether the two readings agree, even though you measured each photon separately.</p>
-<p>Now rotate the analyzers through different polarization bases. Can those correlations predict every measurement you could make on the pair, even one that brings the photons together at a beam splitter? That’s the question behind <strong>tomographic locality</strong>.</p>
-<p>Within the precision of our experiment, <strong>we found no extra information that only a joint measurement could reveal.</strong></p>
+<h2>Experimental test of tomographic locality</h2>
+<p>In two-photon polarization tomography, we can reconstruct the joint state by measuring the polarization of each photon separately and recording the correlations between the outcomes. The assumption that these measurements capture all the information available about the pair is known as <em>tomographic locality</em>.</p>
+<p>The difficulty in testing this principle is that standard quantum state tomography already assumes it holds. We used the framework of generalized probabilistic theories to test whether joint measurements revealed any additional information about the state.</p>
 </div>
 
 <div class="prose" style="margin-bottom:1.5rem">
-  <h3>On the optical table</h3>
-  <p>I aligned the photon-pair source and automated the waveplate scan. To match the photons’ arrival times at the polarizing beam splitter, we moved a fiber coupler on a translation stage and watched the coincidence rate dip. The dip had <strong>94% visibility</strong>.</p>
-  <p>We then cycled through 60 ways to prepare a pair and 60 ways to measure it. For each of the <strong>3,600 combinations</strong>, we recorded coincidences in a 3 ns window.</p>
+  <h3>Two-photon interference</h3>
+  <p>I aligned the photon-pair source and automated the waveplate sequence for 60 polarization preparations and 60 measurement settings. We recorded coincidences within a 3 ns window for each of the 3,600 combinations.</p>
+  <p>To switch between product and entangled measurements, we rotated a half-wave plate (WP12) from 0° to 22.5°. The entangled measurements relied on interference at a polarizing beam splitter. We adjusted the relative arrival time of the photons by translating one fibre coupler and measured a coincidence dip analogous to the Hong–Ou–Mandel effect, with <strong>94% visibility</strong>.</p>
 </div>
 <div class="figure-box">
           <div class="figure-header">
@@ -98,28 +96,29 @@
             </div>
           </div>
         </div>
-<p class="figure-caption" style="margin-bottom:2rem">Try moving the delay away from zero to see how timing affects interference. Switch WP12 between product and Bell measurements to change how the pair is analyzed. The ranks compare all settings with product settings only. They summarize the selected dataset and stay fixed as you move the delay.</p>
+<p class="figure-caption" style="margin-bottom:2rem">In this model, the delay stage controls temporal overlap and WP12 selects the measurement basis. The reported ranks refer to the selected dataset as a whole.</p>
 
 <div class="prose">
-  <h3>How we checked for missing information</h3>
-  <p>Think of each preparation as a row of 60 readings. Many rows carry overlapping information. We counted how many independent patterns stood out above the noise, a number called the <strong>effective rank</strong>.</p>
-  <p>If a joint measurement could reveal something the separate analyzers missed, we’d expect a higher rank when we included joint settings.</p>
+  <h3>Testing for a violation</h3>
+  <p>We arranged the detection probabilities in a matrix with one row per preparation and one column per measurement. Its effective rank tells us how many independent patterns in the data we can resolve above the noise.</p>
+  <p>We compared the rank of the full matrix with the rank obtained using only product preparations and measurements. A higher rank for the full matrix would indicate a violation of tomographic locality.</p>
   <table class="data-table" style="margin:1rem 0;text-align:left">
     <caption style="text-align:left;font-weight:600">Effective rank from the experiment</caption>
     <thead><tr><th scope="col">Dataset</th><th scope="col">All settings</th><th scope="col">Product only</th></tr></thead>
     <tbody>
       <tr><th scope="row">Full experiment</th><td>16</td><td>16</td></tr>
-      <tr><th scope="row">Restricted test</th><td>10</td><td>9</td></tr>
+      <tr><th scope="row">Real-amplitude subset</th><td>10</td><td>9</td></tr>
     </tbody>
   </table>
-  <p><strong>Could the method actually spot a difference?</strong> We repeated the analysis using only settings described by real amplitudes. In this deliberately restricted test, theory predicts one missing pattern. We saw exactly that gap, from 9 to 10. In the full experiment, both ranks were 16.</p>
+  <p>Both matrices had an effective rank of 16. Within the precision of our experiment, we found no evidence of a violation.</p>
+  <p>To check that our analysis could resolve a difference of a single dimension, we repeated it on the 24 × 24 subset of settings described by real amplitudes. Here the rank increased from 9 to 10 when we included entangled preparations and measurements, as predicted for this restricted set.</p>
   <p><a class="text-link" href="https://arxiv.org/abs/2506.07775">Read the paper on arXiv ↗</a></p>
 </div>
 
 <details>
-  <summary>How we accounted for imperfect optics and counting noise</summary>
-  <p>Small alignment errors and a beam splitter’s finite extinction ratio can introduce unwanted correlations. We used the waveplates in separate arms as our reference for independent operations. From the fitted data, we reconstructed the preparations and measurements that factor into one operation per arm. These are the product settings in the table.</p>
-  <p>We tested how well the model predicted held-out data. To estimate the noise floor, we left out one of 36 product measurements at a time and compared its predicted count with the measured count. We counted singular values above 0.1 when estimating rank.</p>
+  <summary>Optical imperfections and rank estimation</summary>
+  <p>A finite extinction ratio at the polarizing beam splitter can introduce correlations even when WP12 is set for a product measurement. We therefore based our definition of local operations on the waveplates in the two spatially separated arms. We assumed that each set of waveplates acted independently on its own mode and used the fitted model to infer strictly product preparations and measurements.</p>
+  <p>We used cross-validation to select the model dimension. To estimate the counting noise, we used 35 of the 36 product measurements to predict the coincidence count for the remaining setting in each row. The discrepancies between predicted and measured counts informed our choice of 0.1 as the singular-value threshold for estimating effective rank.</p>
   <p>The plots below use illustrative values. Figures 4 and 5 in <a class="text-link" href="https://arxiv.org/html/2506.07775v1">the paper</a> show the study results.</p>
   <div class="figure-box">
           <div class="figure-header">
