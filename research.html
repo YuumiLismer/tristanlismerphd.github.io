@@ -8,7 +8,7 @@
 <meta property="og:description" content="Experimental tests of tomographic locality and higher-order interference, with optical layouts and instrumentation software.">
 <meta property="og:image" content="https://tristanlismer.ca/DSCF7754.jpg">
 <link rel="icon" href="cat.svg">
-<link rel="stylesheet" href="styles.css?v=optics3">
+<link rel="stylesheet" href="styles.css?v=optics4">
 </head><body>
 <a class="skip" href="#main">Skip to content</a>
 <header><div class="container bar">
@@ -17,7 +17,7 @@
 </div></header>
 <main id="main"><section class="page-intro"><div class="container">
 <div class="label field">Institute for Quantum Computing</div>
-<h1>Research</h1><p>My doctoral research concerns how we can test the assumptions of quantum mechanics without imposing them on the analysis. I use polarization measurements on photon pairs to study tomographic locality. In a second experiment, I’m investigating whether pairwise interference fully accounts for the intensity distribution in a three-path interferometer.</p>
+<h1>Research</h1><p>My doctoral research concerns how we can test the assumptions of quantum mechanics without imposing them on the analysis. I use polarization measurements on photon pairs to study tomographic locality. In a second experiment, I’m investigating whether pairwise interference fully accounts for the intensity distribution in a four-path interferometer.</p>
 <div class="inline-links"><a class="text-link" href="#tomographic-locality">Tomographic locality</a><a class="text-link" href="#hoi">Interferometry</a><a class="text-link" href="#software">Instrumentation and software</a></div></div></section>
     <section class="section" id="tomographic-locality">
       <div class="container">
@@ -174,103 +174,89 @@
         <div class="prose" style="margin-bottom: 1.75rem;">
 
 <div class="label">02 / Interferometry</div>
-<h2>Higher-order interference in a three-path interferometer</h2>
-<p>Under Born’s rule, the intensity distribution with all three paths open can be reconstructed from measurements with one and two paths open. A drift in relative phase between exposures can produce an apparent deviation from this prediction.</p>
-<p>To monitor phase drift during long exposures, I send a 633 nm reference beam through the interferometer along the same paths as the 790 nm photons. A photodiode measures the reference intensity at a fixed position in the fringe pattern. The feedback loop uses this signal to adjust the angles of two glass slides and correct the optical path lengths.</p>
+<h2>Higher-order interference in a four-path interferometer</h2>
+<p>For four coherent paths, Born’s rule predicts four individual intensities and six pairwise interference terms. I’m investigating whether measurements with one or two paths open are sufficient to predict the intensity distribution with all four open.</p>
+<p>In the model below, each path has an independent shutter and phase control. Closing one shutter removes its contribution and the three interference terms involving that path. A common phase shift applied to all four paths leaves the pattern unchanged.</p>
 </div>
         <div class="figure-box experiment" id="hoi-lab">
-<div class="lab-head"><strong>Three-path interferometer · Simulation</strong><div><button id="hoi-play">Pause</button><button id="hoi-reset">Reset</button></div></div><div class="bench-grid"><div class="diagram"><svg class="optics" id="hoi-bench" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 310" font-family="Arial,sans-serif" font-size="14" text-anchor="middle" fill="#173355" aria-label="Three-path interferometer schematic">
+<div class="lab-head"><strong>Four-path interferometer · Simulation</strong><div><button id="hoi-play">Pause</button><button id="hoi-reset">Reset</button></div></div><div class="bench-grid"><div class="diagram"><svg class="optics" id="hoi-bench" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 588 310" font-family="Arial,sans-serif" font-size="14" text-anchor="middle" fill="#173355" aria-label="Four parallel paths A through D with shutters and phase controls">
 <defs><pattern id="hoidots" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="9" cy="9" r="1" fill="#d3deea"/></pattern></defs>
-<rect width="540" height="310" fill="#f3f7fc"/><rect width="540" height="310" fill="url(#hoidots)"/>
-<path  d="M90 218H132" fill="none" stroke="#1a62cc" stroke-width="2.8" stroke-linejoin="round"/>
-<path  d="M132 280V218" fill="none" stroke="#c86b15" stroke-width="2.8" stroke-linejoin="round"/>
-<path  d="M132 218H284" fill="none" stroke="#1a62cc" stroke-width="2.8" stroke-linejoin="round"/>
-<path  d="M132 223H284" fill="none" stroke="#c86b15" stroke-width="2.8" stroke-linejoin="round"/>
-<g id="beam-a"><path id="signal-a" d="M132 218V86H284" fill="none" stroke="#1a62cc" stroke-width="2.8" stroke-linejoin="round"/><path  d="M137 218V91H284" fill="none" stroke="#c86b15" stroke-width="2.8" stroke-linejoin="round"/></g>
-<g id="beam-b"><path id="signal-b" d="M284 218V86" fill="none" stroke="#1a62cc" stroke-width="2.8" stroke-linejoin="round"/><path  d="M289 218V86" fill="none" stroke="#c86b15" stroke-width="2.8" stroke-linejoin="round"/></g>
-<g id="beam-c"><path id="signal-c" d="M284 218H410V86" fill="none" stroke="#1a62cc" stroke-width="2.8" stroke-linejoin="round"/><path  d="M284 223H415V86" fill="none" stroke="#c86b15" stroke-width="2.8" stroke-linejoin="round"/></g>
-<g id="beam-ab"><path id="signal-ab" d="M284 86H410" fill="none" stroke="#1a62cc" stroke-width="2.8" stroke-linejoin="round"/><path  d="M284 91H410" fill="none" stroke="#c86b15" stroke-width="2.8" stroke-linejoin="round"/></g>
-<path id="to-pd" d="M284 86V35" fill="none" stroke="#c86b15" stroke-width="2.8" stroke-linejoin="round"/>
-<path id="to-camera" d="M410 86H491" fill="none" stroke="#1a62cc" stroke-width="2.8" stroke-linejoin="round"/>
-<rect x="15" y="203" width="80" height="30" rx="5" fill="#102c4e"/><text x="55" y="223" fill="white">790 nm</text>
-<rect x="91" y="264" width="82" height="30" rx="5" fill="#102c4e"/><text x="132" y="284" fill="white">633 nm</text>
-<text x="55" y="190">Signal</text>
-<text x="52" y="284">He–Ne</text>
-<rect x="224" y="12" width="120" height="30" rx="5" fill="#102c4e"/><text x="284" y="32" fill="white">Photodiode</text>
-<rect x="444" y="71" width="86" height="30" rx="5" fill="#102c4e"/><text x="487" y="91" fill="white">PI-MAX 4</text>
-<g transform="translate(132 218)" stroke="#305988" stroke-width="1.7"><rect x="-15" y="-15" width="30" height="30" fill="#d1e9fa" fill-opacity=".88"/><path d="M-15 15L15 -15"/></g><text x="132" y="253">PBS 1</text>
-<g transform="translate(284 218)" stroke="#305988" stroke-width="1.7"><rect x="-15" y="-15" width="30" height="30" fill="#d1e9fa" fill-opacity=".88"/><path d="M-15 15L15 -15"/></g><text x="284" y="253">PBS 2</text>
-<g transform="translate(284 86)" stroke="#305988" stroke-width="1.7"><rect x="-15" y="-15" width="30" height="30" fill="#d1e9fa" fill-opacity=".88"/><path d="M-15 15L15 -15"/></g><text x="241" y="66">PBS 3</text>
-<g transform="translate(410 86)" stroke="#305988" stroke-width="1.7"><rect x="-15" y="-15" width="30" height="30" fill="#d1e9fa" fill-opacity=".88"/><path d="M-15 15L15 -15"/></g><text x="410" y="60">PBS 4</text>
-<path  d="M118 100L146 72M396 232L424 204" fill="none" stroke="#344966" stroke-width="2.8" stroke-linejoin="round"/>
-<g data-action="arm-a" tabindex="0" role="button" aria-label="Toggle path A"><title>Toggle path A</title><g id="gate-a"><rect x="66" y="141" width="48" height="30" rx="5" fill="#102c4e"/><text x="90" y="161" fill="white">A</text></g></g>
-<g data-action="arm-b" tabindex="0" role="button" aria-label="Toggle path B"><title>Toggle path B</title><g id="gate-b"><rect x="216" y="141" width="48" height="30" rx="5" fill="#102c4e"/><text x="240" y="161" fill="white">B</text></g></g>
-<g data-action="arm-c" tabindex="0" role="button" aria-label="Toggle path C"><title>Toggle path C</title><g id="gate-c"><rect x="433" y="141" width="48" height="30" rx="5" fill="#102c4e"/><text x="457" y="161" fill="white">C</text></g></g>
-<g data-action="slide-a" tabindex="0" role="button" aria-label="Advance slide A"><title>Advance slide A</title><g transform="translate(132 153)"><rect id="slide-a" transform="rotate(100)" x="-5" y="-16" width="10" height="32" rx="2" fill="#bee1ef" stroke="#245479" stroke-width="1.8"/></g></g>
-<g data-action="slide-b" tabindex="0" role="button" aria-label="Advance slide B"><title>Advance slide B</title><g transform="translate(284 173)"><rect id="slide-b" transform="rotate(102)" x="-5" y="-16" width="10" height="32" rx="2" fill="#bee1ef" stroke="#245479" stroke-width="1.8"/></g></g>
-<g data-action="fix" tabindex="0" role="button" aria-label="Toggle polarization optics"><title>Toggle polarization optics</title><g id="hwp"><g transform="translate(284 130)"><rect  transform="rotate(90)" x="-5" y="-16" width="10" height="32" rx="2" fill="#bee1ef" stroke="#245479" stroke-width="1.8"/></g><text x="344" y="135">HWP B</text></g></g>
-<text x="181" y="127">Slide A</text>
-<text x="344" y="179">Slide B</text>
-<text x="465" y="251">Mirror</text>
-<text x="132" y="60">Mirror</text>
-<circle id="spot-a" r="6" fill="#1a62cc" stroke="white" stroke-width="2" visibility="hidden"/>
-<circle id="spot-b" r="6" fill="#1a62cc" stroke="white" stroke-width="2" visibility="hidden"/>
-<circle id="spot-c" r="6" fill="#1a62cc" stroke="white" stroke-width="2" visibility="hidden"/>
-<circle id="spot-ab" r="6" fill="#1a62cc" stroke="white" stroke-width="2" visibility="hidden"/>
-<circle id="spot-cam" r="6" fill="#1a62cc" stroke="white" stroke-width="2" visibility="hidden"/>
-<circle id="spot-ref" r="6" fill="#c86b15" stroke="white" stroke-width="2" visibility="hidden"/></svg></div>
+<rect width="588" height="310" fill="#f3f7fc"/><rect width="588" height="310" fill="url(#hoidots)"/>
+<path d="M58 249H403" stroke="#1a62cc" stroke-width="3"/>
+<rect x="8" y="234" width="68" height="30" rx="5" fill="#102c4e"/><text x="42" y="254" fill="white">790 nm</text><rect x="501.5" y="44" width="79" height="30" rx="5" fill="#102c4e"/><text x="541" y="64" fill="white">Camera</text>
+<text x="55" y="130">Shutter</text><text x="55" y="193">Phase</text>
+<path id="rail-a" d="M121 249V125" stroke="#1a62cc" stroke-width="3"/>
+<path id="out-a" d="M121 125V59" stroke="#1a62cc" stroke-width="3"/>
+<path id="bus-a" d="M121 59H215" stroke="#1a62cc" stroke-width="3"/>
+<path id="track-a" d="M76 249H121V59H502" fill="none" stroke="none"/>
+<path d="M92 229v40M168 39v40" stroke="#486485" stroke-width="3"/>
+<text x="92" y="292">H1</text><text x="168" y="27">H5</text>
+<g transform="translate(121 249)" stroke="#305988" stroke-width="1.7"><rect x="-14" y="-14" width="28" height="28" fill="#d1e9fa" fill-opacity=".9"/><path d="M-14 14L14 -14"/></g>
+<g id="gate-a" tabindex="0" role="button" data-action="arm-a" aria-label="Toggle shutter A"><rect x="97" y="110" width="48" height="30" rx="5" fill="#102c4e"/><text x="121" y="130" fill="white">A</text></g>
+<g tabindex="0" role="button" data-action="angle-a" aria-label="Advance phase A by 45 degrees">
+<circle cx="121" cy="188" r="18" fill="#e1f3fa" stroke="#305988" stroke-width="2"/>
+<path id="dial-a" d="M121 188v-13" stroke="#155ac0" stroke-width="3.5" stroke-linecap="round"/>
+<text x="153" y="193">φA</text></g>
+<path id="rail-b" d="M215 249V125" stroke="#1a62cc" stroke-width="3"/>
+<path id="out-b" d="M215 125V59" stroke="#1a62cc" stroke-width="3"/>
+<path id="bus-b" d="M215 59H309" stroke="#1a62cc" stroke-width="3"/>
+<path id="track-b" d="M76 249H215V59H502" fill="none" stroke="none"/>
+<path d="M168 229v40M262 39v40" stroke="#486485" stroke-width="3"/>
+<text x="168" y="292">H2</text><text x="262" y="27">H6</text>
+<g transform="translate(215 59)" stroke="#305988" stroke-width="1.7"><rect x="-14" y="-14" width="28" height="28" fill="#d1e9fa" fill-opacity=".9"/><path d="M-14 14L14 -14"/></g><g transform="translate(215 249)" stroke="#305988" stroke-width="1.7"><rect x="-14" y="-14" width="28" height="28" fill="#d1e9fa" fill-opacity=".9"/><path d="M-14 14L14 -14"/></g>
+<g id="gate-b" tabindex="0" role="button" data-action="arm-b" aria-label="Toggle shutter B"><rect x="191" y="110" width="48" height="30" rx="5" fill="#102c4e"/><text x="215" y="130" fill="white">B</text></g>
+<g tabindex="0" role="button" data-action="angle-b" aria-label="Advance phase B by 45 degrees">
+<circle cx="215" cy="188" r="18" fill="#e1f3fa" stroke="#305988" stroke-width="2"/>
+<path id="dial-b" d="M215 188v-13" stroke="#155ac0" stroke-width="3.5" stroke-linecap="round"/>
+<text x="247" y="193">φB</text></g>
+<path id="rail-c" d="M309 249V125" stroke="#1a62cc" stroke-width="3"/>
+<path id="out-c" d="M309 125V59" stroke="#1a62cc" stroke-width="3"/>
+<path id="bus-c" d="M309 59H403" stroke="#1a62cc" stroke-width="3"/>
+<path id="track-c" d="M76 249H309V59H502" fill="none" stroke="none"/>
+<path d="M262 229v40M356 39v40" stroke="#486485" stroke-width="3"/>
+<text x="262" y="292">H3</text><text x="356" y="27">H7</text>
+<g transform="translate(309 59)" stroke="#305988" stroke-width="1.7"><rect x="-14" y="-14" width="28" height="28" fill="#d1e9fa" fill-opacity=".9"/><path d="M-14 14L14 -14"/></g><g transform="translate(309 249)" stroke="#305988" stroke-width="1.7"><rect x="-14" y="-14" width="28" height="28" fill="#d1e9fa" fill-opacity=".9"/><path d="M-14 14L14 -14"/></g>
+<g id="gate-c" tabindex="0" role="button" data-action="arm-c" aria-label="Toggle shutter C"><rect x="285" y="110" width="48" height="30" rx="5" fill="#102c4e"/><text x="309" y="130" fill="white">C</text></g>
+<g tabindex="0" role="button" data-action="angle-c" aria-label="Advance phase C by 45 degrees">
+<circle cx="309" cy="188" r="18" fill="#e1f3fa" stroke="#305988" stroke-width="2"/>
+<path id="dial-c" d="M309 188v-13" stroke="#155ac0" stroke-width="3.5" stroke-linecap="round"/>
+<text x="341" y="193">φC</text></g>
+<path id="rail-d" d="M403 249V125" stroke="#1a62cc" stroke-width="3"/>
+<path id="out-d" d="M403 125V59" stroke="#1a62cc" stroke-width="3"/>
+<path id="bus-d" d="M403 59H502" stroke="#1a62cc" stroke-width="3"/>
+<path id="track-d" d="M76 249H403V59H502" fill="none" stroke="none"/>
+<path d="M356 229v40M436 39v40" stroke="#486485" stroke-width="3"/>
+<text x="356" y="292">H4</text><text x="436" y="27">H8</text>
+<g transform="translate(403 59)" stroke="#305988" stroke-width="1.7"><rect x="-14" y="-14" width="28" height="28" fill="#d1e9fa" fill-opacity=".9"/><path d="M-14 14L14 -14"/></g>
+<g id="gate-d" tabindex="0" role="button" data-action="arm-d" aria-label="Toggle shutter D"><rect x="379" y="110" width="48" height="30" rx="5" fill="#102c4e"/><text x="403" y="130" fill="white">D</text></g>
+<g tabindex="0" role="button" data-action="angle-d" aria-label="Advance phase D by 45 degrees">
+<circle cx="403" cy="188" r="18" fill="#e1f3fa" stroke="#305988" stroke-width="2"/>
+<path id="dial-d" d="M403 188v-13" stroke="#155ac0" stroke-width="3.5" stroke-linecap="round"/>
+<text x="435" y="193">φD</text></g>
+<path d="M105 75L137 43M387 265L419 233" stroke="#314867" stroke-width="5"/>
+
+<circle id="spot-a" r="5.5" fill="#1158bd" stroke="white" stroke-width="2" visibility="hidden"/><circle id="spot-b" r="5.5" fill="#00837d" stroke="white" stroke-width="2" visibility="hidden"/><circle id="spot-c" r="5.5" fill="#8058be" stroke="white" stroke-width="2" visibility="hidden"/><circle id="spot-d" r="5.5" fill="#ae4a18" stroke="white" stroke-width="2" visibility="hidden"/>
+<g transform="translate(468 59)" stroke="#305988" stroke-width="1.7"><rect x="-14" y="-14" width="28" height="28" fill="#d1e9fa" fill-opacity=".9"/><path d="M-14 14L14 -14"/></g></svg></div>
 <div class="monitor"><div class="lab-title">Camera intensity · 790 nm</div><canvas id="hoi-canvas" width="720" height="360" role="img" aria-label="Camera intensity · 790 nm"></canvas><div id="hoi-result"></div></div></div>
-<div class="lab-note"><button id="hoi-scan">Sweep slide A</button> Blue traces the 790 nm signal. Amber traces the 633 nm reference. Select A, B or C to block a path.</div>
-<div class="readout-row">
-            <div class="readout-cell">
-              <span class="readout-label">Camera fringes</span>
-              <span class="readout-val ok" id="hoi-tele-cam">AB, AC, BC</span>
-            </div>
-            <div class="readout-cell">
-              <span class="readout-label">633 nm lock port</span>
-              <span class="readout-val ok" id="hoi-tele-pd">Active</span>
-            </div>
-            <div class="readout-cell">
-              <span class="readout-label">Polarization</span>
-              <span class="readout-val ok" id="hoi-tele-diag">Balanced</span>
-            </div>
-            <div class="readout-cell">
-              <span class="readout-label">Open paths</span>
-              <span class="readout-val" id="hoi-tele-rank">ABC</span>
-            </div>
-          </div>
-
-          <div class="figure-controls">
-            <div class="ctrl-row">
-              <div class="ctrl-group">
-                <span class="ctrl-label">Arms</span>
-                <button type="button" class="ctrl-btn on" id="hoi-shut-a">Arm A</button>
-                <button type="button" class="ctrl-btn on" id="hoi-shut-b">Arm B</button>
-                <button type="button" class="ctrl-btn on" id="hoi-shut-c">Arm C</button>
-              </div>
-              <div class="ctrl-group">
-                <span class="ctrl-label">Polarization optics</span>
-                <button type="button" class="ctrl-btn locked" id="hoi-fix-toggle">HWP_B &amp; polarizers: in</button>
-              </div>
-            </div>
-            <div class="slider-grid">
-              <label class="slider-box">
-                <span class="slider-head"><span>Glass slide A (&theta;<sub>A</sub>)</span><span id="hoi-slide-a-val">10.00&deg;</span></span>
-                <input type="range" id="hoi-slide-a" min="8.0" max="12.0" step="0.02" value="10.0"/>
-              </label>
-              <label class="slider-box">
-                <span class="slider-head"><span>Glass slide B (&theta;<sub>B</sub>)</span><span id="hoi-slide-b-val">12.00&deg;</span></span>
-                <input type="range" id="hoi-slide-b" min="10.0" max="14.0" step="0.02" value="12.0"/>
-              </label>
-            </div>
-          </div>
-        </div>
-        <p class="figure-caption" style="margin-bottom: 2rem;">
-          This simplified model assumes equal signal amplitudes and 1 mm glass slides. With the polarization optics removed, path C is orthogonal to A and B. Its intensity still contributes, but it no longer interferes with either path.</p>
-
-
+<div class="lab-note"><button id="hoi-scan">Sweep phase A</button> Select a shutter to open or close it. Each phase dial advances by π/4.</div>
+<div class="readout-row"><div class="readout-cell"><span class="readout-label">Open paths</span><span class="readout-val" id="hoi-paths">ABCD</span></div><div class="readout-cell"><span class="readout-label">Interfering pairs</span><span class="readout-val" id="hoi-pairs">6</span></div><div class="readout-cell"><span class="readout-label">Centre intensity</span><span class="readout-val" id="hoi-centre">1.000</span></div><div class="readout-cell"><span class="readout-label">Polarization</span><span class="readout-val" id="hoi-pol">Parallel</span></div></div>
+<div class="figure-controls"><div class="ctrl-row"><div class="ctrl-group"><span class="ctrl-label">Shutters</span>
+<button class="ctrl-btn" id="hoi-shut-a">A</button>
+<button class="ctrl-btn" id="hoi-shut-b">B</button>
+<button class="ctrl-btn" id="hoi-shut-c">C</button>
+<button class="ctrl-btn" id="hoi-shut-d">D</button></div>
+<button id="hoi-fix-toggle">D parallel to A–C</button></div>
+<div class="slider-grid"><label class="slider-box"><span class="slider-head">Phase A<span id="hoi-phase-a-val">0.00 rad</span></span>
+<input type="range" id="hoi-phase-a" min="-180" max="180" step="1" value="0"/></label>
+<label class="slider-box"><span class="slider-head">Phase B<span id="hoi-phase-b-val">0.00 rad</span></span>
+<input type="range" id="hoi-phase-b" min="-180" max="180" step="1" value="0"/></label>
+<label class="slider-box"><span class="slider-head">Phase C<span id="hoi-phase-c-val">0.00 rad</span></span>
+<input type="range" id="hoi-phase-c" min="-180" max="180" step="1" value="0"/></label>
+<label class="slider-box"><span class="slider-head">Phase D<span id="hoi-phase-d-val">0.00 rad</span></span>
+<input type="range" id="hoi-phase-d" min="-180" max="180" step="1" value="0"/></label></div></div></div>
+<p class="figure-caption" style="margin-bottom:2rem">Simplified <a class="text-link" href="https://github.com/YuumiLismer/higher_order_interference/blob/main/setup_diagram.png">four-rail layout ↗</a> with equal field amplitudes. H1–H8 denote waveplates. Rotating D to orthogonal polarization removes its interference with A, B and C while retaining its intensity. The intensity scale is fixed to the peak for four in-phase fields.</p>
 <details><summary>Simulation of phase drift and active stabilization</summary>
-<p>Disable the lock to compare the instantaneous profile with a running exposure average (1 s time constant). The κ sweep samples the central pixel for eight shutter configurations. Phase drift between samples can produce a nonzero residual even with purely pairwise interference.</p>
+<p>Disable the lock to compare the instantaneous profile with a running exposure average (1 s time constant). The fourth-order sweep samples the centre of the image for all 16 shutter configurations, including the dark frame. In this simulation, the lock corrects phase drift in A, B and C relative to D. Drift between exposures can produce an apparent fourth-order signal.</p>
 <div class="figure-box experiment" id="drift-lab">
 <div class="lab-head"><strong>Phase stabilization · Simulation</strong><div><button id="drift-play">Pause</button><button id="drift-reset">Reset</button></div></div>
 <div class="camera"><canvas id="interferometer-canvas" width="800" height="320" role="img" aria-label="Simulated beam intensity above the instantaneous and time-averaged profiles"></canvas></div>
@@ -278,7 +264,7 @@
 <div class="readout-row">
                 <div class="readout-cell">
                   <span class="readout-label">Open paths</span>
-                  <span class="readout-val ir" id="tele-state">ABC</span>
+                  <span class="readout-val ir" id="tele-state">ABCD</span>
                 </div>
                 <div class="readout-cell">
                   <span class="readout-label">Fringe contrast</span>
@@ -289,7 +275,7 @@
                   <span class="readout-val ok" id="tele-err">—</span>
                 </div>
                 <div class="readout-cell">
-                  <span class="readout-label">Sorkin &kappa;</span>
+                  <span class="readout-label">Normalized κ₄</span>
                   <span class="readout-val ok" id="tele-kappa">—</span>
                 </div>
               </div>
@@ -300,27 +286,23 @@
                     <span class="ctrl-label">Paths</span>
                     <button type="button" class="ctrl-btn on" id="shutter-a">A</button>
                     <button type="button" class="ctrl-btn on" id="shutter-b">B</button>
-                    <button type="button" class="ctrl-btn on" id="shutter-c">C</button>
+                    <button type="button" class="ctrl-btn on" id="shutter-c">C</button><button class="ctrl-btn" id="shutter-d">D</button>
                   </div>
                   <div class="ctrl-group">
                     <button type="button" class="ctrl-btn locked" id="lock-toggle">Phase lock: on</button>
-                    <button type="button" class="ctrl-btn" id="kappa-measure">Run κ sweep</button>
+                    <button type="button" class="ctrl-btn" id="kappa-measure">Run κ₄ sweep</button>
                   </div>
                 </div>
                 <div class="slider-grid">
-                  <label class="slider-box">
-                    <span class="slider-head"><span>Slide A phase</span><span id="phase-a-val">+0.00 rad</span></span>
-                    <input type="range" id="phase-a" min="-3.14" max="3.14" step="0.02" value="0"/>
-                  </label>
-                  <label class="slider-box">
-                    <span class="slider-head"><span>Slide B phase</span><span id="phase-b-val">+0.00 rad</span></span>
-                    <input type="range" id="phase-b" min="-3.14" max="3.14" step="0.02" value="0"/>
-                  </label>
-                </div>
-              </div>
-            </div>
-
-<p class="figure-caption">κ is the three-path residual divided by the sum of the absolute pairwise interference terms. A dash indicates no result or an undefined normalization. This idealized calculation excludes detector noise.</p></details>
+                  <label class="slider-box"><span class="slider-head">Phase A<span id="phase-a-val">0.00 rad</span></span>
+<input type="range" id="phase-a" min="-180" max="180" step="1" value="0"/></label>
+<label class="slider-box"><span class="slider-head">Phase B<span id="phase-b-val">0.00 rad</span></span>
+<input type="range" id="phase-b" min="-180" max="180" step="1" value="0"/></label>
+<label class="slider-box"><span class="slider-head">Phase C<span id="phase-c-val">0.00 rad</span></span>
+<input type="range" id="phase-c" min="-180" max="180" step="1" value="0"/></label>
+<label class="slider-box"><span class="slider-head">Phase D<span id="phase-d-val">0.00 rad</span></span>
+<input type="range" id="phase-d" min="-180" max="180" step="1" value="0"/></label></div></div></div>
+<p class="figure-caption">The fourth-order residual is the four-path intensity minus the sum of the four triple intensities, plus the six pair intensities, minus the four single intensities, plus the dark frame. Here κ₄ divides that residual by the sum of the magnitudes of the six pairwise interference terms. A dash indicates an unavailable or undefined result. The simulation excludes detector noise.</p></details>
 <h3>Model selection with simulated data</h3>
         <div class="figure-box">
           <div class="figure-header">
@@ -333,8 +315,8 @@
         </div>
         <p class="figure-caption" style="margin-bottom: 1.5rem;">
 
-In this separate four-slit simulation, the prediction error on held-out data reaches a minimum at rank 15. The curve illustrates the analysis method.
-</p><div class="prose"><p>For the three-path experiment, my next step is to acquire single-photon images with the reference lock engaged and apply the same analysis to the measured distributions.</p>
+In this four-slit simulation, the prediction error on held-out data reaches a minimum at rank 15. The curve illustrates the analysis method.
+</p><div class="prose"><p>My aim is to apply the rank analysis to gated single-photon images and compare the full set of shutter configurations with the six two-path configurations.</p>
 <a class="text-link" href="https://github.com/YuumiLismer/experimental_hoi_gpt_rank">Simulation and model selection on GitHub ↗</a>
         </div>
       </div>
@@ -441,6 +423,6 @@ In this separate four-slit simulation, the prediction error on held-out data rea
 <div><a href="https://github.com/YuumiLismer">GitHub ↗</a><a href="personal.html">Outside the lab</a><a href="cv_tristan_lismer.pdf">CV (PDF) ↓</a></div></div></footer>
 
 
-  <script src="setups.js?v=optics3" defer></script>
+  <script src="setups.js?v=optics4" defer></script>
   <script src="results_plots.js?v=20261215e" defer></script>
-<script defer src="interferometer.js?v=optics3"></script></body></html>
+<script defer src="interferometer.js?v=optics4"></script></body></html>

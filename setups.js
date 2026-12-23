@@ -114,84 +114,89 @@
     if(scan!==null){scan=null;chart();return}
     ent=bell=true;scan=0;tlUI();tl.refresh();tl.play(true);
   });
-  const h=el('hoi-canvas').getContext('2d'), A=el('hoi-slide-a'), B=el('hoi-slide-b');
-  let open=[true,true,true], aligned=true, sweep=null;
-  function phase(deg,lambda) {
-    const r=deg*Math.PI/180,n=lambda===633?1.5151:1.511;
-    return 2*Math.PI*1e6/lambda*(Math.sqrt(n*n-Math.sin(r)**2)-Math.cos(r));
-  }
-  function camera(){
-    const [a,b,d]=open.map(Number), sum=a+b+d;
-    const pairs=[a*b?'AB':'',aligned*a*d?'AC':'',aligned*b*d?'BC':''].filter(Boolean);
-    const ref=aligned && a && b;
-    const pa=phase(A.value,790),pb=phase(B.value,790);
-    const pd=(1+Math.cos(phase(A.value,633)-phase(B.value,633)))/2;
-    put('hoi-tele-cam',pairs.join(', ')||(sum?'No fringes':'Dark'));
-    put('hoi-tele-pd',ref?'A–B fringes':'No fringes');
-    put('hoi-tele-diag',aligned?'Aligned':'C orthogonal');
-    put('hoi-tele-rank','ABC'.split('').filter((_,i)=>open[i]).join('')||'None');
-    put('hoi-result',ref?'Reference intensity  '+pd.toFixed(3)+'  ·  normalized':'Reference interference unavailable');
-    put('hoi-scan',sweep===null?'Sweep slide A':'Stop sweep');
-    for(const [k,input] of [['a',A],['b',B]]){
-      put('hoi-slide-'+k+'-val',Number(input.value).toFixed(2)+'°');
-      el('slide-'+k).setAttribute('transform','rotate('+(90+Number(input.value))+')');
+  const paths=[...'abcd'];
+  // Shared transverse wavevectors, phase convention and fixed four-field normalization.
+  function intensity(mask,phi,x,parallel=true) {
+    let re=0,im=0;
+    for(let i=0;i<4;i++){
+      if(!(mask & (1<<i)) || (i===3 && !parallel))continue;
+      const angle=phi[i]+(2*i-3)*8*x;
+      re+=Math.cos(angle);im+=Math.sin(angle);
     }
+    return (re*re+im*im+Number(!parallel && !!(mask&8)))*Math.exp(-2*x*x)/16;
+  }
+  function phases(prefix){
+    return paths.map(k=>{
+      const input=el(prefix+'-'+k),value=+input.value*Math.PI/180;
+      put(prefix+'-'+k+'-val',value.toFixed(2)+' rad');
+      input.setAttribute('aria-valuetext',value.toFixed(2)+' radians');
+      return value;
+    });
+  }
+  window.fourRail={intensity,phases,paths};
+  const h=el('hoi-canvas').getContext('2d');
+  const slider=k=>el('hoi-phase-'+k);
+  let mask=15, aligned=true, sweep=null;
+  function camera(){
+    const phi=phases('hoi-phase');
+    const active=paths.filter((k,i)=>mask&(1<<i)).join('').toUpperCase();
+    const coherent=aligned?active:active.replace('D','');
+    const pairs=[];
+    for(let i=0;i<coherent.length;i++)for(let j=i+1;j<coherent.length;j++)pairs.push(coherent[i]+coherent[j]);
+    put('hoi-paths',active||'Dark');put('hoi-pairs',String(pairs.length));
+    put('hoi-centre',intensity(mask,phi,0,aligned).toFixed(3));
+    put('hoi-pol',aligned?'Parallel':'D orthogonal');
+    put('hoi-result',pairs.join(' · ')||(mask?'No interference':'All shutters closed'));
+    put('hoi-scan',sweep===null?'Sweep phase A':'Stop sweep');
+    paths.forEach((k,i)=>el('dial-'+k).setAttribute('transform','rotate('+slider(k).value+' '+(121+i*94)+' 188)'));
     h.clearRect(0,0,720,360);
     const pts=[];
     for(let i=0;i<720;i+=2){
-      const x=(i-360)/360, u=pa-20*x,v=pb+6*x,w=32*x;
-      const value=Math.exp(-2*x*x)*Math.max(0,sum+2*a*b*Math.cos(u-v)+
-        2*aligned*d*(a*Math.cos(u-w)+b*Math.cos(v-w)))/9;
-      const l=Math.sqrt(value);
+      const value=intensity(mask,phi,(i-360)/360,aligned),l=Math.sqrt(value);
       h.fillStyle='rgb('+Math.round(12+210*l)+','+Math.round(28+220*l)+','+Math.round(51+204*l)+')';
-      h.fillRect(i,10,2,153);
-      pts.push([i,320-132*value]);
+      h.fillRect(i,10,2,153);pts.push([i,320-132*value]);
     }
     trace(h,[[0,320],[720,320]],axes,2);trace(h,pts,blue);
     h.textAlign='center';h.fillStyle=axes;h.font='23px Arial';h.fillText('Transverse position',360,352);
   }
-  function hoiUI() {
-    const beams={a:open[0],b:open[1],c:open[2],ab:open[0]||open[1]};
-    for(const [key,on] of Object.entries(beams)){
-      el('beam-'+key).style.opacity=on?1:.09;
-      if(key==='ab')continue;
-      el('gate-'+key).style.opacity=on?1:.35;
-      press('hoi-shut-'+key,on);
-    }
-    el('to-camera').style.opacity=open.some(Boolean)?1:.09;
-    el('to-pd').style.opacity=open[0]||open[1]&&aligned?1:.09;
-    el('hwp').style.opacity=aligned?1:.35;
-    press('hoi-fix-toggle',aligned);put('hoi-fix-toggle',aligned?'HWP and polarizers in':'HWP and polarizers out');
+  function hoiUI(){
+    paths.forEach((k,i)=>{
+      const on=!!(mask&(1<<i));
+      el('out-'+k).style.opacity=on?1:.09;
+      el('bus-'+k).style.opacity=mask&((2<<i)-1)?1:.09;
+      el('gate-'+k).style.opacity=on?1:.4;
+      el('gate-'+k).setAttribute('aria-pressed',String(on));
+      press('hoi-shut-'+k,on);
+    });
+    press('hoi-fix-toggle',aligned);put('hoi-fix-toggle',aligned?'D parallel to A–C':'D orthogonal to A–C');
     camera();
   }
-  let previous=0;
-  function hoiFrame(t){
+  function hoiFrame(t,dt){
     if(sweep!==null){
-      sweep=Math.min(8,sweep+t-previous);A.value=8+Math.round(sweep*25)*.02;
-      if(sweep>=8)sweep=null;camera();
+      sweep=Math.min(6,sweep+dt);slider('a').value=Math.round(-180+60*sweep);
+      if(sweep>=6)sweep=null;
+      camera();
     }
-    previous=t;
-    const f=(t+.6)%2.4;
-    // Equal lengths from PBS1 to PBS4; the common input to B and C is omitted.
-    move('spot-a','signal-a',open[0]?f/1.22:-1);
-    move('spot-b','signal-b',open[1]?(f-.65)/.57:-1);
-    move('spot-c','signal-c',open[2]?(f-.65)/1.11:-1);
-    move('spot-ab','signal-ab',open[0]||open[1]?(f-1.22)/.54:-1);
-    move('spot-cam','to-camera',open.some(Boolean)?(f-1.76)/.34:-1);
-    move('spot-ref','to-pd',open[0]||aligned&&open[1]?(f-1.22)/.23:-1);
+    const distance=((t+.89)%2.7)*250;
+    paths.forEach((k,i)=>{
+      const route='track-'+k;
+      const f=distance/el(route).getTotalLength();
+      move('spot-'+k,route,(mask&(1<<i))||distance<169+94*i?f:-1);
+    });
   }
   hoiUI();
-  const hoi=clock('hoi',hoiFrame,()=>{open=[true,true,true];aligned=true;A.value=10;B.value=12;sweep=null;hoiUI()});
-  for(const [i,k] of ['a','b','c'].entries())click('hoi-shut-'+k,()=>{open[i]=!open[i];hoiUI();hoi.refresh()});
-  click('hoi-fix-toggle',()=>{aligned=!aligned;hoiUI();hoi.refresh()});
-  A.oninput=B.oninput=()=>{sweep=null;camera()};
+  const hoi=clock('hoi',hoiFrame,()=>{mask=15;aligned=true;paths.forEach(k=>slider(k).value=0);sweep=null;hoiUI()});
+  const actions={source:()=>{ent=!ent;tlUI()},measurement:()=>{bell=!bell;tlUI()},zero:()=>setDelay(0)};
+  paths.forEach((k,i)=>{
+    click('hoi-shut-'+k,()=>{mask^=1<<i;hoiUI();hoi.refresh()});
+    slider(k).oninput=()=>{sweep=null;camera()};
+    actions['angle-'+k]=()=>{const v=+slider(k).value+45;slider(k).value=v>180?v-360:v;slider(k).oninput()};
+  });
+  click('hoi-fix-toggle',()=>{aligned=!aligned;hoiUI()});
   click('hoi-scan',()=>{
     if(sweep!==null){sweep=null;camera();return}
     sweep=0;hoi.refresh();hoi.play(true);
   });
-  function advance(input){input.value=+input.value>=+input.max?input.min:+input.value+.02;input.oninput()}
-  const actions={source:()=>{ent=!ent;tlUI()},measurement:()=>{bell=!bell;tlUI()},zero:()=>setDelay(0),
-    'slide-a':()=>advance(A),'slide-b':()=>advance(B),fix:()=>el('hoi-fix-toggle').click()};
   for(const node of document.querySelectorAll('[data-action]')){
     const key=node.dataset.action;
     node.onclick=actions[key]||(()=>el('hoi-shut-'+key.slice(-1)).click());
