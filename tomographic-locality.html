@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tomographic locality | Tristan S. Lismer</title>
+<meta name="description" content="Polarization correlations, two-photon interference and the experimental test of tomographic locality.">
+<meta property="og:title" content="Tristan S. Lismer | Tomographic locality">
+<meta property="og:description" content="Polarization correlations, two-photon interference and the experimental test of tomographic locality.">
+<meta property="og:image" content="https://tristanlismer.ca/DSCF7754.jpg">
+<link rel="icon" href="cat.svg">
+<link rel="stylesheet" href="styles.css?v=ivory1">
+</head><body class="page-tomographic-locality">
+<a href="#main" class="skip">Skip to content</a>
+<header><div class="container bar">
+<a class="brand" href="index.html"><img src="cat.svg" width="42" height="42" alt="">Tristan Lismer</a>
+<nav aria-label="Main"><a href="index.html">About</a>
+<a href="research.html" aria-current="page">Research</a>
+<a href="publications.html">Publications</a>
+<a href="cv.html">CV</a>
+<a href="personal.html">Outside the lab</a></nav>
+</div></header>
+<main id="main"><article class="container essay"><a class="back" href="research.html">Research</a><div class="prose" style="margin-bottom:1.75rem"><h1>Tomographic locality</h1>
+<p>In two-photon polarization tomography, we can reconstruct the joint state by measuring the polarization of each photon separately and recording the correlations between the outcomes. The assumption that these measurements capture all the information available about the pair is known as <em>tomographic locality</em>.</p>
+<p>The difficulty in testing this principle is that standard quantum state tomography already assumes it holds. We used the framework of generalized probabilistic theories to test whether joint measurements revealed any additional information about the state.</p>
+</div>
+
+<div class="prose" style="margin-bottom:1.5rem">
+  <h2>Two-photon interference</h2>
+  <p>I aligned the photon-pair source and automated the waveplate sequence for 60 polarization preparations and 60 measurement settings. We recorded coincidences within a 3 ns window for each of the 3,600 combinations.</p>
+  <p>To switch between product and entangled measurements, we rotated a half-wave plate (WP12) from 0° to 22.5°. The entangled measurements relied on interference at a polarizing beam splitter. We adjusted the relative arrival time of the photons by translating one fibre coupler and measured a coincidence dip analogous to the Hong–Ou–Mandel effect, with <strong>94% visibility</strong>.</p>
+</div>
+<details class="source-layout"><summary>Full experimental layout from the paper</summary><figure class="paper-figure fig2"><a href="figures/locality-2.svg"><img src="figures/locality-2.svg" loading="lazy" alt="Optical layout for photon-pair generation, polarization preparation and two-photon detection."></a><figcaption>Fig. 2. Optical layout for photon-pair generation, polarization preparation and two-photon detection.</figcaption></figure></details><div class="figure-box experiment" id="tl-lab">
+<div class="lab-head"><strong>Two-photon interference · Simulation</strong><div><button id="tl-play">Pause</button><button id="tl-reset">Reset</button></div></div><div class="bench-grid"><div class="diagram"><svg class="optics" id="tl-bench" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 310" font-family="Arial,sans-serif" font-size="14" text-anchor="middle" fill="#173355" aria-label="Two-photon timing schematic">
+<defs><pattern id="tldots" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="9" cy="9" r="1" fill="#d3deea"/></pattern></defs>
+<rect width="540" height="310" fill="#f3f7fc"/><rect width="540" height="310" fill="url(#tldots)"/>
+<path  d="M50 155H113" fill="none" stroke="#8951d5" stroke-width="2.8" stroke-linejoin="round"/>
+<path id="route-a" d="M113 155L192 76H365V201" fill="none" stroke="#1a62cc" stroke-width="2.8" stroke-linejoin="round"/>
+<path id="route-b" d="M113 155L159 201H365" fill="none" stroke="#00837d" stroke-width="2.8" stroke-linejoin="round"/>
+<path  d="M365 201H487M365 201V267" fill="none" stroke="#586889" stroke-width="2.8" stroke-linejoin="round"/>
+<rect x="6" y="140" width="70" height="30" rx="5" fill="#102c4e"/><text x="41" y="160" fill="white">395 nm</text>
+<text x="49" y="128">Pump</text>
+<path d="M101 130L125 140V180L101 170Z" fill="#d9c7fe" stroke="#6745b5" stroke-width="2"/>
+<text x="116" y="116">β-BBO</text>
+<g data-action="source" tabindex="0" role="button" aria-label="Switch pump polarization"><title>Switch pump polarization</title><g transform="translate(87 155)"><rect id="wp1" transform="rotate(0)" x="-5" y="-16" width="10" height="32" rx="2" fill="#bee1ef" stroke="#245479" stroke-width="1.8"/></g><text x="85" y="202">WP1</text></g>
+<path d="M178 82L206 70M145 195L173 207M353 64L377 88" stroke="#304867" stroke-width="4"/>
+<text x="276" y="30">Fibre delay</text>
+<path d="M221 48H331M221 43V53M331 43V53" stroke="#6d819d" stroke-width="2"/>
+<g data-action="zero" tabindex="0" role="button" aria-label="Set delay to zero"><title>Set delay to zero</title><g id="carriage"><rect x="249" y="61" width="54" height="30" rx="5" fill="#102c4e"/><text x="276" y="81" fill="white">τ</text></g></g>
+<text x="410" y="70">Arm A</text>
+<text x="410" y="89">790 nm</text>
+<g transform="translate(365 130)"><rect  transform="rotate(90)" x="-5" y="-16" width="10" height="32" rx="2" fill="#bee1ef" stroke="#245479" stroke-width="1.8"/></g>
+<g transform="translate(365 144)"><rect  transform="rotate(90)" x="-5" y="-16" width="10" height="32" rx="2" fill="#bee1ef" stroke="#245479" stroke-width="1.8"/></g>
+<text x="293" y="143">Waveplates</text>
+<g transform="translate(250 201)"><rect  transform="rotate(0)" x="-5" y="-16" width="10" height="32" rx="2" fill="#bee1ef" stroke="#245479" stroke-width="1.8"/></g>
+<g transform="translate(265 201)"><rect  transform="rotate(0)" x="-5" y="-16" width="10" height="32" rx="2" fill="#bee1ef" stroke="#245479" stroke-width="1.8"/></g>
+<text x="201" y="232">Arm B</text>
+<text x="201" y="251">790 nm</text>
+<g transform="translate(365 201)" stroke="#305988" stroke-width="1.7"><rect x="-15" y="-15" width="30" height="30" fill="#d1e9fa" fill-opacity=".88"/><path d="M-15 -15L15 15"/></g>
+<text x="333" y="232">PBS</text>
+<g data-action="measurement" tabindex="0" role="button" aria-label="Switch measurement basis"><title>Switch measurement basis</title><g transform="translate(420 201)"><rect id="wp12" transform="rotate(0)" x="-5" y="-16" width="10" height="32" rx="2" fill="#bee1ef" stroke="#245479" stroke-width="1.8"/></g><text x="420" y="171">WP12</text></g>
+<rect x="455.5" y="186" width="65" height="30" rx="5" fill="#102c4e"/><text x="488" y="206" fill="white">APD 1</text>
+<rect x="332.5" y="256" width="65" height="30" rx="5" fill="#102c4e"/><text x="365" y="276" fill="white">APD 2</text>
+<path  d="M488 216V271H398" fill="none" stroke="#93a7bd" stroke-width="2.8" stroke-linejoin="round"/>
+<text x="466" y="293">Coincidences</text>
+<circle id="pulse-a" r="6" fill="#1a62cc" stroke="white" stroke-width="2" visibility="hidden"/>
+<circle id="pulse-b" r="6" fill="#00837d" stroke="white" stroke-width="2" visibility="hidden"/></svg></div>
+<div class="monitor"><div class="lab-title">Normalized coincidences</div><canvas id="tl-canvas" width="720" height="360" role="img" aria-label="Normalized coincidences"></canvas><div id="tl-result"></div></div></div>
+<div class="lab-note"><button id="tl-scan">Scan delay</button> The markers trace the two input paths to the PBS. The dashed line marks zero delay.</div>
+<div class="readout-row">
+            <div class="readout-cell">
+              <span class="readout-label">Source state (WP1)</span>
+              <span class="readout-val ir" id="tl-tele-state">(|HH&rang;+|VV&rang;)/&radic;2</span>
+            </div>
+            <div class="readout-cell">
+              <span class="readout-label">Measurement (WP12)</span>
+              <span class="readout-val" id="tl-tele-meas">Bell Basis</span>
+            </div>
+            <div class="readout-cell">
+              <span class="readout-label">Temporal overlap</span>
+              <span class="readout-val ok" id="tl-tele-hom">100.0%</span>
+            </div>
+            <div class="readout-cell">
+              <span class="readout-label">All / product ranks</span>
+              <span class="readout-val ok" id="tl-tele-rank">16 vs 16 (Match)</span>
+            </div>
+          </div>
+
+          <div class="figure-controls">
+            <div class="ctrl-row">
+              <div class="ctrl-group">
+                <span class="ctrl-label">WP1</span>
+                <button type="button" class="ctrl-btn" id="tl-wp1-prod">0&deg; |HH&rang;</button>
+                <button type="button" class="ctrl-btn on" id="tl-wp1-ent">22.5&deg; Entangled</button>
+              </div>
+              <div class="ctrl-group">
+                <span class="ctrl-label">WP12</span>
+                <button type="button" class="ctrl-btn" id="tl-wp12-prod">0&deg; Product</button>
+                <button type="button" class="ctrl-btn on" id="tl-wp12-ent">22.5&deg; Bell</button>
+              </div>
+              <div class="ctrl-group">
+                <span class="ctrl-label">Analysis set</span>
+                <button type="button" class="ctrl-btn locked" id="tl-sec-complex">Full (60&times;60)</button>
+                <button type="button" class="ctrl-btn" id="tl-sec-real">Real subset (24&times;24)</button>
+              </div>
+            </div>
+            <div class="slider-grid">
+              <label class="slider-box" style="grid-column: 1 / -1;">
+                <span class="slider-head">
+                  <span>Relative delay τ</span>
+                  <span id="tl-delay-val">+0 fs</span>
+                </span>
+                <input type="range" id="tl-delay" min="-200" max="200" step="2" value="0"/>
+              </label>
+            </div>
+          </div>
+        </div>
+<p class="figure-caption" style="margin-bottom:2rem">The two input paths meet at 90° at the polarizing beam splitter (PBS). Translating the fibre coupler changes the relative arrival time along a fixed axis. The Gaussian overlap model uses the measured 94% visibility and an illustrative width of 65 fs. The dip represents the entangled input and Bell projection used for alignment. The ranks refer to the entire selected dataset.</p>
+
+<div class="findings"><figure class="paper-figure fig1"><a href="figures/locality-1.svg"><img src="figures/locality-1.svg" loading="lazy" alt="Measured detection probabilities for the full set of 60 preparations and 60 measurements (a) and the 24 × 24 real-amplitude subset (b). Red lines separate product and entangled settings."></a><figcaption>Fig. 1. Measured detection probabilities for the full set of 60 preparations and 60 measurements (a) and the 24 × 24 real-amplitude subset (b). Red lines separate product and entangled settings.</figcaption></figure><div class="prose">
+  <h2 id="data">Measurements and analysis</h2>
+  <p>We arranged the detection probabilities in a matrix with one row per preparation and one column per measurement. Its effective rank tells us how many independent patterns in the data we can resolve above the noise.</p>
+  <p>We compared the rank of the full matrix with the rank obtained using only product preparations and measurements. A higher rank for the full matrix would indicate a violation of tomographic locality.</p>
+  <table class="data-table" style="margin:1rem 0;text-align:left">
+    <caption style="text-align:left;font-weight:600">Effective rank from the experiment</caption>
+    <thead><tr><th scope="col">Dataset</th><th scope="col">All settings</th><th scope="col">Product only</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Full experiment</th><td>16</td><td>16</td></tr>
+      <tr><th scope="row">Real-amplitude subset</th><td>10</td><td>9</td></tr>
+    </tbody>
+  </table>
+  <p>For the full experiment, both matrices had an effective rank of 16. Within the precision of our experiment, we found no evidence of a violation.</p>
+  <p>To check that our analysis could resolve a difference of a single dimension, we repeated it on the 24 × 24 subset of settings described by real amplitudes. Here the rank increased from 9 to 10 when we included entangled preparations and measurements, as predicted for this restricted set.</p>
+  <p><a class="text-link" href="https://arxiv.org/abs/2506.07775">Read the paper on arXiv</a></p>
+</div>
+
+</div><details>
+  <summary>Optical imperfections and rank estimation</summary>
+  <p>A finite extinction ratio at the polarizing beam splitter can introduce correlations even when WP12 is set for a product measurement. We therefore based our definition of local operations on the waveplates in the two spatially separated arms. We assumed that each set of waveplates acted independently on its own mode and used the fitted model to infer strictly product preparations and measurements.</p>
+  <p>We used cross-validation to select the model dimension. To estimate the counting noise, we used 35 of the 36 product measurements to predict the coincidence count for the remaining setting in each row. We used the discrepancies between predicted and measured counts to estimate which singular values we could resolve above the noise.</p>
+  
+</details>
+<div class="prose"><h2>Model selection and effective rank</h2>
+<p>We fitted each candidate model to 90% of the measured probabilities and used the remaining 10% to assess its predictions. For the full dataset, a model of dimension 16 gave the lowest test error. We then compared the singular values for all settings with those for product settings alone.</p></div>
+<div class="plot-pair"><figure class="paper-figure fig4"><a href="figures/locality-4.svg"><img src="figures/locality-4.svg" loading="lazy" alt="Training and test errors for the candidate model dimensions. The upper panel shows the full dataset and the lower panel the real-amplitude subset."></a><figcaption>Fig. 4. Training and test errors for the candidate model dimensions. The upper panel shows the full dataset and the lower panel the real-amplitude subset.</figcaption></figure><figure class="paper-figure fig5"><a href="figures/locality-5.svg"><img src="figures/locality-5.svg" loading="lazy" alt="Singular values for all settings and product settings. The difference in effective rank appears only in the real-amplitude subset."></a><figcaption>Fig. 5. Singular values for all settings and product settings. The difference in effective rank appears only in the real-amplitude subset.</figcaption></figure></div>
+<p class="credits">Figures reproduced from T. S. Lismer, K. B. Felefele, R. W. Spekkens and K. J. Resch, <a href="https://arxiv.org/html/2506.07775v1">Experimental Test of the Principle of Tomographic Locality</a> (2025), <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+<p class="next"><a href="four-path.html">Higher-order interference</a></p></article></main>
+<footer><div class="container bar"><a href="mailto:tlismer@uwaterloo.ca">tlismer@uwaterloo.ca</a>
+<div><a href="https://github.com/YuumiLismer">GitHub</a><a href="cv_tristan_lismer.pdf">CV (PDF)</a></div></div></footer>
+<script src="setups.js?v=ivory1" defer></script></body></html>

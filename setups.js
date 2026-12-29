@@ -48,6 +48,8 @@
     ctx.strokeStyle=color;ctx.lineWidth=width;ctx.stroke();
   }
   const axes='#a8bfd7', blue='#79c7ff', mint='#6ee4bf';
+  const actions={};
+  if(el('tl-lab')){
   const c=el('tl-canvas').getContext('2d'), delay=el('tl-delay');
   let ent=true,bell=true,real=false,scan=null;
   const overlap=t=>Math.exp(-.5*(t/65)**2);
@@ -114,6 +116,9 @@
     if(scan!==null){scan=null;chart();return}
     ent=bell=true;scan=0;tlUI();tl.refresh();tl.play(true);
   });
+  Object.assign(actions,{source:()=>{ent=!ent;tlUI()},measurement:()=>{bell=!bell;tlUI()},zero:()=>setDelay(0)});
+  }
+  if(el('hoi-lab')){
   const paths=[...'abcd'];
   // Shared transverse wavevectors, phase convention and fixed four-field normalization.
   function intensity(mask,phi,x,parallel=true) {
@@ -137,7 +142,42 @@
   const h=el('hoi-canvas').getContext('2d');
   const slider=k=>el('hoi-phase-'+k);
   let mask=15, aligned=true, sweep=null;
+  // Pairwise reconstruction uses only empty, single and pair frames.
+  function reconstruct(bits, read){
+    const n=bits.length;
+    let total=(n-1)*(n-2)/2*read(0);
+    bits.forEach((bit,i)=>{
+      total-=(n-2)*read(bit);
+      for(let j=0;j<i;j++)total+=read(bit|bits[j]);
+    });
+    return total;
+  }
+  function compare(){
+    const keys=el('target').value.toLowerCase().split('');
+    const bits=keys.map(k=>1<<paths.indexOf(k));
+    const selected=bits.reduce((sum,b)=>sum|b,0);
+    const p=phases('hoi-phase'),test=p.slice(),shift=+el('offset').value/100;
+    test[paths.indexOf(keys[0])]+=shift;
+    put('offset-label',shift.toFixed(2)+' rad');
+    const curves=['','',''];
+    let peak=0;
+    for(let i=0;i<=500;i++){
+      const x=i/250-1;
+      const predicted=reconstruct(bits,m=>intensity(m,p,x,aligned));
+      const direct=intensity(selected,test,x,aligned);
+      const residual=direct-predicted;
+      peak=Math.max(peak,Math.abs(residual));
+      [160-direct*139,160-predicted*139,243-residual*84].forEach((y,j)=>{
+        curves[j]+=(i?'L':'M')+(47+615*i/500).toFixed(2)+' '+y.toFixed(2);
+      });
+    }
+    ['direct','estimate','difference'].forEach((k,i)=>el(k).setAttribute('d',curves[i]));
+    put('metric','Maximum absolute residual for '+el('target').value+' = '+peak.toFixed(4)+' on the normalized intensity scale. The dashed prediction overlaps the simulated profile at zero shift.');
+  }
+  el('target').onchange=el('offset').oninput=compare;
+  click('clear-shift',()=>{el('offset').value=0;compare()});
   function camera(){
+    compare();
     const phi=phases('hoi-phase');
     const active=paths.filter((k,i)=>mask&(1<<i)).join('').toUpperCase();
     const coherent=aligned?active:active.replace('D','');
@@ -185,8 +225,7 @@
     });
   }
   hoiUI();
-  const hoi=clock('hoi',hoiFrame,()=>{mask=15;aligned=true;paths.forEach(k=>slider(k).value=0);sweep=null;hoiUI()});
-  const actions={source:()=>{ent=!ent;tlUI()},measurement:()=>{bell=!bell;tlUI()},zero:()=>setDelay(0)};
+  const hoi=clock('hoi',hoiFrame,()=>{mask=15;aligned=true;el("offset").value=0;el("target").value="ABCD";paths.forEach(k=>slider(k).value=0);sweep=null;hoiUI()});
   paths.forEach((k,i)=>{
     click('hoi-shut-'+k,()=>{mask^=1<<i;hoiUI();hoi.refresh()});
     slider(k).oninput=()=>{sweep=null;camera()};
@@ -197,6 +236,7 @@
     if(sweep!==null){sweep=null;camera();return}
     sweep=0;hoi.refresh();hoi.play(true);
   });
+  }
   for(const node of document.querySelectorAll('[data-action]')){
     const key=node.dataset.action;
     node.onclick=actions[key]||(()=>el('hoi-shut-'+key.slice(-1)).click());
