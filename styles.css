@@ -665,7 +665,7 @@ footer .bar div{flex-wrap:wrap;gap:14px}
 }
 
 /* Page typography and navigation */
-:root{--bg:#faf8f3;--bg-surface:#f4f1e9;--ink:#202625;--ink-body:#303737;--ink-muted:#565f61;--accent:#204969;--rule:#dcd9ce;--rule-strong:#9aabb4;--max-w:1030px}
+:root{--max-w:1030px}
 body{font:17px/1.67 "Helvetica Neue",Arial,sans-serif}
 h1,h2,h3,.brand{font-family:Georgia,"Times New Roman",serif;letter-spacing:-.025em;font-weight:400;line-height:1.16}
 h1{font-size:clamp(36px,4.5vw,52px);margin-bottom:24px}
